@@ -88,6 +88,8 @@ button.g:hover{color:var(--o);border-color:var(--o)}
 :root[data-theme="dark"] .login-panel #loginmsg{color:#ff8585}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .login-panel #loginmsg{color:#ff8585}}
 .login-panel #loginmsg:empty{display:none}
+select option{background:var(--field);color:var(--ink)}
+.workspace-tools{flex-wrap:wrap}.workspace-tools input{flex:1;min-width:160px}.workspace-tools button{flex:none}
 </style>
 </head>
 <body>
@@ -326,6 +328,7 @@ const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 const r2=n=>Math.round(n*100)/100;
 const ST=[['P','Present'],['L','Late'],['L-E','Late Excused'],['A','Absent'],['A-E','Absent Excused']];
 let memoryBackups=[];const BK=()=>memoryBackups;
+let hoursResultRenderer=null;const personMatches=(p,q)=>String(q||'').trim().toLowerCase().split(/\s+/).every(w=>(dn(p)+' '+(p.f||'')+' '+(p.l||'')+' '+(p.role||'')).toLowerCase().includes(w));
 let F={q:'',role:'',type:'',from:'',to:'',min:''},SEL=new Set(),OPEN=new Set(),CF=null;
 function drawLogo(d){if(CFG.logo=='none')return;d.setFillColor(255,255,255);d.roundedRect(476,8,100,54,6,6,'F');
  const L=CFG.logo?{u:CFG.logo,w:CFG.lw,h:CFG.lh}:{u:LOGO,w:420,h:184};let w=88,h=88*L.h/L.w;if(h>46){h=46;w=46*L.w/L.h}
@@ -340,14 +343,14 @@ function calc(se,fl={}){const hr=se.hr,C=CFG;
   let bt=0;hr.bonus.filter(b=>b.pid==p.id).forEach(b=>{let h=num(b.hours);if(C.bonusCap>0)h=Math.min(h,C.bonusCap-bt);h=Math.max(0,h);bt+=h;by[b.cat]=(by[b.cat]||0)+h});
   let tot=Object.values(by).reduce((a,b)=>a+b,0);const mx=num(p.max)||C.max||0;if(mx>0)tot=Math.min(tot,mx);
   return{p,by,total:r2(tot),bonus:r2(bt),days,done,hist,target:num(p.target)||C.tg||0}})}
-const hx=(se,l)=>{se.hist.push({t:Date.now(),l,s:JSON.stringify(se.hr)});if(se.hist.length>25)se.hist.shift()};
+const hx=()=>{}; // Retain existing historical backups, but stop creating new snapshots.
 function hours(se){
  const hr=se.hr,C=CFG,all=calc(se),tot=r2(all.reduce((a,r)=>a+r.total,0)),bon=r2(all.reduce((a,r)=>a+r.bonus,0)),cnt=s=>hr.days.filter(d=>d.status==s).length;
  const up=hr.days.filter(d=>d.status=='Scheduled'&&d.date>=today()).sort((a,b)=>a.date<b.date?-1:1);
  const sc=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
  const o=(a,v)=>a.map(x=>`<option${x==v?' selected':''}>${esc(x)}</option>`).join('');
  const roles=[...new Set(pp(se).map(p=>p.role).filter(Boolean))];
- const rows=calc(se,F).filter(r=>(!F.q||r.p.name.toLowerCase().includes(F.q.toLowerCase()))&&(!F.role||r.p.role==F.role)&&(F.min===''||r.total>=num(F.min)));
+ const rows=calc(se,F).filter(r=>(!F.q||personMatches(r.p,F.q))&&(!F.role||r.p.role==F.role)&&(F.min===''||r.total>=num(F.min)));
  const dd=[...hr.days].sort((a,b)=>a.date<b.date?-1:1);
  const dfld=(d,k,l,ty)=>`<label class="lbl">${l}<input type="${ty}" ${ty=='number'?'step=".25" ':''}data-y="dayf" data-id="${d.id}" data-k="${k}" value="${esc(d[k])}"></label>`;
  const dsel=(d,k,l,a)=>`<label class="lbl">${l}<select data-y="dayf" data-id="${d.id}" data-k="${k}">${o(a,d[k])}</select></label>`;
@@ -355,20 +358,21 @@ function hours(se){
   <div class="row">${dfld(d,'date','Date','date')}${dfld(d,'name','Name','text')}${dsel(d,'type','Type',C.types.map(t=>t.n))}${dsel(d,'status','Status',['Scheduled','Completed','Cancelled'])}${dfld(d,'hours','Hours each','number')}${dfld(d,'mult','Multiplier','number')}${dsel(d,'cat','Category',C.cats)}</div>
   <div class="row"><select data-y="markall" data-id="${d.id}" aria-label="Mark everyone as"><option value="">Mark everyone as...</option>${ST.map(([v,l])=>`<option value="${v}">${v} - ${l}</option>`).join('')}<option value="-">Clear all</option></select><button class="g" data-x="dup" data-id="${d.id}">Duplicate</button><button class="g" data-x="deld" data-id="${d.id}">Delete</button></div>
   <div class="arl">${osort(se,pp(se)).map(p=>`<div class="ar"><span>${esc(dn(p))}</span><span class="bg">${ST.map(([v,l])=>`<button class="ab${(d.att||{})[p.id]==v?' on':''}" data-x="setatt" data-id="${d.id}" data-p="${p.id}" data-v="${v}" title="${l}" aria-label="${esc(dn(p))}: ${l}" aria-pressed="${(d.att||{})[p.id]==v}">${v}</button>`).join('')}</span></div>`).join('')||'<span class="mut">Add people below to mark attendance.</span>'}</div></details>`};
- const av=(p,z)=>{const ph=(se.photos||{})[p.id];return ph?`<img class="av" style="width:${z}px;height:${z}px" src="${ph}" alt="">`:`<span class="av" style="width:${z}px;height:${z}px">${esc((p.name||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span>`};
+ const av=(p,z)=>{const ph=(se.photos||{})[p.id];return ph?`<img class="av" style="width:${z}px;height:${z}px" src="${ph}" alt="">`:`<span class="av" style="width:${z}px;height:${z}px">${esc((dn(p)||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span>`};
  const pfld=(p,k,l,ty)=>`<label class="lbl">${l}<input type="${ty}" ${ty=='number'?'step=".25" ':''}data-y="pf" data-id="${p.id}" data-k="${k}" value="${esc(p[k])}"></label>`;
- const prow=r=>{const p=r.p,k='p'+p.id;return `<details class="box" data-k="${k}"${OPEN.has(k)?' open':''}><summary><input type="checkbox" data-y="sel" data-id="${p.id}"${SEL.has(p.id)?' checked':''} aria-label="Select ${esc(p.name)}">${av(p,34)}<b>${esc(dn(p))}</b><small>${esc(p.role||'')}</small><span class="tot">${r.total}h${r.target?' / '+r.target+'h':''}</span>${r.target?`<i class="bar"><u style="width:${Math.min(100,r.total/r.target*100)}%"></u></i>`:''}</summary>
+ const prow=r=>{const p=r.p,k='p'+p.id;return `<details class="box" data-k="${k}"${OPEN.has(k)?' open':''}><summary><input type="checkbox" data-y="sel" data-id="${p.id}"${SEL.has(p.id)?' checked':''} aria-label="Select ${esc(dn(p))}">${av(p,34)}<b>${esc(dn(p))}</b><small>${esc(p.role||'')}</small><span class="tot">${r.total}h${r.target?' / '+r.target+'h':''}</span>${r.target?`<i class="bar"><u style="width:${Math.min(100,r.total/r.target*100)}%"></u></i>`:''}</summary>
   <p class="mut">Completed match days: ${r.done} · Attended: ${r.days} · Bonus: ${r.bonus}h<br>${C.cats.map(c=>c+' '+r2(r.by[c]||0)+'h').join(' · ')}</p>
   <div class="row" style="align-items:center">${av(p,52)}<input type="file" accept="image/*" data-y="photo" data-id="${p.id}" aria-label="Photo"><button class="g" data-x="rmphoto" data-id="${p.id}">Remove photo</button></div>
   <div class="row">${pfld(p,'f','First name','text')}${pfld(p,'l','Last name','text')}${pfld(p,'role','Role','text')}${pfld(p,'s','Student number','text')}${pfld(p,'g','Grade','text')}${pfld(p,'target','Hour target','number')}${pfld(p,'max','Max hours','number')}${pfld(p,'mult','Personal multiplier','number')}${pfld(p,'hp','Hours per match day (override)','number')}</div>
   ${r.hist.length?`<ul class="mut">${r.hist.slice(-30).map(h=>`<li>${fmt(h.d.date)} ${esc(h.d.name||'Match day')} (${esc(h.d.type)}): ${(ST.find(s=>s[0]==h.st)||[])[1]}, ${r2(h.h)}h</li>`).join('')}</ul>`:''}
   <div class="row"><button class="g" data-x="ipdf" data-id="${p.id}">PDF</button><button class="g" data-x="icsv" data-id="${p.id}">CSV</button><button class="g" data-x="ixls" data-id="${p.id}">Excel</button></div></details>`};
  const fi=(k,l,ty)=>`<label class="lbl">${l}<input type="${ty}" data-y="flt" data-k="${k}" value="${esc(F[k])}"></label>`;
+ hoursResultRenderer=()=>{const found=calc(se,F).filter(r=>personMatches(r.p,F.q)&&(!F.role||r.p.role==F.role)&&(F.min===''||r.total>=num(F.min)));const target=document.getElementById('hours-results');if(!target)return;target.innerHTML=found.map(prow).join('')||'<div class="empty">No officials match your filters.</div>';document.getElementById('hours-count').textContent=found.length+' of '+pp(se).length+' officials';if(role==='viewer')restrictViewer()};
  const fs=(k,l,a)=>`<label class="lbl">${l}<select data-y="flt" data-k="${k}"><option value="">All</option>${o(a,F[k])}</select></label>`;
  return `<h2 style="margin-top:0">Dashboard</h2>
  <div class="stats">${sc(tot,'Total hours awarded')}${sc(cnt('Completed'),'Completed match days')}${sc(cnt('Scheduled'),'Scheduled match days')}${sc(cnt('Cancelled'),'Cancelled match days')}${sc(bon,'Bonus hours awarded')}${sc(pp(se).length,'Registered individuals')}${sc(pp(se).length?r2(tot/pp(se).length):0,'Average hours each')}${sc(up.length,'Upcoming match days')}</div>
  ${up.length?`<p class="mut">Next up: ${up.slice(0,3).map(d=>esc(d.name||'Match day')+' ('+fmt(d.date)+')').join(', ')}</p>`:''}
- ${all.some(r=>r.target)?`<div class="box"><b>Progress toward hour requirements</b>${all.filter(r=>r.target).map(r=>`<div class="pr"><span>${esc(r.p.name)}</span><i class="bar"><u style="width:${Math.min(100,r.total/r.target*100)}%"></u></i><small>${r.total} / ${r.target}h</small></div>`).join('')}</div>`:''}
+ ${all.some(r=>r.target)?`<div class="box"><b>Progress toward hour requirements</b>${all.filter(r=>r.target).map(r=>`<div class="pr"><span>${esc(dn(r.p))}</span><i class="bar"><u style="width:${Math.min(100,r.total/r.target*100)}%"></u></i><small>${r.total} / ${r.target}h</small></div>`).join('')}</div>`:''}
  <h2>Match days</h2>
  <div class="row"><label class="lbl">Date<input type="date" id="mdd" value="${today()}"></label><label class="lbl">Name<input id="mdn" placeholder="Optional"></label><label class="lbl">Type<select id="mdt">${o(C.types.map(t=>t.n))}</select></label><label class="lbl">Hours each<input id="mdh" type="number" step=".25" placeholder="Type default"></label><label class="lbl">Multiplier<input id="mdm" type="number" step=".25" list="mls" placeholder="Type default"></label><label class="lbl">Category<select id="mdc">${o(C.cats)}</select></label></div>
  <datalist id="mls"><option value="1"><option value="1.5"><option value="2"></datalist>
@@ -376,18 +380,17 @@ function hours(se){
  ${dd.map(dcard).join('')||'<div class="empty">No match days yet.</div>'}
  <h2>People</h2>
  <p class="mut">People come from the Officials tab, so add, edit or remove officials and their photos there. Hours update automatically.</p><div class="row"><button class="g" data-act="tab" data-id="off">Go to Officials</button></div>
- <div class="row" style="margin-top:12px">${fi('q','Search name','text')}${fs('role','Role',roles)}${fs('type','Match type',C.types.map(t=>t.n))}${fi('from','From date','date')}${fi('to','To date','date')}${fi('min','Min total hours','number')}</div>
- <div class="box"><b>Bulk edit</b> <span class="mut">${SEL.size} selected</span><div class="row"><button class="g" data-x="selall">Select all</button><button class="g" data-x="selnone">Clear</button>
+ <div class="row" style="margin-top:12px">${fi('q','Search name','search')}${fs('role','Role',roles)}${fs('type','Match type',C.types.map(t=>t.n))}${fi('from','From date','date')}${fi('to','To date','date')}${fi('min','Min total hours','number')}<button class="g" data-x="clearfilters">Clear filters</button></div>
+ <div class="box"><b>Bulk edit</b> <span class="mut">${SEL.size} selected</span><div class="row"><button class="g" data-x="selall">Select matching</button><button class="g" data-x="selnone">Clear</button>
  <label class="lbl">Hour target<input id="bkt" type="number" step=".25"></label><label class="lbl">Multiplier<input id="bkm" type="number" step=".25"></label><label class="lbl">Hours per match day<input id="bkb" type="number" step=".25"></label><label class="lbl">Max hours<input id="bkx" type="number" step=".25"></label><button data-x="bulk">Apply to selected</button></div></div>
- ${rows.map(prow).join('')||'<div class="empty">No people match. Add people or import officials and players.</div>'}
+ <div id="hours-results" aria-label="Matching officials">${rows.map(prow).join('')||'<div class="empty">No officials match. Change your filters or add officials.</div>'}</div><p id="hours-count" class="mut" role="status">${rows.length} of ${all.length} officials</p>
  <h2>Bonus hours</h2>
- <div class="row"><label class="lbl">Person<select id="bp">${pp(se).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label><label class="lbl">Hours<input id="bq" type="number" step=".25"></label><label class="lbl">Category<select id="bc">${o(C.cats,'Bonus')}</select></label><label class="lbl">Reason<input id="bn"></label><label class="lbl">Date<input id="bd" type="date" value="${today()}"></label></div>
+ <div class="row"><label class="lbl">Person<select id="bp" ${pp(se).length?'':'disabled'}><option value="">${pp(se).length?'Select an official':'No officials yet — add one in Officials'}</option>${[...pp(se)].sort((a,b)=>dn(a).localeCompare(dn(b))).map(p=>`<option value="${esc(p.id)}">${esc(dn(p))}</option>`).join('')}</select></label><label class="lbl">Hours<input id="bq" type="number" step=".25"></label><label class="lbl">Category<select id="bc">${o(C.cats,'Bonus')}</select></label><label class="lbl">Reason<input id="bn"></label><label class="lbl">Date<input id="bd" type="date" value="${today()}"></label></div>
  <button class="go" style="font-size:16px;padding:10px" data-x="addbonus">Award bonus hours</button>
- <div class="list">${[...hr.bonus].reverse().map(b=>`<div class="item"><div><b>${r2(num(b.hours))}h ${esc(b.cat)}</b><small>${esc((pp(se).find(p=>p.id==b.pid)||{}).name||'Removed person')} · ${fmt(b.date)} ${esc(b.note||'')}</small></div><button class="g" data-x="delbonus" data-id="${b.id}">Delete</button></div>`).join('')}</div>
+ <div class="list">${[...hr.bonus].reverse().map(b=>`<div class="item"><div><b>${r2(num(b.hours))}h ${esc(b.cat)}</b><small>${esc(dn(pp(se).find(p=>p.id==b.pid)||{})||'Removed person')} · ${fmt(b.date)} ${esc(b.note||'')}</small></div><button class="g" data-x="delbonus" data-id="${b.id}">Delete</button></div>`).join('')}</div>
  <h2>Reports</h2>
  <div class="row"><button data-x="mpdf">Master PDF</button><button class="g" data-x="mcsv">Master CSV</button><button class="g" data-x="mxls">Master Excel</button></div><div class="row"><button data-x="allpdf">All individual reports, 1 per page (PDF)</button>${SEL.size?`<button class="g" data-x="selpdf">Selected (${SEL.size}), 1 per page</button>`:''}</div><p class="mut">Individual reports are inside each person's card.</p>
- <h2>Edit history</h2>
- ${se.hist.length?`<div class="list">${se.hist.map((h,i)=>({h,i})).reverse().map(({h,i})=>`<div class="item"><div><b>${esc(h.l)}</b><small>${new Date(h.t).toLocaleString()}</small></div><button class="g" data-x="restore" data-i="${i}">Restore to before this</button></div>`).join('')}</div>`:'<div class="empty">Changes you make are listed here so you can undo them.</div>'}`;
+`;
 }
 function rep(se,pid){const C=CFG,rows=calc(se);
  if(!pid)return{title:'HOURS REPORT',name:'Master',head:['Name','Role','Days attended',...C.cats,'Total','Target'],rows:rows.map(r=>[dn(r.p),r.p.role||'',r.days,...C.cats.map(c=>r2(r.by[c]||0)),r.total,r.target||''])};
@@ -416,7 +419,7 @@ async function xpp(se,ids,nm){
  const draw=(r,hd,i)=>{if(hd){d.setFillColor(238,238,236);d.rect(M,y,W-2*M,rh,'F')}else if(i%2){d.setFillColor(248,248,246);d.rect(M,y,W-2*M,rh,'F')}let x=M;r.forEach((c,j)=>{let z=8;d.setFont('helvetica',hd?'bold':'normal');d.setFontSize(z);const s=String(c==null?'':c);while(z>5&&d.getTextWidth(s)>w[j]-8){z-=.5;d.setFontSize(z)}T(s,x+4,y+10.5,z,hd?'bold':'normal',hd?G:K);x+=w[j]});y+=rh};
  ids.forEach(id=>{const r=all.find(x=>x.p.id==id);if(!r)return;const p=r.p,R=rep(se,id);
   if(!first)d.addPage();first=false;band();
-  if(ph[id])d.addImage(ph[id],'JPEG',M,90,110,110);else{d.setFillColor(238,238,236);d.rect(M,90,110,110,'F');T((p.name||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase(),M+55,155,34,'bold',G,{align:'center'})}
+  if(ph[id])d.addImage(ph[id],'JPEG',M,90,110,110);else{d.setFillColor(238,238,236);d.rect(M,90,110,110,'F');T((dn(p)||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase(),M+55,155,34,'bold',G,{align:'center'})}
   d.setDrawColor(...K);d.setLineWidth(.8);d.roundedRect(M,90,110,110,6,6,'S');
   const nx=M+126;T(dn(p),nx,112,fit(dn(p),W-M-nx,22),'bold');
   [['STUDENT NUMBER',p.s],['GRADE',p.g],['ROLE',p.role],['HOUR TARGET',r.target?r.target+' h':'']].forEach(([l,v],i)=>{const x=nx+(i%2)*170,yy=138+Math.floor(i/2)*34;T(l,x,yy,7,'bold',G);T(v||'-',x,yy+14,11,'bold')});
@@ -432,13 +435,13 @@ const osort=(se,L,g=x=>x.n)=>{const m=se.osort||'list';if(m=='list')return L;con
 function spl(n){n=(n||'').trim();if(n.includes(',')){const i=n.indexOf(',');return{l:n.slice(0,i).trim(),f:n.slice(i+1).trim()}}const t=n.split(/\s+/);return t.length>1?{f:t.slice(0,-1).join(' '),l:t[t.length-1]}:{f:n,l:''}}
 function nf(p){return(p.f!=null||p.l!=null)?{f:p.f||'',l:p.l||''}:spl(p.n||p.name)}
 function dn(p){const s=nf(p);return CFG&&CFG.nameFmt=='last-first'?(s.l?s.l+', '+s.f:s.f):(s.f+(s.l?' '+s.l:'')).trim()}
-function fixn(p){if(p.f==null&&p.l==null){const s=spl(p.n);p.f=s.f;p.l=s.l}}
+function fixn(p){if(p.f==null&&p.l==null){const s=spl(p.n||p.name);p.f=s.f;p.l=s.l}p.n=((p.f||'')+' '+(p.l||'')).trim()}
 function fixh(p){if(p.f==null&&p.l==null){const s=spl(p.name);p.f=s.f;p.l=s.l}}
 function atm(v){return{PA:'L',E:'A-E'}[v]||v}
 const nlab=()=>CFG.nameFmt=='last-first'?'LAST, FIRST':'FIRST LAST';
 const nsel=()=>`<select data-y="nfmt">${[['first-last','First Last'],['last-first','Last, First']].map(([v,l])=>`<option value="${v}"${(CFG.nameFmt||'first-last')==v?' selected':''}>${l}</option>`).join('')}</select>`;
 function nid(){return Math.random().toString(36).slice(2,9)}
-function pp(se){return se.officials.filter(o=>(o.n||'').trim())}
+function pp(se){return se.officials.filter(o=>dn(o).trim())}
 function mergeHr(se){const hr=se.hr;se.officials.forEach(o=>{if(!o.id)o.id=nid()});if(hr.m)return;const map={};
  (hr.people||[]).forEach(q=>{fixh(q);const nm=(q.name||'').trim().toLowerCase();let o=se.officials.find(x=>(x.n||'').trim().toLowerCase()==nm);
   if(!o){o={id:nid(),n:q.name,f:q.f,l:q.l,g:q.g||'',s:q.s||'',e:'',ph:''};se.officials.push(o)}
@@ -486,15 +489,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-x]')
   deld(){if(!confirm('Delete this match day?'))return;hx(se,'Deleted match day');hr.days=hr.days.filter(x=>x.id!=id);save();render()},
   setatt(){hx(se,'Changed attendance');const d=hr.days.find(x=>x.id==id);d.att=d.att||{};const pid=b.dataset.p,v2=b.dataset.v;if(d.att[pid]==v2)delete d.att[pid];else d.att[pid]=v2;save();render()},
   allp(){const d=hr.days.find(x=>x.id==id);hx(se,'Marked everyone present');d.att=d.att||{};pp(se).forEach(p=>d.att[p.id]='P');save();render()},
-  selall(){pp(se).forEach(p=>SEL.add(p.id));render()},
+  clearfilters(){F={q:'',role:'',type:'',from:'',to:'',min:''};render()},
+  selall(){calc(se,F).filter(r=>personMatches(r.p,F.q)&&(!F.role||r.p.role===F.role)&&(F.min===''||r.total>=num(F.min))).forEach(r=>SEL.add(r.p.id));render()},
   selnone(){SEL.clear();render()},
   bulk(){if(!SEL.size)return toast('Select people first');hx(se,'Bulk edit');const m={target:'#bkt',mult:'#bkm',hp:'#bkb',max:'#bkx'},n=SEL.size;pp(se).filter(p=>SEL.has(p.id)).forEach(p=>{for(const k in m)if(v(m[k])!=='')p[k]=num(v(m[k]))});save();render();toast('Updated '+n+' people')},
-  addbonus(){const p=v('#bp'),h=num(v('#bq'));if(!p||!h)return toast('Choose a person and enter hours');hx(se,'Awarded bonus hours');hr.bonus.push({id:uid(),pid:p,hours:h,cat:v('#bc'),note:v('#bn').trim(),date:v('#bd')||today()});save();render()},
-  delbonus(){hx(se,'Removed bonus hours');hr.bonus=hr.bonus.filter(x=>x.id!=id);save();render()},
-  restore(){const h=se.hist[+b.dataset.i],snap=h.s;hx(se,'Before restore');se.hr=JSON.parse(snap);save();render();toast('Restored')},
+  addbonus(){const p=v('#bp'),h=num(v('#bq'));if(!pp(se).some(x=>x.id===p)||!Number.isFinite(h)||h<=0)return toast('Choose an official and enter positive hours');hx(se,'Awarded bonus hours');hr.bonus.push({id:uid(),pid:p,hours:h,cat:v('#bc'),note:v('#bn').trim(),date:v('#bd')||today()});save();render()},
+  delbonus(){if(!confirm('Remove this bonus hours entry?'))return;hx(se,'Removed bonus hours');hr.bonus=hr.bonus.filter(x=>x.id!=id);save();render()},
   mpdf(){return xp(se,'','pdf')},mcsv(){return xp(se,'','csv')},mxls(){return xp(se,'','xls')},
-  allpdf(){return xpp(se,osort(se,[...hr.people].sort((a,b)=>a.name.localeCompare(b.name)),x=>x.name).map(p=>p.id))},
-  selpdf(){return xpp(se,osort(se,pp(se).filter(p=>SEL.has(p.id)).sort((a,b)=>a.name.localeCompare(b.name)),x=>x.name).map(p=>p.id),'HI_Hours_Selected_'+se.sport.trim().replace(/[^\w-]+/g,'_')+'_'+sy(se.name))},
+  allpdf(){return xpp(se,osort(se,[...pp(se)].sort((a,b)=>dn(a).localeCompare(dn(b)))).map(p=>p.id))},
+  selpdf(){return xpp(se,osort(se,pp(se).filter(p=>SEL.has(p.id)).sort((a,b)=>dn(a).localeCompare(dn(b)))).map(p=>p.id),'HI_Hours_Selected_'+se.sport.trim().replace(/[^\w-]+/g,'_')+'_'+sy(se.name))},
   rmphoto(){delete se.photos[id];save();render()},
   ipdf(){return xp(se,id,'pdf')},icsv(){return xp(se,id,'csv')},ixls(){return xp(se,id,'xls')},
   savecfg(){S.cfg=JSON.parse(JSON.stringify(CF));sync();save();toast('Settings saved');render()},
@@ -509,8 +512,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-x]')
   bkdel(){const l=BK();l.splice(+b.dataset.i,1);try{memoryBackups=l}catch(err){}render()},
   rsth(){const s=S.seasons.find(x=>x.id==v('#rs'));if(!s||!confirm('Reset all hours data for '+s.name+'?'))return;s.hr={days:[],people:[],bonus:[]};s.hist=[];save();render();toast('Hours reset')}
  };
- if(A[a])try{await A[a]()}catch(err){toast('Something went wrong')}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.y=='cf'&&t.type=='color'&&CF){setPath(CF,t.dataset.k,t.value);applyTheme(CF)}});
+ if(A[a])try{await A[a]()}catch(err){console.error(err);toast('Something went wrong. Please try again.')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.y==='flt'&&t.tagName==='INPUT'){F[t.dataset.k]=t.value;hoursResultRenderer?.()}if(t.dataset.y=='cf'&&t.type=='color'&&CF){setPath(CF,t.dataset.k,t.value);applyTheme(CF)}});
 document.addEventListener('change',e=>{const t=e.target,y=t.dataset.y;if(!y)return;const se=cur(),hr=se&&se.hr,id=t.dataset.id,k=t.dataset.k;
  if(y=='cf'){setPath(CF,k,t.type=='checkbox'?t.checked:t.dataset.n?num(t.value):t.value);render()}
  else if(y=='logo'){const f=t.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,480/im.width),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);CF.logo=c.toDataURL('image/png');CF.lw=c.width;CF.lh=c.height;render()};im.onerror=()=>toast('Could not read that image');im.src=fr.result};fr.readAsDataURL(f)}
@@ -518,7 +521,7 @@ document.addEventListener('change',e=>{const t=e.target,y=t.dataset.y;if(!y)retu
  else if(y=='osort'){se.osort=t.value;save()}
  else if(y=='sn'){S.seasons.find(s=>s.id==id)[k]=t.value.trim()||'Untitled';save()}
  else if(y=='sel'){t.checked?SEL.add(id):SEL.delete(id);render()}
- else if(y=='flt'){F[k]=t.value;render()}
+ else if(y=='flt'){F[k]=t.value;hoursResultRenderer?.()}
  else if(y=='dayf'){hx(se,'Edited match day');const d=hr.days.find(x=>x.id==id);d[k]=(k=='hours'||k=='mult')?num(t.value):t.value;save();render()}
  else if(y=='markall'){if(!t.value)return;hx(se,'Marked everyone');const d=hr.days.find(x=>x.id==id);d.att=d.att||{};pp(se).forEach(p=>{if(t.value=='-')delete d.att[p.id];else d.att[p.id]=t.value});save();render()}
  else if(y=='nfmt'){S.cfg.nameFmt=t.value;CFG=S.cfg;if(CF)CF.nameFmt=t.value;save();render()}
@@ -588,7 +591,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act,id=b.dataset.id,se=cur();
  if(a=='addseason'){const n=$('#sn').value.trim(),sp=$('#sp').value.trim();if(!n||!sp)return toast('Enter a season name and a sport');S.seasons.push({id:uid(),name:n,sport:sp,teams:[],records:[]});norm();save();render()}
- else if(a=='open'){S.cur=id;S.tab='teams';D=null;save();render()}
+ else if(a=='open'){S.cur=id;S.tab='teams';D=null;O=null;SEL.clear();OPEN.clear();F={q:'',role:'',type:'',from:'',to:'',min:''};save();render()}
  else if(a=='home'){S.cur=null;D=null;save();render()}
  else if(a=='delseason'){if(confirm('Delete this season, its teams and its saved sheets?')){S.seasons=S.seasons.filter(s=>s.id!==id);save();render()}}
  else if(a=='tab'){S.tab=id;save();render()}
@@ -603,7 +606,7 @@ document.addEventListener('click',async e=>{
  else if(a=='odelrec'){se.orecords=se.orecords.filter(r=>r.id!==id);save();render()}
  else if(a=='selall'){se.officials.forEach(p=>p.h=id=='0');save();render()}
  else if(a=='genoff'){if(!se.officials.some(p=>!p.h))return toast('Tick at least one official');const r={id:uid(),date:O.date||today(),md:O.md,lead:O.lead,type:O.type,list:se.officials.filter(p=>!p.h).map(p=>({n:p.n,g:p.g,s:p.s}))};se.orecords.push(r);O.md=Number(O.md)+1;save();render();try{await mkoff(se,r)}catch(err){toast('Could not build the PDF')}}
- else if(a=='addp'){P(se,id).push({n:'',f:'',l:'',g:'',s:''});save();render();const ins=[...document.querySelectorAll('[data-f=pn]')].filter(i=>i.dataset.id===id);if(ins.length)ins[ins.length-1].focus()}
+ else if(a=='addp'){P(se,id).push({n:'',f:'',l:'',g:'',s:''});save();render();const ins=[...document.querySelectorAll('[data-f=pf]')].filter(i=>i.dataset.id===id);if(ins.length)ins[ins.length-1].focus()}
  else if(a=='delp'){P(se,id).splice(+b.dataset.i,1);save();render()}
  else if(a=='paste'){const ps=$('#pa-'+id).value.split('\n').map(l=>l.split(/\t|,/).map(s=>s.trim())).filter(c=>c[0]).map(c=>/^\d{1,2}$/.test(c[1]||'')?(()=>{const q=spl(c[0]);return{n:c[0],f:q.f,l:q.l,g:c[1]||'',s:c[2]||'',e:c[3]||'',ph:c[4]||''}})():{n:(c[0]+' '+(c[1]||'')).trim(),f:c[0],l:c[1]||'',g:c[2]||'',s:c[3]||'',e:c[4]||'',ph:c[5]||''});if(!ps.length)return toast('Paste at least one player');P(se,id).push(...ps);save();render();toast(ps.length+' players added')}
  else if(a=='gen'){
@@ -640,25 +643,31 @@ const app=()=>document.getElementById('app'),bar=()=>document.getElementById('cl
 function snapshot(){const {cur,tab,page,...data}=S;return JSON.stringify(data)}
 function status(msg){const x=document.getElementById('cloudstatus');if(x){x.textContent=msg;x.dataset.state=/NOT SAVED|unavailable/i.test(msg)?'error':'normal'}}
 function loginScreen(message=''){
- ready=false;applyTheme(defCfg());bar().hidden=true;bar().innerHTML='';app().innerHTML=`<div class="login-shell"><section class="login-brand" aria-label="Hyacks Intramurals"><img src="${LOGO}" alt="Hyacks Intramurals logo"><div class="eyebrow">New Westminster Secondary School</div><h1>Hyacks ONE.</h1><p>One workspace for attendance, rosters, officials and volunteer hours.</p><p class="eyebrow">Authorized members only</p></section><main class="login-panel" id="maincontent" tabindex="-1"><div class="eyebrow">Member portal · 2026–27</div><h2>Welcome back.</h2><p class="mut">Sign in with your approved account to access your workspace.</p><form id="loginform" class="card"><label class="lbl">Email address<input id="loginemail" type="email" autocomplete="username" required placeholder="name@example.com"></label><label class="lbl">Password<input id="loginpassword" type="password" autocomplete="current-password" required></label><button type="button" class="g" id="showpassword" aria-pressed="false">Show password</button><button type="submit">Sign in →</button><p id="loginmsg" role="status" aria-live="polite" class="mut"></p></form><p class="mut">Need an account or password assistance? Contact your administrator.</p><p class="mut">Hyacks Intramurals · Attendance & Hours · v2.0</p></main></div>`;
+ ready=false;applyTheme(defCfg());bar().hidden=true;bar().innerHTML='';app().innerHTML=`<div class="login-shell"><section class="login-brand" aria-label="Hyacks Intramurals"><img src="${LOGO}" alt="Hyacks Intramurals logo"><div class="eyebrow">New Westminster Secondary School</div><h1>Hyacks ONE.</h1><p>One workspace for attendance, rosters, officials and volunteer hours.</p><p class="eyebrow">Authorized members only</p></section><main class="login-panel" id="maincontent" tabindex="-1"><div class="eyebrow">Member portal · 2026–27</div><h2>Welcome back.</h2><p class="mut">Sign in with your approved account to access your workspace.</p><form id="loginform" class="card"><label class="lbl">Email address<input id="loginemail" type="email" autocomplete="username" required placeholder="name@example.com"></label><label class="lbl">Password<input id="loginpassword" type="password" autocomplete="current-password" required></label><button type="button" class="g" id="showpassword" aria-pressed="false">Show password</button><button type="submit">Sign in →</button><p id="loginmsg" role="status" aria-live="polite" class="mut"></p></form><p class="mut">Need an account or password assistance? Contact your administrator.</p><p class="mut">Hyacks Intramurals · Attendance & Hours · v2.4</p></main></div>`;
  document.getElementById('loginmsg').textContent=message;
  document.getElementById('showpassword').onclick=e=>{const p=document.getElementById('loginpassword'),show=p.type==='password';p.type=show?'text':'password';e.currentTarget.textContent=show?'Hide password':'Show password';e.currentTarget.setAttribute('aria-pressed',String(show))};
 
  document.getElementById('loginform').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Signing in…';try{const {data,error}=await db.auth.signInWithPassword({email:f.querySelector('#loginemail').value,password:f.querySelector('#loginpassword').value});if(error)throw error;await start(data.session)}catch(err){const m=document.getElementById('loginmsg');if(m)m.textContent=err.code==='invalid_credentials'||/invalid login credentials/i.test(err.message||'')?'Incorrect email or password. Please try again.':(err.message||'Sign in failed');b.disabled=false;b.textContent='Sign in →'}};
 }
 
+const workspaceSearch=new Map();
 function enhanceWorkspace(se,ps){
  const main=app().querySelector('main');if(!main)return;main.id='maincontent';main.tabIndex=-1;if(ps)return;
  const seasons=se?[se]:S.seasons.filter(x=>!x.arch);
  const counts=[['Teams',seasons.reduce((a,x)=>a+x.teams.length,0)],['Players',seasons.reduce((a,x)=>a+x.teams.reduce((b,t)=>b+t.players.length,0),0)],['Officials',seasons.reduce((a,x)=>a+x.officials.length,0)],['Tracked hours',r2(seasons.reduce((a,x)=>a+calc(x).reduce((b,r)=>b+r.total,0),0))]];
  const overview=document.createElement('section');overview.setAttribute('aria-label','Workspace overview');overview.innerHTML='<div class="eyebrow">'+(se?'Season overview':'Workspace overview')+'</div><div class="section-summary">'+counts.map(([l,n])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')+'</div>';main.prepend(overview);
  if(se&&S.tab==='teams'){const quick=document.createElement('div');quick.className='quick-links';quick.innerHTML=CFG.tabs.filter(t=>t.on&&t.id!=='teams').map(t=>`<button class="g" data-act="tab" data-id="${esc(t.id)}">${esc(t.n)} →</button>`).join('');overview.append(quick)}
- if(!se||S.tab==='teams'||S.tab==='off'){const targets=!se?[...main.querySelectorAll('.list .item')]:S.tab==='teams'?[...main.querySelectorAll('.grid .card')]:[...main.querySelectorAll('.pl.o:not(.h)')];if(targets.length){const tools=document.createElement('div');tools.className='workspace-tools';tools.innerHTML='<input type="search" aria-label="Search this page" placeholder="Search '+(!se?'seasons':S.tab==='teams'?'teams or players':'officials')+'…"><span role="status" class="mut"></span>';overview.after(tools);const input=tools.querySelector('input'),out=tools.querySelector('span');input.addEventListener('input',()=>{let n=0;const q=input.value.toLowerCase().trim();targets.forEach(el=>{const values=[...el.querySelectorAll('input:not([type=checkbox]):not([type=file])')].map(x=>x.value).join(' ');const match=(el.textContent+' '+values).toLowerCase().includes(q);el.hidden=!match;if(se&&S.tab==='off'&&el.nextElementSibling?.classList.contains('pl'))el.nextElementSibling.hidden=!match;if(match)n++});out.textContent=n+' of '+targets.length+' results'});}}
+ const tab=se?S.tab:'home';
+ if(['home','teams','off','ros','att'].includes(tab)){
+ const targets=tab==='home'?[...main.querySelectorAll('.list .item')]:tab==='teams'?[...main.querySelectorAll('.grid .card')]:tab==='off'?[...main.querySelectorAll('.pl.o:not(.h)')]:[...main.querySelectorAll('.list .item')];
+ if(targets.length){const tools=document.createElement('div');tools.className='workspace-tools';tools.innerHTML='<input type="search" aria-label="Search this page" placeholder="Search '+({home:'seasons',teams:'teams or players',off:'officials',ros:'teams',att:'match history'}[tab])+'…"><button class="g" type="button">Clear</button><span role="status" class="mut"></span>';overview.after(tools);const input=tools.querySelector('input'),out=tools.querySelector('span'),key=(se?.id||'home')+':'+tab;input.value=workspaceSearch.get(key)||'';
+ const filter=()=>{let n=0;const q=input.value.toLowerCase().trim();workspaceSearch.set(key,input.value);targets.forEach(el=>{const values=[...el.querySelectorAll('input:not([type=checkbox]):not([type=file]),select')].map(x=>x.value).join(' ');const match=q.split(/\s+/).every(w=>(el.textContent+' '+values).toLowerCase().includes(w));el.hidden=!match;if(tab==='off'&&el.nextElementSibling?.classList.contains('pl'))el.nextElementSibling.hidden=!match;if(match)n++});out.textContent=n+' of '+targets.length+' results'+(n?'':' — no matches')};input.addEventListener('input',filter);tools.querySelector('button').onclick=()=>{input.value='';filter();input.focus()};filter();}}
+
 }
 
-function restrictViewer(){app().querySelectorAll('input,select,textarea,button').forEach(x=>{if(x.matches('button[data-act="open"],button[data-act="home"],button[data-act="tab"],input[type="search"]'))return;x.disabled=true})}
+function restrictViewer(){app().querySelectorAll('input,select,textarea,button').forEach(x=>{if(x.matches('button[data-act="open"],button[data-act="home"],button[data-act="tab"],input[type="search"],[data-y="flt"],button[data-x="clearfilters"],.workspace-tools button'))return;x.disabled=true})}
 function setBar(){bar().hidden=false;bar().innerHTML='<div class="row" style="align-items:center"><b id="clouduser"></b><span id="cloudstatus" role="status" class="mut" style="flex:1">Connected</span><button class="g" id="retrycloud" hidden>Retry / reload</button><button class="g" id="draftcloud" hidden>Export unsaved draft</button><button class="g" id="logoutcloud">Sign out</button></div>';document.getElementById('clouduser').textContent=user.email+' · '+role;document.getElementById('logoutcloud').onclick=async()=>{if((busy||pending||blocked)&&!confirm('Unsaved changes may be lost. Sign out anyway?'))return;await db.auth.signOut();clearSession();loginScreen()};document.getElementById('retrycloud').onclick=async()=>{if(blocked&&pending&&!confirm('Reload cloud data and discard unsaved local changes? Export the draft first if needed.'))return;pending=null;blocked=false;try{await reloadCloud(true)}catch(e){failCloud(e.message)}};document.getElementById('draftcloud').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify({app:'hyacks',v:1,data:S})],{type:'application/json'}));a.href=u;a.download='Hyacks-unsaved-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}}
-function clearSession(){epoch++;ready=false;user=null;role='';pending=null;busy=false;blocked=false;memoryBackups=[];if(channel){db.removeChannel(channel);channel=null}S={seasons:[],cur:null,tab:'teams'};norm();sync();D=O=CF=null;OPEN.clear();SEL.clear();app().innerHTML=''}
+function clearSession(){epoch++;ready=false;user=null;role='';pending=null;busy=false;blocked=false;memoryBackups=[];workspaceSearch.clear();F={q:'',role:'',type:'',from:'',to:'',min:''};if(channel){db.removeChannel(channel);channel=null}S={seasons:[],cur:null,tab:'teams'};norm();sync();D=O=CF=null;OPEN.clear();SEL.clear();app().innerHTML=''}
 function applyRow(row){const curId=S.cur,tab=S.tab;S={...row.data,cur:curId,tab:tab||'teams'};norm();if(!S.seasons.some(x=>x.id===S.cur))S.cur=null;sync();D=O=CF=null;OPEN.clear();SEL.clear();version=row.version;baseline=snapshot();render();status('Cloud data up to date');document.getElementById('retrycloud').hidden=true;document.getElementById('draftcloud').hidden=true}
 async function reloadCloud(force=false){if(!ready||busy||(!force&&(pending||blocked||app().contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))))return;const e=epoch;const {data,error}=await db.from('app_data').select('data,version').eq('id',1).single();if(e!==epoch||!ready)return;if(error)throw error;if(!force&&(busy||pending||blocked))return;if(force||data.version!==version)applyRow(data)}
 function failCloud(message){blocked=true;status('NOT SAVED: '+message);document.getElementById('retrycloud').hidden=false;document.getElementById('draftcloud').hidden=!pending;}
