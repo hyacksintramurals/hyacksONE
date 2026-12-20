@@ -270,7 +270,73 @@ body.h70-modern .ci-page .ci-summary,body.h70-modern .ci-page .ci-card{border:1p
 /* View selector belongs to the existing account menu in every skin. */
 .h70-interface-options{border-top:1px solid var(--line);margin-top:8px;padding-top:5px}.h70-interface-options>small{display:block;padding:6px 10px 2px;color:var(--mute);font-weight:700}.account-panel .h70-interface-options button{font-size:13px;padding:8px 10px}.h70-interface-options button[aria-pressed=true]{color:var(--o);background:var(--bg)}
 
-</style></head>
+</style><style>
+/* v7.2: Portal Lab dashboard, scoped to the selected interface. */
+body.h72-lab{--h72-blue:#286c85;--h72-orange:#c44b22;--h72-border:var(--h70-line,var(--line));--h72-teal:#79a5a8}
+body.h72-lab .h69-sidebar{background:#142a37;padding-top:23px}
+body.h72-lab .h69-brandmark{background:#ed713b;font-style:italic;letter-spacing:-.07em;font-size:29px}
+body.h72-lab .h69-brand small{letter-spacing:.11em;text-transform:uppercase;font-size:10px}
+body.h72-lab .h69-context{display:none}
+body.h72-lab .h69-group{color:#9db6c2;font-size:11px}
+body.h72-lab .h69-nav button{min-height:42px}
+body.h72-lab #cloudbar .portalbar{gap:10px;align-items:center}
+body.h72-lab #cloudbar .h72-season-picker{min-width:175px;max-width:min(280px,100%);width:auto;min-height:38px;font-size:12px;font-weight:700;border-radius:7px;background:var(--field);color:var(--ink)}
+body.h72-lab .h72-count{font-size:11px;background:#a85435;color:#fff;border-radius:20px;padding:2px 7px;margin-left:auto;line-height:1.5}
+body.h72-dashboard #app>.hero{display:none}
+body.h72-dashboard #app>.wrap{padding-top:29px;max-width:var(--v60-width,1440px)}
+body.h72-dashboard #app>.wrap>:not(#h72-dashboard){display:none!important}
+.h72-dashboard{color:var(--ink);min-width:0}
+.h72-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.h72-heading h1{margin:7px 0 4px;font-size:clamp(28px,3.1vw,38px);font-weight:800;letter-spacing:-.046em;line-height:1.18}
+.h72-heading p{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+.h72-eyebrow{display:flex;gap:7px;align-items:center;font-weight:700;color:var(--mute);font-size:12px}
+.h72-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#248c6d;flex:none}
+.h72-heading .h72-primary{background:var(--h72-orange);border:1px solid var(--h72-orange);color:white;white-space:nowrap;padding:11px 15px}
+.h72-primary:hover{filter:brightness(.94)}
+.h72-banner{display:flex;align-items:flex-start;gap:13px;padding:17px 19px;border:1px solid color-mix(in srgb,var(--h72-notice,#b75b24) 28%,var(--card));border-left:4px solid var(--h72-notice,#b75b24);background:color-mix(in srgb,var(--h72-notice,#b75b24) 7%,var(--card));border-radius:10px;margin-bottom:20px}
+.h72-banner[hidden]{display:none!important}.h72-banner .nav-icon{width:20px;height:20px;color:var(--h72-notice,#b75b24);flex:none;margin-top:2px}
+.h72-banner strong{display:block;font-size:14px;line-height:1.4}.h72-banner p{margin:4px 0 0;font-size:13px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}.h72-banner .h72-tag{margin-left:auto}
+.h72-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.h72-metric{position:relative;min-width:0;background:var(--card);border:1px solid var(--h72-border);border-radius:12px;padding:18px;box-shadow:0 2px 7px #14253106;display:flex;flex-direction:column;justify-content:flex-start;gap:7px}
+.h72-metric .nav-icon{width:18px;height:18px;color:#52798a;position:absolute;right:16px;top:17px}
+.h72-metric>span{font-size:13px;color:var(--mute);font-weight:700;line-height:1.35;padding-right:23px}
+.h72-metric>b{font-size:clamp(29px,3.3vw,37px);letter-spacing:-.055em;line-height:1.1;font-weight:800}
+.h72-metric>small{font-size:12px;color:var(--mute);line-height:1.45;overflow-wrap:anywhere}
+.h72-columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.h72-stack{display:flex;flex-direction:column;gap:15px;min-width:0}
+.h72-panel{border:1px solid var(--h72-border);border-radius:12px;background:var(--card);box-shadow:0 2px 8px #14253106;min-width:0;overflow:hidden}
+.h72-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 19px;border-bottom:1px solid var(--h72-border);min-height:60px}
+body.h72-lab #app .h72-panel-head h2{margin:0;font-weight:780;font-size:17px;letter-spacing:-.027em;line-height:1.35}
+.h72-panel-body{padding:4px 19px 7px;min-width:0}
+body.h72-lab #app button.h72-link{border:0;background:none;color:var(--h72-blue);box-shadow:none;padding:6px 0;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-align:left;font-size:12px;white-space:nowrap}
+body.h72-lab #app button.h72-link:hover{text-decoration:underline}
+.h72-link .nav-icon{width:16px;height:16px;flex:none}
+.h72-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--h72-border);min-width:0}
+.h72-row:last-child{border-bottom:0}.h72-row strong{font-size:13px;line-height:1.35;display:block;overflow-wrap:anywhere}.h72-row small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:3px;overflow-wrap:anywhere;line-height:1.35}
+.h72-grow{flex:1;min-width:0}.h72-tile{height:36px;width:36px;display:grid;place-items:center;border-radius:9px;background:#f5e8df;color:#a84d25;flex:none}
+.h72-tile.green{background:#e3f1eb;color:#257157}.h72-tile.blue{background:#e4eff5;color:#236782}.h72-tile .nav-icon{width:18px;height:18px}
+.h72-tag{display:inline-flex;align-items:center;flex:none;max-width:100%;font-size:11px;font-weight:700;color:#245b77;background:#e3eff5;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.h72-tag.green{background:#e4f1e9;color:#196547}.h72-tag.orange{background:#f7e9dc;color:#975324}.h72-tag.gray{background:var(--h70-soft);color:var(--mute)}
+.h72-empty{font-size:13px;color:var(--mute);padding:20px 0;line-height:1.5}
+.h72-chart{padding:15px 0 11px}.h72-chart-sub{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:12px;margin:0 0 10px}
+.h72-chart-scroll{overflow-x:auto;padding-top:8px}.h72-bars{min-width:300px;height:178px;display:grid;grid-template-columns:repeat(var(--h72-bars),minmax(38px,1fr));align-items:end;gap:9px;border-bottom:1px solid var(--h72-border)}
+.h72-bar-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;gap:5px}
+.h72-bar-col b{font-size:12px;line-height:1.3}.h72-bar-col i{width:min(38px,65%);border-radius:5px 5px 0 0;background:var(--h72-teal);height:var(--h72-height);min-height:4px}.h72-bar-col i.zero{background:#e37a48}
+.h72-bar-labels{min-width:300px;display:grid;grid-template-columns:repeat(var(--h72-bars),minmax(38px,1fr));gap:9px;text-align:center;font-size:11px;color:var(--mute);padding:8px 0 4px;line-height:1.3}.h72-bar-labels span{overflow-wrap:anywhere}
+.h72-table-wrap{overflow:auto}.h72-table{width:100%;border-collapse:collapse;text-align:left;min-width:390px}.h72-table th,.h72-table td{border-bottom:1px solid var(--h72-border);padding:12px 7px;font-size:12px;vertical-align:middle}.h72-table th{color:var(--mute);font-weight:700}.h72-table tr:last-child td{border-bottom:0}
+.h72-official-overview{margin:5px 0 18px}.h72-official-overview .h72-banner{margin-top:0}.h72-progress{height:9px;border-radius:8px;background:var(--h70-soft);overflow:hidden;margin:13px 0 7px}.h72-progress i{display:block;background:#398d75;height:100%}
+.h72-progress-copy{font-size:12px;color:var(--mute);margin-bottom:13px}
+@media(max-width:1200px){.h72-columns{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}.h72-metrics{gap:10px}.h72-metric{padding:14px}.h72-metric .nav-icon{right:12px;top:14px}}
+@media(max-width:1020px){.h72-columns{grid-template-columns:1fr}.h72-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.h72-stack{gap:13px}}
+@media(max-width:760px){body.h72-dashboard #app>.wrap{padding-top:18px}.h72-heading{align-items:flex-start;flex-wrap:wrap;gap:10px}.h72-heading h1{font-size:27px}.h72-metrics{gap:9px}.h72-metric{padding:13px}.h72-metric b{font-size:27px}.h72-metric span{font-size:12px}.h72-metric small{font-size:11px}.h72-panel-head{padding:12px 14px;min-height:54px}.h72-panel-body{padding-inline:13px}.h72-banner{padding:13px;flex-wrap:wrap;gap:9px}.h72-banner .h72-tag{margin-left:0}.h72-row{gap:8px}.h72-tile{width:30px;height:30px}.h72-row .h72-link{font-size:11px!important}body.h72-lab #cloudbar .h72-season-picker{order:9;width:100%;max-width:none;flex:1 1 100%}.h72-chart-scroll{margin-inline:-2px}}
+@media(prefers-reduced-motion:reduce){.h72-dashboard *{scroll-behavior:auto!important}}
+.h72-program-tail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:45%}
+.h72-program-tail .h72-tag{white-space:normal}
+body.h72-lab #app .h72-official-overview~.h70-panel[hidden]{display:none!important}
+body.h72-lab #app .official-main>.h70-split[hidden]{display:none!important}
+
+</style>
+</head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
 <div id="toast" role="status"></div>
@@ -1317,6 +1383,251 @@ const h70OfficialBase=renderOfficial;renderOfficial=function(){h70OfficialBase()
 const h70BarBase=setBar;setBar=function(){h70BarBase();h70InterfaceButton()};
 const h70ClearBase=clearSession;clearSession=function(){h70ClearBase();h70HoursTabs.clear();document.body.classList.remove('h70-modern')};
 const h70LoginBase=loginScreen;loginScreen=function(message=''){document.body.classList.remove('h70-modern');h70LoginBase(message)};
+
+/* v7.2 — live Portal Lab; no schema or authorization changes. */
+let h72Selected='',h72Home='overview',h72WantOverview=false;
+let h72Lab=h70Mode==='modern';
+try{const saved=localStorage.getItem('hyacks-one-lab-layout');if(saved==='off')h72Lab=false;if(saved==='on'&&h70Mode==='modern')h72Lab=true}catch{}
+const h72Enabled=()=>h72Lab&&h70Mode==='modern'&&ready&&['admin','official'].includes(role)&&!isSpecialist();
+const h72HomeActive=()=>h72Enabled()&&role==='admin'&&!cur()&&!masterPage&&S.page!=='set'&&h72Home==='overview';
+function h72Season(){
+ const choices=S.seasons||[];
+ let se=choices.find(x=>x.id===h72Selected);
+ if(!se){se=choices.filter(x=>!x.arch).slice().sort((a,b)=>(masterYear(b)||0)-(masterYear(a)||0))[0]||choices[0];h72Selected=se?.id||''}
+ return se;
+}
+const h72Round=n=>Number.isFinite(n)?r2(n):0;
+function h72Stats(se,rows){
+ const completed=(se?.hr?.days||[]).filter(d=>d.status==='Completed');
+ const valid=rows.flatMap(r=>r.hist).filter(h=>h.d.status==='Completed'&&['P','L','L-E','A','A-E'].includes(h.st));
+ const attended=valid.filter(h=>['P','L','L-E'].includes(h.st)).length;
+ return {hours:h72Round(rows.reduce((n,r)=>n+Number(r.total||0),0)),completed:completed.length,marked:valid.length,attended,rate:valid.length?Math.round(attended/valid.length*100)+'%':'—'};
+}
+function h72Icon(id){
+ const paths={arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',layers:'<path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6m-6 4h6"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+ return paths[id]?'<svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+paths[id]+'</svg>':h69Icon(id);
+}
+function h72Link(label,fn,primary=false){const b=ciButton(label,()=>{if(!h72Enabled()||!v4CanNavigate())return;fn()},primary?'h72-primary':'h72-link');b.insertAdjacentHTML('afterbegin',h72Icon(primary?'plus':'arrow'));return b}
+function h72Tag(text,tone=''){return ciEl('span',text,'h72-tag '+tone)}
+function h72Metric(label,v,detail,icon){const el=ciEl('article',null,'h72-metric');el.append(ciEl('span',label),ciEl('b',String(v)),ciEl('small',detail));el.insertAdjacentHTML('beforeend',h72Icon(icon));return el}
+function h72Panel(title,action){
+ const panel=ciEl('section',null,'h72-panel'),head=ciEl('div',null,'h72-panel-head'),body=ciEl('div',null,'h72-panel-body');
+ head.append(ciEl('h2',title));if(action)head.append(action);panel.append(head,body);return {panel,body};
+}
+function h72Row(title,desc,ico,tone,tail){
+ const line=ciEl('div',null,'h72-row'),words=ciEl('div',null,'h72-grow'),mark=ciEl('span',null,'h72-tile '+(tone||''));
+ if(ico==='dot'){mark.className='h72-dot'}else mark.innerHTML=h72Icon(ico);
+ words.append(ciEl('strong',title));if(desc)words.append(ciEl('small',desc));line.append(mark,words);if(tail)line.append(tail);return line;
+}
+function h72Empty(body,txt){body.append(ciEl('p',txt,'h72-empty'))}
+function h72NoticeNode(){
+ const el=ciEl('section',null,'h72-banner');el.dataset.h72Notice='';el.hidden=true;el.setAttribute('aria-label','Current announcement');return el;
+}
+function h72UpdateNotice(){
+ if(!h72Enabled())return;
+ for(const el of app().querySelectorAll('[data-h72-notice]')){
+  const n=currentNotice,active=noticeActive(n),key=active?JSON.stringify([n.updated_at,n.title,n.message,n.color,n.importance,n.icon]):'';
+  if(el.dataset.noticeKey===key)continue;el.dataset.noticeKey=key;el.hidden=!active;el.replaceChildren();if(!active)continue;
+  el.style.setProperty('--h72-notice',noticeColors[n.color]||'#b75b24');el.insertAdjacentHTML('afterbegin',h72Icon('notice'));
+  const words=ciEl('div',null,'h72-grow');words.append(ciEl('strong',n.title||'Announcement'),ciEl('p',n.message||''));el.append(words,h72Tag(n.importance||'Information','orange'));
+ }
+}
+function h72GoSeason(se,tab,section){
+ if(!se){h72ShowSeasons();return}
+ if(!CFG.tabs.some(t=>t.id===tab&&t.on)){toast('This section is disabled in Settings.');return}
+ if(ciDialog?.open)ciDialog.close();
+ h72Selected=se.id;if(tab==='hrs'&&section!=null)h70HoursTabs.set(se.id,section);
+ v4Go(se.id,tab);window.scrollTo(0,0);
+}
+function h72ShowOverview(){
+ if(!h72Enabled()||role!=='admin'||!v4CanNavigate())return;
+ if(ciDialog?.open)ciDialog.close();h72WantOverview=true;h72Home='overview';
+ try{v4Go(null)}finally{h72WantOverview=false}
+}
+function h72ShowSeasons(create=false){
+ if(!h72Enabled()||role!=='admin'||!v4CanNavigate())return;
+ if(ciDialog?.open)ciDialog.close();h72Home='seasons';v4Go(null);
+ if(create){const d=app().querySelector('.v60-home-create');if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('#sn')?.focus()}}
+}
+function h72Chart(se,rows){
+ const chart=ciEl('div',null,'h72-chart'),sub=ciEl('div',null,'h72-chart-sub');
+ const days=(se?.hr?.days||[]).filter(d=>d.status!=='Cancelled').slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).slice(-8);
+ if(!days.length){h72Empty(chart,'No match days yet. Create one in the hours register.');return chart}
+ const vals=days.map(d=>({d,v:h72Round(rows.reduce((n,r)=>n+r.hist.filter(h=>h.d.id===d.id).reduce((sum,h)=>sum+Number(h.h||0),0),0))}));
+ const max=Math.max(1,...vals.map(x=>x.v)),scroll=ciEl('div',null,'h72-chart-scroll'),bars=ciEl('div',null,'h72-bars'),labels=ciEl('div',null,'h72-bar-labels');scroll.style.setProperty('--h72-bars',String(vals.length));
+ sub.append(ciEl('span','Calculated match-day hours'),ciEl('span',se.sport));
+ bars.setAttribute('role','img');bars.setAttribute('aria-label',vals.map(({d,v})=>(d.name||'Match day')+': '+v+' hours').join('; '));
+ for(const {d,v} of vals){
+  const col=ciEl('div',null,'h72-bar-col'),bar=ciEl('i',null,v===0?'zero':'');bar.style.setProperty('--h72-height',Math.max(2,v/max*82)+'%');
+  col.title=(d.name||'Match day')+' · '+fmt(d.date)+' · '+v+' hours';col.append(ciEl('b',v.toFixed(1)),bar);bars.append(col);
+  const label=ciEl('span',String(d.name||'Match day').replace(/^match\s*day\s*/i,'MD ')||'Match day');label.title=fmt(d.date);labels.append(label);
+ }
+ scroll.append(bars,labels);chart.append(sub,scroll);return chart;
+}
+function h72CheckState(){
+ const loaded=!!ciLast,s=ciState||{},review=loaded&&s.phase==='review',text=!loaded?'Check-in status unavailable':({locked:'Check-in is locked',open:'Check-in in progress',review:'Awaiting Executive approval',approved:'Check-in approved'}[s.phase]||'No active check-in');
+ return {loaded,review,text,desc:s.session?(s.day_label||s.label||'Match-day attendance'):'Match-day attendance'};
+}
+function h72UpdateLive(){
+ if(!h72HomeActive())return;
+ const root=document.getElementById('h72-dashboard');if(!root)return;
+ const st=h72CheckState(),key=JSON.stringify([st.loaded,st.review,st.text,st.desc,currentNotice?.updated_at,noticeActive(currentNotice)]);
+ if(root.dataset.liveKey===key)return;root.dataset.liveKey=key;
+ const b=root.querySelector('[data-h72-approval] b');if(b)b.textContent=st.loaded?(st.review?'1':'0'):'—';
+ const d=root.querySelector('[data-h72-approval] small');if(d)d.textContent=st.loaded?'Check-in sessions awaiting review':'Waiting for check-in status';
+ const rr=root.querySelector('[data-h72-review-text]');if(rr)rr.textContent=st.loaded?(st.review?'1 check-in awaiting approval':'No check-ins awaiting approval'):'Approval status unavailable';
+ const check=root.querySelector('[data-h72-check-text]');if(check)check.textContent=st.text;
+ const desc=root.querySelector('[data-h72-check-desc]');if(desc)desc.textContent=st.desc;
+ h72UpdateNotice();
+ const activity=root.querySelector('[data-h72-activity]');if(activity){const se=h72Season();h72PaintActivity(activity,se,se?calc(se):[])}
+}
+function h72Activity(se,rows){
+ const events=[];
+ const seen=new Set();
+ for(const h of rows.flatMap(r=>r.hist)){
+  if(h.d.status!=='Completed'||!h.d.date||seen.has(h.d.id))continue;
+  seen.add(h.d.id);events.push({date:h.d.date,label:(h.d.name||'Match day')+' · attendance recorded',desc:fmt(h.d.date)+' · '+se.sport});
+ }
+ for(const d of se?.hr?.days||[])if(d.status==='Completed'&&d.date&&!seen.has(d.id))events.push({date:d.date,label:(d.name||'Match day')+' · marked completed',desc:fmt(d.date)+' · '+se.sport});
+ if(noticeActive(currentNotice)&&currentNotice.updated_at){let t=new Date(currentNotice.updated_at);if(Number.isFinite(t.valueOf()))events.push({date:t.toISOString(),label:'Announcement updated',desc:t.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})})}
+ return events.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+}
+function h72PaintActivity(body,se,rows){
+ body.replaceChildren();
+ for(const a of h72Activity(se,rows))body.append(h72Row(a.label,a.desc,'dot'));
+ if(!body.children.length)h72Empty(body,'No dated records yet.');
+ const note=ciEl('p','Based on record dates, not an edit history.','h72-empty');note.style.padding='7px 0 10px';body.append(note);
+}
+function h72Dashboard(){
+ if(!h72HomeActive())return;
+ const main=app().querySelector('main');if(!main)return;
+ const old=main.querySelector('#h72-dashboard');if(old)old.remove();
+ const se=h72Season(),rows=se?calc(se):[],stats=h72Stats(se,rows),root=ciEl('section',null,'h72-dashboard');root.id='h72-dashboard';
+ const head=ciEl('div',null,'h72-heading'),words=ciEl('div'),k=ciEl('div',null,'h72-eyebrow');k.append(ciEl('span',null,'h72-dot'),ciEl('span','Executive workspace'+(se?' · '+se.name:'')));
+ words.append(k,ciEl('h1',CFG.homeTitle&&CFG.homeTitle!=='Your workspace.'?CFG.homeTitle:'Program overview'),ciEl('p',CFG.homeSubtitle&&CFG.homeSubtitle!=='Manage seasons, people and match operations.'?CFG.homeSubtitle:'Manage intramural programs, records and match operations.'));
+ head.append(words,h72Link('New season',()=>h72ShowSeasons(true),true));root.append(head,h72NoticeNode());
+ if(CFG.homeStats!==false){
+  const metrics=ciEl('div',null,'h72-metrics'),approval=h72Metric('Awaiting approval','—','Waiting for check-in status','accounts');approval.dataset.h72Approval='';
+  metrics.append(h72Metric('Registered officials',se?.officials?.length||0,'In selected season','directory'),h72Metric('Recorded hours',stats.hours.toFixed(1),'Includes recorded bonus hours','hrs'),h72Metric('Attendance rate',stats.rate,stats.completed+' completed match days · marked records only','att'),approval);root.append(metrics);
+ }
+ const columns=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');
+ const graph=h72Panel('Volunteer hours by match day',h72Link('Hours register',()=>h72GoSeason(h72Season(),'hrs',0)));graph.body.append(h72Chart(se,rows));left.append(graph.panel);
+ if(CFG.homeUpcoming!==false){
+  const upcoming=h72Panel('Upcoming match days',h72Link('Full schedule',()=>h72GoSeason(h72Season(),'hrs',1)));
+  const list=(se?.hr?.days||[]).filter(d=>d.status==='Scheduled'&&(!d.date||d.date>=today())).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).slice(0,5);
+  for(const d of list){const tail=h72Tag('Scheduled');upcoming.body.append(h72Row(d.name||'Match day',d.date?fmt(d.date)+' · '+(d.type||'Match day'):'Date not set','calendar','',tail))}
+  if(!list.length)h72Empty(upcoming.body,'No upcoming match days scheduled.');left.append(upcoming.panel);
+ }
+ const programs=h72Panel('Current programs',h72Link('Manage',()=>h72ShowSeasons()));
+ const year=se?masterYear(se):null,programList=(S.seasons||[]).filter(s=>(!s.arch||s.id===se?.id)&&(!se||year===null||masterYear(s)===year));
+ for(const s of programList){const days=s.hr?.days||[],state=s.arch?'Archived':days.some(d=>d.status==='Scheduled')?'Scheduled':days.length&&days.every(d=>['Completed','Cancelled'].includes(d.status))?'Finished':'Not scheduled';const action=h72Link('Open',()=>h72GoSeason(s,CFG.tabs.find(t=>t.on)?.id||'teams'));action.setAttribute('aria-label','Open '+s.sport+' '+s.name);const tail=ciEl('span',null,'h72-program-tail');tail.append(h72Tag(state,state==='Finished'?'green':s.arch?'gray':''),action);programs.body.append(h72Row(s.sport,s.name+' · '+s.officials.length+' officials · '+s.teams.length+' teams','layers','',tail))}
+ if(!programList.length)h72Empty(programs.body,'No seasons yet. Create your first program.');left.append(programs.panel);
+ const actions=h72Panel('Action centre');
+ const review=h72Row('Approval status unavailable','Review submitted check-in attendance','accounts','',h72Link('Review',ciOpen));review.querySelector('strong').dataset.h72ReviewText='';
+ const check=h72Row('Check-in status unavailable','Match-day attendance','att','green',h72Link('Open',ciOpen));check.querySelector('strong').dataset.h72CheckText='';check.querySelector('small').dataset.h72CheckDesc='';
+ actions.body.append(review,check,h72Row('Officials roster','Search and manage season assignments','directory','blue',h72Link('View',masterOpen)),h72Row('Hours and reports','Open the selected season’s exports','file','blue',h72Link('View',()=>h72GoSeason(h72Season(),'hrs',4))));right.append(actions.panel);
+ const activity=h72Panel('Recent activity');activity.body.dataset.h72Activity='';h72PaintActivity(activity.body,se,rows);right.append(activity.panel);
+ columns.append(left,right);root.append(columns);main.prepend(root);h72UpdateNotice();h72UpdateLive();
+}
+function h72OfficialOverview(){
+ if(!h72Enabled()||role!=='official'||officialTab!=='overview'||!officialData)return;
+ const main=app().querySelector('main');if(!main||main.querySelector('.h72-official-overview'))return;
+ const all=officialRows(),rows=all.filter(r=>(officialYear==='all'||yearOf(r.se)===officialYear)&&(officialSeason==='all'||r.se.id===officialSeason));
+ if(!all.length)return;
+ const completed=rows.flatMap(r=>r.hist.map(h=>({...h,se:r.se}))).filter(h=>h.d.status==='Completed'&&['P','L','L-E','A','A-E'].includes(h.st));
+ const attendance=completed.filter(h=>['P','L','L-E'].includes(h.st)).length,sum=rs=>h72Round(rs.reduce((a,r)=>a+Number(r.total||0),0));
+ const root=ciEl('section',null,'h72-official-overview'),metrics=ciEl('div',null,'h72-metrics');
+ root.append(h72NoticeNode());metrics.append(h72Metric('Selected hours',sum(rows).toFixed(1)+' h','For the selected year / season','hrs'),h72Metric('All-time hours',sum(all).toFixed(1)+' h','Across linked records','overview'),h72Metric('Attendance',completed.length?Math.round(attendance/completed.length*100)+'%':'—',attendance+' of '+completed.length+' marked match days','att'),h72Metric('Season memberships',new Set(all.map(r=>r.se.id)).size,'Linked to your account','layers'));root.append(metrics);
+ const columns=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');
+ const go=tab=>{officialTab=tab;renderOfficial();window.scrollTo(0,0)};
+ const recent=h72Panel('Recent attendance',h72Link('Attendance history',()=>go('attendance')));
+ const sorted=completed.slice().sort((a,b)=>String(b.d.date).localeCompare(String(a.d.date))).slice(0,6);
+ const wrap=ciEl('div',null,'h72-table-wrap'),table=ciEl('table',null,'h72-table'),thead=ciEl('thead'),tr=ciEl('tr'),tbody=ciEl('tbody');
+ for(const name of ['Date','Match day','Attendance','Hours']){const th=ciEl('th',name);th.scope='col';tr.append(th)}thead.append(tr);table.append(thead,tbody);
+ for(const h of sorted){const row=ciEl('tr'),name=ciEl('td'),state=ciEl('td');name.append(ciEl('strong',h.d.name||'Match day'),ciEl('br'),ciEl('small',h.se.sport));state.append(h72Tag(ST.find(x=>x[0]===h.st)?.[1]||h.st,['P','L-E'].includes(h.st)?'green':h.st==='A'?'orange':'gray'));row.append(ciEl('td',fmt(h.d.date)||'—'),name,state,ciEl('td',h72Round(Number(h.h||0)).toFixed(1)+' h'));tbody.append(row)}
+ if(sorted.length){wrap.append(table);recent.body.append(wrap)}else h72Empty(recent.body,'No completed attendance has been recorded for this selection.');left.append(recent.panel);
+ const membership=h72Panel('My memberships');for(const r of rows)membership.body.append(h72Row(r.se.sport,r.se.name,'layers','',h72Tag(r.total+' h','green')));if(!rows.length)h72Empty(membership.body,'No linked seasons in this selection.');left.append(membership.panel);
+ const hours=h72Panel('My volunteer record',h72Link('View my hours',()=>go('hours')));const total=sum(rows),target=h72Round(rows.reduce((n,r)=>n+Number(r.target||0),0)),tracked=rows.filter(r=>r.target>0),targetHours=h72Round(tracked.reduce((n,r)=>n+Number(r.total||0),0));
+ hours.body.append(h72Row('Recorded hours',total.toFixed(1)+' hours in this selection','hrs','green'));
+ if(target>0){const progress=ciEl('div',null,'h72-progress'),fill=ciEl('i');fill.style.width=Math.min(100,targetHours/target*100)+'%';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Progress toward configured hour targets');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(target));progress.setAttribute('aria-valuenow',String(Math.min(target,targetHours)));progress.append(fill);hours.body.append(progress,ciEl('p',targetHours+' / '+target+' h across seasons with configured targets','h72-progress-copy'))}
+ else hours.body.append(ciEl('p','No hour target configured for this selection.','h72-progress-copy'));
+ const exports=h72Panel('Personal reports');exports.body.append(h72Row('Volunteer hours statement','Download your personal PDF','file','blue',h72Link('Download',()=>document.getElementById('opdf')?.click())),h72Row('Profile details','View your linked official record','profile','',h72Link('View',()=>go('profile'))));right.append(hours.panel,exports.panel);
+ if(ciCanAccess()){const check=h72Panel('Match operations');check.body.append(h72Row('Check-in workspace','Open your assigned check-in tools','att','green',h72Link('Open',ciOpen)));right.append(check.panel)}
+ columns.append(left,right);root.append(columns);const filters=main.querySelector('.official-filters');if(filters)filters.after(root);else main.prepend(root);
+ // Keep the original personal hours download and summary available for the existing action handler.
+ for(const p of main.querySelectorAll(':scope > .h70-panel,:scope > .h70-split'))p.hidden=true;
+ h72UpdateNotice();
+}
+function h72AddNav(nav,label,icon,fn,kind){
+ const b=ciButton(label,()=>{if(!h72Enabled()||!v4CanNavigate())return;h69SetDrawer(false);fn()},'');b.dataset.h72Nav=kind;b.replaceChildren();b.insertAdjacentHTML('afterbegin',h72Icon(icon));b.append(ciEl('span',label));return b
+}
+function h72Shell(){
+ const enabled=h72Enabled();document.body.classList.toggle('h72-lab',enabled);document.body.classList.toggle('h72-dashboard',h72HomeActive());
+ const portal=bar().querySelector('.portalbar'),side=document.getElementById('h69-sidebar');
+ if(!enabled||!portal||!side){portal?.querySelector('.h72-season-picker')?.remove();return}
+ const mark=side.querySelector('.h69-brandmark');if(mark&&mark.dataset.h72Brand!=='1'){mark.dataset.h72Brand='1';mark.textContent='H.';mark.setAttribute('aria-hidden','true')}
+ const subtitle=side.querySelector('.h69-brand small');if(subtitle)subtitle.textContent='INTRAMURALS';
+ if(role!=='admin')return;
+ const nav=side.querySelector('.h69-nav');if(!nav)return;
+ let overview=nav.querySelector('[data-h72-nav=overview]');
+ if(!overview){const first=nav.querySelector('button');overview=h72AddNav(nav,'Overview','home',h72ShowOverview,'overview');if(first){first.before(overview);first.dataset.h72AllSeasons='1';first.querySelector('span').textContent='Seasons & programs'}else nav.prepend(overview)}
+ const home=nav.querySelector('[data-h72-all-seasons]'),isDash=h72HomeActive()&&!ciDialog?.open;
+ if(isDash){overview.setAttribute('aria-current','page');home?.removeAttribute('aria-current')}else{overview.removeAttribute('aria-current');if(home&&!cur()&&!masterPage&&S.page!=='set'&&!ciDialog?.open)home.setAttribute('aria-current','page');else home?.removeAttribute('aria-current')}
+ const isSeason=!!cur(),sel=h72Season();
+ if(!nav.querySelector('[data-h72-nav=approvals]')){
+  const directory=[...nav.querySelectorAll('button')].find(b=>b.textContent.trim()==='Officials directory'),anchor=directory||home||overview;
+  const nodes=[];
+  if(!isSeason){
+   nodes.push(h72AddNav(nav,'Attendance office','att',()=>h72GoSeason(h72Season(),'att'),'attendance'),h72AddNav(nav,'Hours register','hrs',()=>h72GoSeason(h72Season(),'hrs',0),'hours'));
+  }
+  nodes.push(h72AddNav(nav,'Approvals','accounts',ciOpen,'approvals'),h72AddNav(nav,'Schedule','calendar',()=>h72GoSeason(cur()||h72Season(),'hrs',1),'schedule'),h72AddNav(nav,'Reports','file',()=>h72GoSeason(cur()||h72Season(),'hrs',4),'reports'));
+  if(!isSeason)nodes.push(h72AddNav(nav,CFG.checkinLabel||'Check-In','att',ciOpen,'checkin'));
+  anchor.after(...nodes);
+ }
+ const a=nav.querySelector('[data-h72-nav=approvals]'),st=h72CheckState();let count=a?.querySelector('.h72-count');if(st.review&&!count&&a){count=ciEl('span','1','h72-count');a.append(count)}else if(!st.review)count?.remove();
+ if(ciDialog?.open&&!isSeason)nav.querySelector('[data-h72-nav=checkin]')?.setAttribute('aria-current','page');else nav.querySelector('[data-h72-nav=checkin]')?.removeAttribute('aria-current');
+ const crumb=portal.querySelector('.h69-crumb');if(crumb&&isDash)crumb.replaceChildren(ciEl('span','Hyacks ONE.'),ciEl('span','›'),ciEl('strong','Overview'));
+ let picker=portal.querySelector('.h72-season-picker');
+ if(!picker){picker=ciEl('select',null,'h72-season-picker');picker.setAttribute('aria-label','Selected season');const account=portal.querySelector('.account-menu');if(account)account.before(picker);else portal.append(picker);picker.onchange=()=>{if(!v4CanNavigate())return;h72Selected=picker.value;if(h72HomeActive()){h72Dashboard();h72Shell()}else if(picker.value)h72GoSeason(S.seasons.find(s=>s.id===picker.value),S.tab||'teams')}}
+ const current=cur(),options=S.seasons.filter(s=>!s.arch||s.id===sel?.id||s.id===current?.id),wanted=current?.id||sel?.id||'';
+ const sig=JSON.stringify(options.map(s=>[s.id,s.sport,s.name,s.arch]));if(picker.dataset.h72Sig!==sig){picker.dataset.h72Sig=sig;picker.replaceChildren();if(!options.length)picker.append(new Option('No seasons yet',''));for(const s of options)picker.append(new Option(s.sport+' · '+s.name,s.id))}picker.value=wanted;
+}
+const h72BaseInterface=h70InterfaceButton;
+h70InterfaceButton=function(){
+ h72BaseInterface();const group=bar().querySelector('[data-h70-interface]');if(!group)return;
+ let lab=group.querySelector('[data-h70-mode=lab]');if(!lab){lab=ciButton('Portal Lab · 7.2',()=>h70SetMode('lab'));lab.dataset.h70Mode='lab';group.insertBefore(lab,group.querySelector('button'))}
+ for(const b of group.querySelectorAll('button')){const active=h72Lab&&h70Mode==='modern'?b.dataset.h70Mode==='lab':b.dataset.h70Mode===h70Mode;b.setAttribute('aria-pressed',String(active));b.style.fontWeight=active?'800':'600';b.style.textDecoration=active?'underline':'none'}
+ const foot=document.querySelector('.h69-sidefoot .h70-interface');if(foot){foot.textContent=h72Lab&&h70Mode==='modern'?'Switch to 7.1 layout':'Switch to Portal Lab';foot.onclick=()=>h70SetMode(h72Lab&&h70Mode==='modern'?'modern':'lab')}
+};
+const h72BaseSetMode=h70SetMode;
+h70SetMode=function(mode){
+ if(!ready||!v4CanNavigate()||!['lab','modern','previous','original'].includes(mode))return;
+ h72Lab=mode==='lab';try{localStorage.setItem('hyacks-one-lab-layout',h72Lab?'on':'off')}catch{}
+ h69Signature='';document.body.classList.remove('h72-lab','h72-dashboard');if(h72Lab)h72Home='overview';
+ bar().querySelector('.h72-season-picker')?.remove();
+ h72BaseSetMode(mode==='lab'?'modern':mode);
+ h72Shell();h70InterfaceButton();
+};
+const h72BaseGo=v4Go;
+v4Go=function(seId,tab){if(seId)h72Selected=seId;else if(!h72WantOverview)h72Home='seasons';h72BaseGo(seId,tab)};
+const h72BaseCommands=v4Commands;
+v4Commands=function(){const items=h72BaseCommands();if(h72Enabled()&&role==='admin')items.unshift({name:'Program overview',group:'Workspace',run:h72ShowOverview});return items};
+const h72BaseShell=h69Shell;
+h69Shell=function(){h72BaseShell();h72Shell()};
+const h72BaseRender=render;
+render=function(){h72BaseRender();if(h72HomeActive())h72Dashboard();h72Shell()};
+const h72BaseOfficial=renderOfficial;
+renderOfficial=function(){h72BaseOfficial();h72OfficialOverview();h72Shell()};
+const h72BaseNotice=syncNoticeDisplay;
+syncNoticeDisplay=function(){h72BaseNotice();h72UpdateNotice();h72UpdateLive()};
+const h72BaseCIRefresh=ciRefresh;
+ciRefresh=async function(){await h72BaseCIRefresh();if(h72Enabled()){h72UpdateLive();h72Shell()}};
+const h72BaseCICall=ciCall;
+ciCall=async function(...args){await h72BaseCICall(...args);if(h72Enabled()){h72UpdateLive();h72Shell()}};
+const h72BaseClear=clearSession;
+clearSession=function(){h72BaseClear();h72Selected='';h72Home='overview';document.body.classList.remove('h72-lab','h72-dashboard')};
+const h72BaseLogin=loginScreen;
+loginScreen=function(message=''){document.body.classList.remove('h72-lab','h72-dashboard');h72BaseLogin(message)};
 
 setInterval(ciRefresh,2000);
 
