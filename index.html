@@ -421,7 +421,11 @@ body.h72-lab[data-h74-theme] .h74-selected{background:var(--h74-action);border-c
 .h75-theme-preview.h72-tag{padding:5px 8px}
 .h75-theme-preview[data-h74-theme=official]{--h74-sidebar:#713117}
 .h75-theme-preview[data-h74-theme=executive]{--h74-sidebar:#10253e}
-.h75-sport-icon{font-size:23px;display:inline-flex;align-items:center;justify-content:center;line-height:1.2;flex:none}
+.h75-sport-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;color:inherit;line-height:1}
+.h75-sport-icon svg{width:23px;height:23px;display:block;overflow:visible}
+.h75-sport-icon[hidden],.h72-tile:has(>.h75-sport-icon[hidden]){display:none}
+.h75-create-icon-preview{display:inline-flex;align-items:center;gap:8px;color:var(--muted);min-height:34px;margin:0 4px;flex:none}
+.h75-season-name>.h75-sport-icon,.h75-season-preview>.h75-sport-icon{color:var(--accent,#b74417)}
 .h75-season-name,.h75-season-preview{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .h75-season-preview{border:1px solid var(--line);border-radius:9px;padding:12px}
 .h75-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1574,7 +1578,7 @@ function h72Chart(se,rows){
  bars.setAttribute('role','img');bars.setAttribute('aria-label',vals.map(({d,v})=>(d.name||'Match day')+': '+v+' hours').join('; '));
  for(const {d,v} of vals){
   const col=ciEl('div',null,'h72-bar-col'),bar=ciEl('i',null,v===0?'zero':'');bar.style.setProperty('--h72-height',Math.max(2,v/max*82)+'%');
-  col.title=(d.name||'Match day')+' · '+fmt(d.date)+' · '+v+' hours';col.append(ciEl('b',v.toFixed(1)),bar);bars.append(col);
+  col.title=(d.name||'Match day')+' · '+fmt(d.date)+' · '+v+' hours';col.append(ciEl('b',h751Hours(v)),bar);bars.append(col);
   const label=ciEl('span',String(d.name||'Match day').replace(/^match\s*day\s*/i,'MD ')||'Match day');label.title=fmt(d.date);labels.append(label);
  }
  scroll.append(bars,labels);chart.append(sub,scroll);return chart;
@@ -1623,7 +1627,7 @@ function h72Dashboard(){
  head.append(words,h72Link('New season',()=>h72ShowSeasons(true),true));root.append(head,h72NoticeNode());
  if(CFG.homeStats!==false){
   const metrics=ciEl('div',null,'h72-metrics'),approval=h72Metric('Awaiting approval','—','Waiting for check-in status','accounts');approval.dataset.h72Approval='';
-  metrics.append(h72Metric('Registered officials',se?.officials?.length||0,'In selected season','directory'),h72Metric('Recorded hours',stats.hours.toFixed(1),'Includes recorded bonus hours','hrs'),h72Metric('Attendance rate',stats.rate,stats.completed+' completed match days · marked records only','att'),approval);root.append(metrics);
+  metrics.append(h72Metric('Registered officials',se?.officials?.length||0,'In selected season','directory'),h72Metric('Recorded hours',h751Hours(stats.hours),'Includes recorded bonus hours','hrs'),h72Metric('Attendance rate',stats.rate,stats.completed+' completed match days · marked records only','att'),approval);root.append(metrics);
  }
  const columns=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');
  const graph=h72Panel('Volunteer hours by match day',h72Link('Hours register',()=>h73GoHours(h72Season(),1)));graph.body.append(h72Chart(se,rows));left.append(graph.panel);
@@ -1652,18 +1656,18 @@ function h72OfficialOverview(){
  const completed=rows.flatMap(r=>r.hist.map(h=>({...h,se:r.se}))).filter(h=>h.d.status==='Completed'&&['P','L','L-E','A','A-E'].includes(h.st));
  const attendance=completed.filter(h=>['P','L','L-E'].includes(h.st)).length,sum=rs=>h72Round(rs.reduce((a,r)=>a+Number(r.total||0),0));
  const root=ciEl('section',null,'h72-official-overview'),metrics=ciEl('div',null,'h72-metrics');
- root.append(h72NoticeNode());metrics.append(h72Metric('Selected hours',sum(rows).toFixed(1)+' h','For the selected year / season','hrs'),h72Metric('All-time hours',sum(all).toFixed(1)+' h','Across linked records','overview'),h72Metric('Attendance',completed.length?Math.round(attendance/completed.length*100)+'%':'—',attendance+' of '+completed.length+' marked match days','att'),h72Metric('Season memberships',new Set(all.map(r=>r.se.id)).size,'Linked to your account','layers'));root.append(metrics);
+ root.append(h72NoticeNode());metrics.append(h72Metric('Selected hours',h751Hours(sum(rows))+' h','For the selected year / season','hrs'),h72Metric('All-time hours',h751Hours(sum(all))+' h','Across linked records','overview'),h72Metric('Attendance',completed.length?Math.round(attendance/completed.length*100)+'%':'—',attendance+' of '+completed.length+' marked match days','att'),h72Metric('Season memberships',new Set(all.map(r=>r.se.id)).size,'Linked to your account','layers'));root.append(metrics);
  const columns=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');
  const go=tab=>{officialTab=tab;renderOfficial();window.scrollTo(0,0)};
  const recent=h72Panel('Recent attendance',h72Link('Attendance history',()=>go('attendance')));
  const sorted=completed.slice().sort((a,b)=>String(b.d.date).localeCompare(String(a.d.date))).slice(0,6);
  const wrap=ciEl('div',null,'h72-table-wrap'),table=ciEl('table',null,'h72-table'),thead=ciEl('thead'),tr=ciEl('tr'),tbody=ciEl('tbody');
  for(const name of ['Date','Match day','Attendance','Hours']){const th=ciEl('th',name);th.scope='col';tr.append(th)}thead.append(tr);table.append(thead,tbody);
- for(const h of sorted){const row=ciEl('tr'),name=ciEl('td'),state=ciEl('td');name.append(ciEl('strong',h.d.name||'Match day'),ciEl('br'),ciEl('small',h.se.sport));state.append(h72Tag(ST.find(x=>x[0]===h.st)?.[1]||h.st,['P','L-E'].includes(h.st)?'green':h.st==='A'?'orange':'gray'));row.append(ciEl('td',fmt(h.d.date)||'—'),name,state,ciEl('td',h72Round(Number(h.h||0)).toFixed(1)+' h'));tbody.append(row)}
+ for(const h of sorted){const row=ciEl('tr'),name=ciEl('td'),state=ciEl('td');name.append(ciEl('strong',h.d.name||'Match day'),ciEl('br'),ciEl('small',h.se.sport));state.append(h72Tag(ST.find(x=>x[0]===h.st)?.[1]||h.st,['P','L-E'].includes(h.st)?'green':h.st==='A'?'orange':'gray'));row.append(ciEl('td',fmt(h.d.date)||'—'),name,state,ciEl('td',h751Hours(h.h)+' h'));tbody.append(row)}
  if(sorted.length){wrap.append(table);recent.body.append(wrap)}else h72Empty(recent.body,'No completed attendance has been recorded for this selection.');left.append(recent.panel);
  const membership=h72Panel('My memberships');for(const r of rows)membership.body.append(h72Row(r.se.sport,r.se.name,'layers','',h72Tag(r.total+' h','green')));if(!rows.length)h72Empty(membership.body,'No linked seasons in this selection.');left.append(membership.panel);
  const hours=h72Panel('My volunteer record',h72Link('View my hours',()=>go('hours')));const total=sum(rows),target=h72Round(rows.reduce((n,r)=>n+Number(r.target||0),0)),tracked=rows.filter(r=>r.target>0),targetHours=h72Round(tracked.reduce((n,r)=>n+Number(r.total||0),0));
- hours.body.append(h72Row('Recorded hours',total.toFixed(1)+' hours in this selection','hrs','green'));
+ hours.body.append(h72Row('Recorded hours',h751Hours(total)+' hours in this selection','hrs','green'));
  if(target>0){const progress=ciEl('div',null,'h72-progress'),fill=ciEl('i');fill.style.width=Math.min(100,targetHours/target*100)+'%';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Progress toward configured hour targets');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(target));progress.setAttribute('aria-valuenow',String(Math.min(target,targetHours)));progress.append(fill);hours.body.append(progress,ciEl('p',targetHours+' / '+target+' h across seasons with configured targets','h72-progress-copy'))}
  else hours.body.append(ciEl('p','No hour target configured for this selection.','h72-progress-copy'));
  const exports=h72Panel('Personal reports');exports.body.append(h72Row('Volunteer hours statement','Download your personal PDF','file','blue',h72Link('Download',()=>document.getElementById('opdf')?.click())),h72Row('Profile details','View your linked official record','profile','',h72Link('View',()=>go('profile'))));right.append(hours.panel,exports.panel);
@@ -1764,7 +1768,8 @@ function h73Table(headers){const wrap=ciEl('div',null,'h73-tablewrap'),table=ciE
 function h73TR(values){const tr=ciEl('tr');for(const v of values){const cell=ciEl('td');if(v instanceof Node)cell.append(v);else cell.textContent=String(v??'—');tr.append(cell)}return tr}
 function h73Empty(t,txt){const tr=ciEl('tr'),td=ciEl('td',txt,'h73-empty');td.colSpan=t.table.querySelectorAll('th').length;tr.append(td);t.body.append(tr)}
 function h73Status(st){const tone=['Completed','Present','Approved','Active','P'].includes(st)?'green':['Absent','Rejected','Cancelled','A','A-E','Locked'].includes(st)?'red':['Pending','Late','Late Excused','L','L-E','Review'].includes(st)?'orange':'gray';return h72Tag(ST.find(x=>x[0]===st)?.[1]||st||'Not marked',tone)}
-function h73H(n){return (Number(n)||0).toFixed(2)+' h'}
+function h751Hours(n){const value=Number(n);return Number.isFinite(value)?String(Number(value.toFixed(2))):'0'}
+function h73H(n){return h751Hours(n)+' h'}
 function h73OfficialSelection(){const all=officialRows(),rows=all.filter(r=>(officialYear==='all'||yearOf(r.se)===officialYear)&&(officialSeason==='all'||r.se.id===officialSeason));return {all,rows,latest:rows[0]||(officialYear==='all'&&officialSeason==='all'?all[0]:undefined)}}
 function h73History(rows){return rows.flatMap(r=>r.hist.map(h=>({...h,se:r.se}))).filter(h=>h.st).sort((a,b)=>String(a.d.date||'').localeCompare(String(b.d.date||'')))}
 function h73HistoryPanel(rows,title='Attendance history'){
@@ -2024,7 +2029,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','reports','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.5'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.5.1'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
 };
 h72Shell=h73Shell;
@@ -2052,9 +2057,28 @@ const h74OldCommands=v4Commands;v4Commands=function(){if(role!=='official')retur
 
 /* 7.5 — scoped role options, season management and calendar editing. */
 const h75Themes={official:'Burnt orange',executive:'Midnight navy',slate:'Slate',teal:'Deep teal',forest:'Forest green',purple:'Royal purple',burgundy:'Burgundy',blue:'Ocean blue',rose:'Deep rose',indigo:'Indigo',charcoal:'Charcoal'};
-const h75Icons={auto:'Automatic',volleyball:'🏐 Volleyball',basketball:'🏀 Basketball',soccer:'⚽ Soccer / futsal',badminton:'🏸 Badminton',tennis:'🎾 Tennis',tabletennis:'🏓 Table tennis',hockey:'🏒 Hockey',football:'🏈 Football',baseball:'⚾ Baseball',softball:'🥎 Softball',rugby:'🏉 Rugby',running:'🏃 Track / running',swimming:'🏊 Swimming',ultimate:'🥏 Ultimate',trophy:'🏆 General sport',medal:'🏅 Tournament',none:'No icon'};
+const h75Icons={auto:'Automatic',volleyball:'Volleyball',basketball:'Basketball',soccer:'Soccer / futsal',badminton:'Badminton',tennis:'Tennis',tabletennis:'Table tennis',hockey:'Hockey',football:'Football',baseball:'Baseball',softball:'Softball',rugby:'Rugby',running:'Track / running',swimming:'Swimming',ultimate:'Ultimate',trophy:'General sport',medal:'Tournament',none:'No icon'};
+// Original, monochrome sport glyphs; each uses the shared 24 × 24 stroke grid.
+const h751SportPaths={
+ volleyball:'<circle cx="12" cy="12" r="9.5"/><path d="M12 12c.2-4.5 2.6-7.3 6.2-8.1M12 12c-4.1-2.2-7.4-1.3-9.5 1.7M12 12c2.9 3.6 2.9 7.1.4 9.5M8.2 10.8c0-3.5 1.4-6.2 4.1-8.3M14 15.5c3.4-1 5.9-3.2 7.2-6.4M10 15.5c-3.5.9-5.2.3-6.9-1"/>',
+ basketball:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5v19M5.3 5.3c5 3.2 5 10.2 0 13.4M18.7 5.3c-5 3.2-5 10.2 0 13.4"/>',
+ soccer:'<circle cx="12" cy="12" r="9.5"/><path d="m12 8-4.5 3.3 1.7 5.2h5.6l1.7-5.2L12 8Zm0 0V2.5m-4.5 8.8-4.8-1.5m6.5 6.7-3 3.1m8.6-3.1 3 3.1m-1.3-8.3 4.8-1.5"/>',
+ badminton:'<path d="m4 4 10.4 3.1 5.9 6.4-4.2 4.2-6.4-5.9L4 4Zm0 0 11.8 11.5M8.1 5.2l8.6 9M5.8 8l8.8 8.5M16 17.6l1.3 1.9a3 3 0 0 0 4.2-4.2l-1.3-1.9"/>',
+ tennis:'<circle cx="12" cy="12" r="9.5"/><path d="M5.3 5.3c5.2 3.1 5.2 10.3 0 13.4M18.7 5.3c-5.2 3.1-5.2 10.3 0 13.4"/>',
+ tabletennis:'<path d="M6 15.5C2 11.4 2.8 6 6.4 3.6c3.8-2.5 8.6-.9 11.2 3 2.4 3.5 1.1 7.7-2.8 9.9l-1.4.8-4.2 4.2-2.8-2.8 3.2-3.2M5 13l10 3"/><circle cx="20" cy="4.5" r="1.5"/>',
+ hockey:'<path d="m19.5 2.5 2 1.5L9 18.5H4.5a2.5 2.5 0 0 1-2.5-2.5v-1h5L19.5 2.5ZM14 20.1c0-.9 1.8-1.6 4-1.6s4 .7 4 1.6-1.8 1.6-4 1.6-4-.7-4-1.6Z"/>',
+ football:'<path d="M3 21C2 12 9 4 21 3c1 9-6 17-18 18Z"/><path d="m8.5 15.5 7-7m-8 4 4 4m-1.5-7 4 4m-1.5-7 4 4M3.5 15.5l5 5M15.5 3.5l5 5"/>',
+ baseball:'<circle cx="12" cy="12" r="9.5"/><path d="M5 5.5c5.5 3 5.5 10 0 13M19 5.5c-5.5 3-5.5 10 0 13M6 8l3-.5M7 11l3 .2M6.2 14.5l3 1M18 8l-3-.5M17 11l-3 .2M17.8 14.5l-3 1"/>',
+ softball:'<circle cx="12" cy="12" r="9.5"/><path d="M3.2 8.7c7 3.3 13.4 3.3 17.6 0M3.2 15.3c7-3.3 13.4-3.3 17.6 0M6 9l-1 3m4-2-.5 2m4-2v2m4-2 .5 2m3.5-3 1 3"/>',
+ rugby:'<path d="M2 12c4-6 9-8 10-8s6 2 10 8c-4 6-9 8-10 8S6 18 2 12Z"/><path d="M5.8 7.7c3.2 2.9 9.2 2.9 12.4 0M5.8 16.3c3.2-2.9 9.2-2.9 12.4 0M9.5 12h5m-3.5-1.5v3m2-3v3"/>',
+ running:'<circle cx="15" cy="4" r="2"/><path d="m5 9 4-2 4 2 3 4 4-1m-9-4-3 6 5 3-1 5m-4-8-4 5H2m11-10-3 5"/>',
+ swimming:'<circle cx="17.7" cy="8" r="2.1"/><path d="M3 13l6-5 4 3-3 3m3-3 5 2M2 16c2-2 4 2 6 0s4 2 6 0 4 2 8 0M2 20c2-2 4 2 6 0s4 2 6 0 4 2 8 0"/>',
+ ultimate:'<ellipse cx="12.5" cy="12.5" rx="8.5" ry="4.5" transform="rotate(-16 12.5 12.5)"/><path d="M4.3 14.8l.5 1.6c.7 2.4 4.9 3.3 9.5 2s7.9-4.6 7.2-7l-.5-1.6M7.2 12.2c1.3-2 5-3 8-2.8M2 6h5M1.5 9h3"/>',
+ trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4M12 15v4m-4 2h8m-6-2h4"/>',
+ medal:'<path d="m6 2 4.2 7.4m7.8-7.4L13.8 9.4M4 2h5l3 5 3-5h5l-5 9"/><circle cx="12" cy="15.5" r="5.5"/><path d="M10.5 14.5 12 13l1.5 1.5-.5 2h-2Z"/>'
+};
 function h75IconKey(se){if(Object.hasOwn(h75Icons,se.sportIcon)&&se.sportIcon!=='auto')return se.sportIcon;const x=String(se.sport||'').toLowerCase();if(x.includes('table tennis')||x.includes('ping pong'))return 'tabletennis';return Object.keys(h75Icons).find(k=>!['auto','none','soccer','running','trophy','medal','tabletennis'].includes(k)&&x.includes(k))||(x.includes('futsal')||x.includes('soccer')?'soccer':x.includes('table tennis')||x.includes('ping pong')?'tabletennis':x.includes('track')?'running':'trophy')}
-function h75SportIcon(se){const key=h75IconKey(se),label=h75Icons[key];const span=ciEl('span',key==='none'?'':label.split(' ')[0],'h75-sport-icon');span.setAttribute('aria-hidden','true');return span}
+function h75SportIcon(se){const key=h75IconKey(se),span=ciEl('span',null,'h75-sport-icon');span.setAttribute('aria-hidden','true');if(key==='none'){span.hidden=true;return span}span.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">'+(h751SportPaths[key]||h751SportPaths.trophy)+'</svg>';return span}
 function h75SeasonLabel(se){return se.sport+' · '+se.name+(se.arch?' · Completed':'')}
 function h75ProgramRow(se,tail){const row=h72Row(se.sport,se.name+' · '+se.officials.length+' officials · '+se.teams.length+' teams','layers','',tail);row.querySelector('.h72-tile')?.replaceChildren(h75SportIcon(se));return row}
 function h75ThemeBadge(theme){const tag=h72Tag(h75Themes[theme]||'Workspace');tag.classList.add('h75-theme-preview');tag.dataset.h74Theme=theme;return tag}
@@ -2090,7 +2114,7 @@ function h75EditSeason(id){if(role!=='admin'||!ready||busy||pending||blocked)ret
 function h75ApplySeasonOrder(){v60Archived=null;if(!CF||!Array.isArray(CF.h75Order))return;const positions=new Map(CF.h75Order.map((id,i)=>[id,i]));S.seasons.sort((a,b)=>(positions.get(a.id)??1e9)-(positions.get(b.id)??1e9));delete CF.h75Order;v60Sort=v60Group=null;}
 const h75OldSettings=h73Settings;h73Settings=function(main){h75OldSettings(main);if(!CF||main.querySelector('#h75-order'))return;const p=h72Panel('Season display order');p.panel.id='h75-order';p.body.classList.add('h73-panel-pad');const list=ciEl('div',null,'h75-order-list');p.body.append(ciEl('p','Move seasons using the arrows. Select Save changes to apply the exact order in the top selector and season cards.','mut'),list);const order=()=>{const existing=new Set(S.seasons.map(s=>s.id)),ids=(CF.h75Order||S.seasons.map(s=>s.id)).filter(id=>existing.has(id));return [...new Set([...ids,...S.seasons.map(s=>s.id)])]};
  function draw(){list.replaceChildren();const ids=order();for(const [i,id] of ids.entries()){const se=S.seasons.find(s=>s.id===id),row=ciEl('div',null,'h75-order-row'),name=ciEl('div',null,'h75-season-name');name.append(h75SportIcon(se),ciEl('b',se.sport+' · '+se.name),h73SeasonTag(se));row.append(name);for(const [delta,label] of [[-1,'↑ Earlier'],[1,'↓ Later']]){const b=ciButton(label,()=>{const a=order(),j=i+delta;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];CF.h75Order=a;CF.homeSort='manual';CF.homeGroup='none';draw()},'g');b.disabled=i+delta<0||i+delta>=ids.length;b.setAttribute('aria-label',label+' '+se.sport+' '+se.name);row.append(b)}list.append(row)}if(!ids.length)h72Empty(list,'No seasons to reorder.')}draw();main.querySelector('#h73-preferences')?.after(p.panel)};
-const h75OldSeasonDraw=v60SeasonDraw;v60SeasonDraw=function(){h75OldSeasonDraw();const create=app().querySelector('.v60-home-create .row');if(create&&!create.querySelector('#h75-new-icon')){const select=ciSelect(Object.entries(h75Icons),'auto');select.id='h75-new-icon';create.querySelector('button')?.before(ciField('Sport icon',select))}};
+const h75OldSeasonDraw=v60SeasonDraw;v60SeasonDraw=function(){h75OldSeasonDraw();const create=app().querySelector('.v60-home-create .row');if(create&&!create.querySelector('#h75-new-icon')){const select=ciSelect(Object.entries(h75Icons),'auto');select.id='h75-new-icon';const preview=ciEl('span',null,'h75-create-icon-preview'),sport=create.querySelector('#sp');const draw=()=>{preview.replaceChildren(h75SportIcon({sport:sport?.value||'',sportIcon:select.value}));preview.title=h75Icons[h75IconKey({sport:sport?.value||'',sportIcon:select.value})]||'Sport icon'};select.addEventListener('change',draw);sport?.addEventListener('input',draw);draw();create.querySelector('button')?.before(ciField('Sport icon',select),preview)}};
 // Match-day editor is bounded to existing season/day IDs, with optimistic version checks and no attendance replacement.
 function h75DayEditor(se,id,delegated=false){
  const admin=role==='admin'&&!delegated;if(!ready||(!admin&&!(role==='official'&&delegated&&h74Can('schedule_edit'))))return;if(admin&&(busy||pending||blocked))return toast('Wait for cloud saving to finish.');const existing=id!=null,source=existing?se?.hr?.days?.find(d=>d.id===id):null;if(existing&&!source)return toast('Match day not found. Refresh.');if(delegated&&(!source||source.status!=='Scheduled'||se.arch))return toast('Only scheduled days in active seasons can be edited.');if(admin&&existing&&v65Active(se))return toast('Finish or discard active check-in before editing this season’s match days.');
