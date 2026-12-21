@@ -434,6 +434,23 @@ body.h72-lab[data-h74-theme] .h74-selected{background:var(--h74-action);border-c
 .h75-dialog form>button{min-height:41px}
 .h75-event-button{width:100%;text-align:left;font-weight:600;white-space:normal;cursor:pointer;min-height:28px;padding:6px;border:0}
 .h75-event-button:hover{text-decoration:underline;filter:brightness(.95)}
+.h752-calendar-help{display:flex;align-items:center;gap:8px;padding:12px 16px 0;color:var(--muted);font-size:12px;line-height:1.5}
+.h752-calendar-help svg{width:16px;height:16px;flex:none}
+.h73-calendar .h752-draggable{cursor:grab;touch-action:manipulation;display:flex;gap:5px;align-items:flex-start}
+.h752-draggable svg{width:14px;height:14px;flex:none;margin-top:1px;opacity:.75}
+.h73-calendar .h752-dragging{opacity:.42;cursor:grabbing}
+.h73-calendar.h752-drag-active [data-h752-date]{transition:background .12s,box-shadow .12s}
+.h73-calendar.h752-drag-active .h752-drop-target{background:color-mix(in srgb,#249b89 16%,var(--card));box-shadow:inset 0 0 0 2px #268576}
+.h752-match-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.h752-danger{color:#a92c25!important;border:1px solid #e8c9c6!important;background:var(--card,#fff)!important}
+.h752-danger:hover{background:#fff1ef!important}
+.h752-delete-dialog{width:min(490px,calc(100% - 24px))}
+.h752-delete-warning{border:1px solid #efc5be;background:#fff4f2;border-radius:10px;padding:12px 14px;color:#802b24;font-size:13px;line-height:1.5}
+.h752-delete-warning strong{display:block;margin-bottom:5px}
+.h752-delete-primary{background:#a72c25!important;color:white!important;border-color:#a72c25!important}
+.h752-delete-primary:disabled{opacity:.5;cursor:not-allowed}
+.h752-delete-dialog .h752-match-actions{justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.h73-calendar.h752-drag-active [data-h752-date]{transition:none}}
 .h75-order-list{display:grid;gap:7px;margin-top:12px}
 .h75-order-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;flex-wrap:wrap}
 .h75-order-row .h75-season-name{flex:1;min-width:180px}
@@ -853,7 +870,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-x]')
   sback(){S.page=null;CF=null;render()},
   addday(){if(!v('#mdd'))return toast('Pick a date');hx(se,'Added match day');const t=CFG.types.find(x=>x.n==v('#mdt'))||CFG.types[0];const nd={id:uid(),date:v('#mdd'),name:v('#mdn').trim(),type:t.n,status:'Scheduled',hours:v('#mdh')===''?num(t.h):num(v('#mdh')),mult:v('#mdm')===''?num(t.m):num(v('#mdm')),cat:v('#mdc'),att:{},startTime:CFG.defaultStart||'',endTime:CFG.defaultEnd||''};hr.days.push(nd);h73DayMap.set(se.id,nd.id);save();render()},
   dup(){const d=hr.days.find(x=>x.id==id);hx(se,'Duplicated match day');hr.days.push({...d,id:uid(),name:(d.name||'Match day')+' (copy)',status:'Scheduled',att:{},hourOverrides:{}});save();render()},
-  deld(){if(!confirm('Delete this match day?'))return;hx(se,'Deleted match day');hr.days=hr.days.filter(x=>x.id!=id);save();render()},
+  deld(){if(se)h752DeleteDay(se.id,id)},
   setatt(){hx(se,'Changed attendance');const d=hr.days.find(x=>x.id==id);d.att=d.att||{};const pid=b.dataset.p,v2=b.dataset.v;if(d.att[pid]==v2)delete d.att[pid];else d.att[pid]=v2;save();render()},
   allp(){const d=hr.days.find(x=>x.id==id);hx(se,'Marked everyone present');d.att=d.att||{};pp(se).forEach(p=>d.att[p.id]='P');save();render()},
   clearfilters(){F={q:'',role:'',type:'',from:'',to:'',min:''};render()},
@@ -1788,12 +1805,95 @@ function h73CSV(filename,headers,rows){const clean=x=>{let s=String(x??'');if(/^
 function h73Days(seasons){return seasons.flatMap(se=>(se.hr?.days||[]).map(d=>({...d,se}))).filter(d=>d.date&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)).filter(d=>(h73Pref('calendarCompleted')||d.status!=='Completed')&&(h73Pref('calendarCancelled')||d.status!=='Cancelled')).sort((a,b)=>a.date.localeCompare(b.date))}
 function h73Time(d){return d.startTime&&d.endTime?d.startTime+'–'+d.endTime:d.startTime?d.startTime:'Not set'}
 function h73MonthStep(month,step){const [y,m]=month.split('-').map(Number),d=new Date(y,m-1+step,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+
+/* 7.5.2 — administrator calendar rescheduling and confirmed match-day removal. */
+let h752MutationBusy=false;
+function h752DayFacts(day){
+ const marks=Object.values(day.att||{}).filter(Boolean).length,overrides=Object.keys(day.hourOverrides||{}).length,archives=Array.isArray(day.checkin_records)?day.checkin_records.length:0,legacy=Array.isArray(day.checkin_players)?day.checkin_players.length:0;
+ return {marks,overrides,archives,legacy,recorded:!!(marks||overrides||archives||legacy||day.status==='Completed')};
+}
+function h752GetDay(sid,did){const seasons=(S?.seasons||[]).filter(s=>String(s.id)===String(sid));if(seasons.length!==1)return null;const se=seasons[0],days=(se.hr?.days||[]).filter(d=>String(d.id)===String(did));return days.length===1?{se,day:days[0]}:null}
+function h752CanChange(st,sid){
+ if(!st||typeof st!=='object'||Array.isArray(st))return false;
+ if(!st.session)return !['open','locked','review','approved'].includes(st.phase);
+ const season=st.season??st.season_id;
+ // Unknown or partially loaded session identifiers cannot safely be edited.
+ if(season==null||typeof season==='object')return false;
+ return String(season)!==String(sid);
+}
+function h752Editable(sid,did,ep,ver){
+ if(!ready||role!=='admin'||epoch!==ep||version!==ver||busy||pending||blocked||ciBusy)throw Error('Workspace changed or is saving. Refresh and try again.');
+ const found=h752GetDay(sid,did);if(!found)throw Error('This match day is no longer available. Refresh and try again.');
+ return found;
+}
+async function h752ChangeDay({sid,did,ep,ver,originalDate,op,toDate,stillOpen=()=>true,beforeRender=()=>{}}){
+ if(h752MutationBusy)throw Error('Another calendar change is being checked. Please wait.');
+ h752MutationBusy=true;
+ try{
+  let found=h752Editable(sid,did,ep,ver);
+  if(found.day.date!==originalDate)throw Error('The match date changed. Refresh and try again.');
+  if(op==='move'&&(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(toDate)||!Number.isFinite(new Date(toDate+'T00:00:00Z').getTime())||new Date(toDate+'T00:00:00Z').toISOString().slice(0,10)!==toDate))throw Error('Choose a valid calendar date.');
+  if(op!=='move'&&op!=='delete')throw Error('Unknown calendar action.');
+  if(op==='move'&&found.day.date===toDate)return false;
+  const {data,error}=await db.rpc('hyacks_checkin_action',{p_action:'read'});
+  if(error||!data)throw Error('Unable to verify check-in status. Nothing has been changed.');
+  if(!stillOpen())return false;
+  found=h752Editable(sid,did,ep,ver);
+  if(found.day.date!==originalDate)throw Error('The match date changed. Refresh and try again.');
+  if(!h752CanChange(data,sid)||v65Active(found.se))throw Error('Finish, discard or archive the current check-in in this season before changing match days.');
+  if(op==='move'){found.day.date=toDate;h73AdminMonth=toDate.slice(0,7)}
+  else{found.se.hr.days=found.se.hr.days.filter(d=>d!==found.day);if(h73DayMap.get(found.se.id)===found.day.id)h73DayMap.delete(found.se.id)}
+  beforeRender();save();render();toast(op==='move'?'Match day moved · saving changes':'Match day deleted · saving changes');return true;
+ }finally{h752MutationBusy=false;}
+}
+function h752DeleteDay(sid,did,parent=null){
+ const ep=epoch,ver=version;let item;try{item=h752Editable(sid,did,ep,ver)}catch(err){toast(err.message);return}
+ const {se,day}=item,facts=h752DayFacts(day),dlg=ciEl('dialog',null,'h73-season-edit h75-dialog h752-delete-dialog'),form=ciEl('form'),heading=ciEl('h2','Delete match day?'),name=ciEl('p',null),warn=ciEl('div',null,'h752-delete-warning'),feedback=ciEl('p','','ci-error'),buttons=ciEl('div',null,'h752-match-actions'),cancel=ciButton('Cancel',()=>dlg.close()),del=ciEl('button','Delete permanently','h752-delete-primary'),originalDate=day.date;
+ dlg.setAttribute('aria-label','Delete match day');name.append(ciEl('strong',day.name||'Match day'),ciEl('br'),ciEl('span',se.sport+' · '+se.name+' · '+(fmt(day.date)||'Date not set'),'mut'));
+ warn.append(ciEl('strong','This cannot be undone.'),ciEl('div','Deleting removes this match day from the schedule and hours register, including any attached attendance, hour overrides, and saved check-in records. Other match days and separately awarded bonus hours are not changed.'));
+ if(facts.recorded)warn.append(ciEl('p',facts.marks+' official attendance marks · '+facts.overrides+' hour overrides · '+facts.archives+' saved check-ins'+(facts.legacy?' · '+facts.legacy+' legacy player records':'')));
+ form.append(name,warn);let input;
+ if(facts.recorded){input=ciEl('input');input.type='text';input.autocomplete='off';input.placeholder='DELETE';input.required=true;input.setAttribute('aria-label','Type DELETE to confirm');const label=ciField('Type DELETE to confirm',input);form.append(label);del.disabled=true;input.oninput=()=>{del.disabled=input.value.trim()!=='DELETE'}}
+ del.type='submit';cancel.autofocus=true;feedback.setAttribute('role','alert');buttons.append(cancel,del);form.append(feedback,buttons);dlg.append(heading,form);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+ form.onsubmit=async e=>{e.preventDefault();if(del.disabled||input&&input.value.trim()!=='DELETE')return;del.disabled=true;cancel.disabled=true;feedback.textContent='Checking current match-day status…';try{await h752ChangeDay({sid,did,ep,ver,originalDate,op:'delete',stillOpen:()=>dlg.open&&(!input||input.value.trim()==='DELETE'),beforeRender:()=>{dlg.close();if(parent?.open)parent.close()}})}catch(err){feedback.textContent=err.message}finally{if(dlg.open){cancel.disabled=false;del.disabled=!!input&&input.value.trim()!=='DELETE';if(feedback.textContent==='Checking current match-day status…')feedback.textContent=''}}};
+ dlg.showModal();cancel.focus();
+}
+async function h752DropDay(drag,toDate){
+ if(!drag||drag.originalDate===toDate)return;
+ try{
+  const {day,se}=h752Editable(drag.sid,drag.did,drag.ep,drag.ver);
+  if(day.date!==drag.originalDate)throw Error('The original match date changed. Refresh and try again.');
+  if(h752DayFacts(day).recorded&&!confirm('Move '+(day.name||'this match day')+' ('+se.sport+') from '+fmt(day.date)+' to '+fmt(toDate)+'? Its existing attendance, hours and saved check-ins will remain attached.'))return;
+  await h752ChangeDay({...drag,op:'move',toDate});
+ }catch(err){toast(err.message)}
+}
+const h752Grip='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke-width="3.5"/></svg>';
+function h752ScheduleDrag(grid){
+ let drag=null,event=null;
+ const clear=()=>{drag=null;event?.classList.remove('h752-dragging');event=null;grid.classList.remove('h752-drag-active');grid.querySelectorAll('.h752-drop-target').forEach(x=>x.classList.remove('h752-drop-target'))};
+ function bindEvent(button,d){
+  button.draggable=true;button.classList.add('h752-draggable');button.insertAdjacentHTML('afterbegin',h752Grip);
+  button.setAttribute('aria-label',(d.name||'Match day')+' on '+fmt(d.date)+'. Select to edit or change date.');
+  button.title+=' · Drag to another date or click to edit';
+  button.addEventListener('dragstart',e=>{if(!e.dataTransfer||!ready||role!=='admin'||busy||pending||blocked||ciBusy||h752MutationBusy||v65Active(d.se)){e.preventDefault();toast('Finish the current save or check-in before moving a match day.');return}clear();drag={sid:d.se.id,did:d.id,originalDate:d.date,ep:epoch,ver:version};event=button;grid.classList.add('h752-drag-active');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','Hyacks match day');button.classList.add('h752-dragging')});
+  button.addEventListener('dragend',clear);
+ }
+ function bindCell(cell,key){
+  cell.dataset.h752Date=key;
+  cell.addEventListener('dragover',e=>{if(!drag||drag.originalDate===key)return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='move';grid.querySelectorAll('.h752-drop-target').forEach(el=>{if(el!==cell)el.classList.remove('h752-drop-target')});cell.classList.add('h752-drop-target')});
+  cell.addEventListener('dragleave',e=>{if(!e.relatedTarget||!cell.contains(e.relatedTarget))cell.classList.remove('h752-drop-target')});
+  cell.addEventListener('drop',e=>{if(!drag)return;e.preventDefault();e.stopPropagation();const moving=drag;clear();if(moving.originalDate!==key)h752DropDay(moving,key)});
+ }
+ return {bindEvent,bindCell};
+}
+
+function h752RowActions(se,id){const a=ciEl('div',null,'h752-match-actions'),edit=h73Button('Edit',()=>h75DayEditor(se,id)),del=h73Button('Delete',()=>h752DeleteDay(se.id,id));del.classList.add('h752-danger');const name=se.hr.days.find(d=>d.id===id)?.name||'match day';edit.setAttribute('aria-label','Edit '+name);del.setAttribute('aria-label','Delete '+name);a.append(edit,del);return a}
 function h73Schedule(seasons,admin=false){
  const days=h73Days(seasons),allDays=admin?seasons.flatMap(se=>(se.hr?.days||[]).map(d=>({...d,se}))).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))):days,current=admin?h73AdminMonth:h73OfficialMonth,up=days.find(d=>d.date>=today()&&d.status==='Scheduled'),month=current||(up?.date||days.at(-1)?.date||today()).slice(0,7),[y,m]=month.split('-').map(Number),date=new Date(y,m-1,1);
  const root=ciEl('div',null,'h73-page'),controls=ciEl('div',null,'row'),change=step=>{if(admin){h73AdminMonth=h73MonthStep(month,step);render()}else{h73OfficialMonth=h73MonthStep(month,step);renderOfficial()}};
- controls.append(h73Button('Previous',()=>change(-1)),h73Button('Next',()=>change(1)));const calendar=h72Panel(date.toLocaleDateString(undefined,{month:'long',year:'numeric'}),controls),scroll=ciEl('div',null,'h73-cal-scroll'),grid=ciEl('div',null,'h73-calendar'),monday=h73Pref('calendarMonday'),week=monday?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];week.forEach(x=>grid.append(ciEl('div',x,'h73-weekday')));
- const offset=(date.getDay()+(monday?6:0))%7,n=new Date(y,m,0).getDate();for(let i=0;i<Math.ceil((n+offset)/7)*7;i++){const day=i-offset+1;if(day<1||day>n){grid.append(ciEl('div',null,'h73-cal-blank'));continue}const key=month+'-'+String(day).padStart(2,'0'),cell=ciEl('div',String(day),key===today()?'h73-today':'');for(const d of days.filter(d=>d.date===key)){const event=admin?ciButton((d.name||'Match day')+(seasons.length>1?' · '+d.se.sport:''),()=>h75DayEditor(d.se,d.id),'h73-event h75-event-button'):ciEl('span',(d.name||'Match day')+(seasons.length>1?' · '+d.se.sport:''),'h73-event');event.title=h73Time(d)+' · '+d.status+(d.location?' · '+d.location:'');cell.append(event)}grid.append(cell)}scroll.append(grid);calendar.body.append(scroll);root.append(calendar.panel);
- const list=h72Panel('Match days'),t=h73Table(['Date','Match day','Time / location','Status',...(admin?['Actions']:[])]);for(const d of allDays){const name=ciEl('div'),timing=ciEl('div',h73Time(d));name.append(ciEl('strong',d.name||'Match day'),ciEl('small',d.se.sport+' · '+d.se.name,'h73-meta'));if(d.location)timing.append(ciEl('small',d.location,'h73-meta'));t.body.append(h73TR([fmt(d.date),name,timing,h73Status(d.status),...(admin?[h73Button('Edit match day',()=>h75DayEditor(d.se,d.id))]:[])]))}if(!allDays.length)h73Empty(t,'No match days for this selection.');list.body.append(t.wrap);root.append(list.panel);return root;
+ controls.append(h73Button('Previous',()=>change(-1)),h73Button('Next',()=>change(1)));const calendar=h72Panel(date.toLocaleDateString(undefined,{month:'long',year:'numeric'}),controls),scroll=ciEl('div',null,'h73-cal-scroll'),grid=ciEl('div',null,'h73-calendar'),monday=h73Pref('calendarMonday'),week=monday?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];week.forEach(x=>grid.append(ciEl('div',x,'h73-weekday')));const drag=admin?h752ScheduleDrag(grid):null;if(admin){const hint=ciEl('p',null,'h752-calendar-help');hint.innerHTML=h752Grip;hint.append(document.createTextNode('Drag a match to another date in this month, or select Edit to move it to any date.'));calendar.body.append(hint)}
+ const offset=(date.getDay()+(monday?6:0))%7,n=new Date(y,m,0).getDate();for(let i=0;i<Math.ceil((n+offset)/7)*7;i++){const day=i-offset+1;if(day<1||day>n){grid.append(ciEl('div',null,'h73-cal-blank'));continue}const key=month+'-'+String(day).padStart(2,'0'),cell=ciEl('div',String(day),key===today()?'h73-today':'');if(drag)drag.bindCell(cell,key);for(const d of days.filter(d=>d.date===key)){const event=admin?ciButton((d.name||'Match day')+(seasons.length>1?' · '+d.se.sport:''),()=>h75DayEditor(d.se,d.id),'h73-event h75-event-button'):ciEl('span',(d.name||'Match day')+(seasons.length>1?' · '+d.se.sport:''),'h73-event');event.title=h73Time(d)+' · '+d.status+(d.location?' · '+d.location:'');if(drag)drag.bindEvent(event,d);cell.append(event)}grid.append(cell)}scroll.append(grid);calendar.body.append(scroll);root.append(calendar.panel);
+ const list=h72Panel('Match days'),t=h73Table(['Date','Match day','Time / location','Status',...(admin?['Actions']:[])]);for(const d of allDays){const name=ciEl('div'),timing=ciEl('div',h73Time(d));name.append(ciEl('strong',d.name||'Match day'),ciEl('small',d.se.sport+' · '+d.se.name,'h73-meta'));if(d.location)timing.append(ciEl('small',d.location,'h73-meta'));t.body.append(h73TR([fmt(d.date),name,timing,h73Status(d.status),...(admin?[h752RowActions(d.se,d.id)]:[])]))}if(!allDays.length)h73Empty(t,'No match days for this selection.');list.body.append(t.wrap);root.append(list.panel);return root;
 }
 function h73OfficialProfile(latest){
  const panel=h72Panel('Official details'),p=latest?.p||{},name=dn(p)||'Official',lead=ciEl('div',null,'h73-profile-lead'),a=ciEl('div',(name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')||'O').toUpperCase(),'h73-profile-avatar'),photo=h73SafePhoto(latest?.se.photos?.[p.id]);if(photo){const img=ciEl('img');img.src=photo;img.alt='';a.replaceChildren(img)}const words=ciEl('div');words.append(ciEl('h3',name),ciEl('p','Student # '+(p.s||'—')));lead.append(a,words);const g=ciEl('div',null,'h73-profile-grid');for(const [l,v] of [['Grade',v66GradeLabel(p.g)],['Current assignment',p.role||'Official'],['Account access',h74RoleLabel()],['School year',latest?.se.name||'—'],['Linked email',user?.email||'—']]){const row=ciEl('div');row.append(ciEl('span',l),ciEl('b',v));g.append(row)}panel.body.classList.add('h73-profile-content');panel.body.append(lead,g,ciEl('p','Profile details are read-only. Ask an Executive to correct your information.','h73-empty'));return panel.panel;
@@ -1943,7 +2043,7 @@ openAccounts=function(){if(role!=='admin'||!ready)return;if(ciDialog?.open)ciDia
 const h73OldRender=render;
 render=function(){
  document.body.classList.remove('h73-modern-page');h73OldRender();if(!ready||role!=='admin')return;const main=app().querySelector('main');if(!main)return;
- if(h73Route==='schedule'){document.body.classList.add('h73-modern-page');const se=h75AdminSeason(),seasons=se?[se]:S.seasons;main.replaceChildren(h73Head('Schedule','View, add and edit match days directly from the calendar or list.',[h73Button('New match day',()=>h75DayEditor(se,null),true)],se?.name||'All seasons'),h73Schedule(seasons,true))}
+ if(h73Route==='schedule'){document.body.classList.add('h73-modern-page');const se=h75AdminSeason(),seasons=se?[se]:S.seasons;main.replaceChildren(h73Head('Schedule','Add, edit or delete match days. Drag events on the calendar to reschedule.',[h73Button('New match day',()=>h75DayEditor(se,null),true)],se?.name||'All seasons'),h73Schedule(seasons,true))}
  else if(h73Route==='approvals'){document.body.classList.add('h73-modern-page');main.replaceChildren(h73Head('Approval queue','Review submissions before they become recorded hours.'),h73Approval())}
  else if(S.page==='set'){document.body.classList.add('h73-modern-page');main.prepend(h73Head('Settings','Customize your workspace. Changes are saved only when you select Save changes.'));h73Settings(main)}
  else if(cur()&&S.tab==='hrs'){document.body.classList.add('h73-modern-page');h73Register(main,cur())}
@@ -2029,7 +2129,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','reports','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.5.1'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.5.2'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
 };
 h72Shell=h73Shell;
@@ -2124,7 +2224,7 @@ function h75DayEditor(se,id,delegated=false){
  const fields=ciEl('div',null,'h75-edit-grid');fields.append(ciField('Match day name',name),ciField('Date',date),ciField('Start time',start),ciField('End time',end),ciField('Location (optional)',location));form.append(ciField('Season',target),fields);
  let type,status,hrs,mult,cat;
  if(admin){const choices=(CFG.types||[]).map(t=>[t.n,t.n]),cats=(CFG.cats||[]).map(x=>[x,x]);if(source?.type&&!choices.some(x=>x[0]===source.type))choices.push([source.type,source.type]);if(source?.cat&&!cats.some(x=>x[0]===source.cat))cats.push([source.cat,source.cat]);type=ciSelect(choices,source?.type||choices[0]?.[0]);cat=ciSelect(cats,source?.cat||cats[0]?.[0]);status=ciSelect([['Scheduled','Scheduled'],['Completed','Completed'],['Cancelled','Cancelled']],source?.status||'Scheduled');const def=CFG.types.find(t=>t.n===type.value)||{h:1,m:1};hrs=field('number',source?.hours??def.h);mult=field('number',source?.mult??def.m);for(const [f,max] of [[hrs,24],[mult,100]]){f.min='0';f.max=String(max);f.step='any';f.required=true}if(!existing)type.onchange=()=>{const x=CFG.types.find(t=>t.n===type.value);if(x){hrs.value=x.h;mult.value=x.m}};const more=ciEl('div',null,'h75-edit-grid');more.append(ciField('Match type',type),ciField('Status',status),ciField('Base hours',hrs),ciField('Multiplier',mult),ciField('Hours category',cat));form.append(more,ciEl('p','Attendance, individual overrides and saved check-ins stay attached to this match day. Changing status, base hours or multiplier may change calculated hours.','mut'))}
- form.append(feedback,submit,ciButton('Cancel',()=>dialog.close()));dialog.append(ciEl('h2',existing?'Edit match day':'New match day'),form);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+ form.append(feedback,submit,ciButton('Cancel',()=>dialog.close()));if(admin&&existing)form.append(ciButton('Delete match day',()=>h752DeleteDay(se.id,id,dialog),'g h752-danger'));dialog.append(ciEl('h2',existing?'Edit match day':'New match day'),form);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
  form.onsubmit=async e=>{e.preventDefault();if(submit.disabled||epoch!==ep||!ready)return;const values={name:name.value.trim(),date:date.value,startTime:start.value,endTime:end.value,location:location.value.trim()};if(!values.name||!values.date||!!values.startTime!==!!values.endTime||values.startTime&&values.startTime>=values.endTime){feedback.textContent='Enter a name, date, and either both valid times (end after start) or leave both blank.';return}
  if(delegated){submit.disabled=true;try{if(!h74Can('schedule_edit')||role!=='official')throw Error('Permission changed.');const {data,error}=await db.rpc('hyacks_v74_operations',{p_action:'schedule_edit',p_payload:{...values,season:se.id,day:id,expected:{name:source.name||'',date:source.date||'',startTime:source.startTime||'',endTime:source.endTime||'',location:source.location||''}}});if(error)throw error;if(epoch!==ep||!ready)return;h74Ops=data;dialog.close();h74DrawOps();toast('Schedule updated')}catch(err){feedback.textContent=err.message}finally{submit.disabled=false}return}
  if(role!=='admin'||version!==ver||busy||pending||blocked){feedback.textContent='Workspace changed or is saving. Reopen this editor.';return}const live=S.seasons.find(s=>s.id===target.value),day=existing?live?.hr?.days.find(d=>d.id===id):null;if(!live||existing&&!day||!existing&&live.arch||v65Active(live)){feedback.textContent='Choose an active season without a running check-in, or finish the check-in first.';return}
