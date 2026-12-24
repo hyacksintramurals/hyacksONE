@@ -490,6 +490,89 @@ body.h72-lab[data-h74-theme="charcoal"],.h75-theme-preview[data-h74-theme="charc
 .h753-savebar{justify-content:flex-end;border-top:2px solid #d1d5db}.h753-draft-count{display:grid;gap:3px;flex:1;min-width:180px}.h753-draft-count small{font-size:.82rem;color:var(--mute)}.h753-savebar button:disabled{opacity:.45;cursor:not-allowed}.h753-review-dialog{width:min(780px,calc(100vw - 24px));max-height:85vh}.h753-review-dialog .h73-tablewrap{max-height:40vh;overflow:auto}.h753-review-dialog .row{justify-content:flex-end;gap:8px}.h753-review-dialog .ci-error:empty{display:none}
 @media(max-width:650px){.h753-modebar{gap:6px}.h753-modebar button{font-size:.8rem;flex:1}.h753-draft-nav{width:100%;margin-left:0}.h753-grid-table tr> :first-child{min-width:150px;max-width:180px}.h753-grid-person .h73-initial{display:none}.h753-bulk-actions,.h753-controls{width:100%}.h753-personbar{align-items:stretch}.h753-savebar{justify-content:stretch}.h753-draft-count{flex-basis:100%}}
 </style>
+<style>
+
+/* Keep the sticky announcement behind the account menu, including its full dropdown.
+   Top-layer dialogs retain their original priority. */
+#cloudbar:has(.account-menu[open]){z-index:120;overflow:visible!important}
+#cloudbar .account-menu[open]{z-index:121}
+#cloudbar .account-menu[open] .account-panel{z-index:122;max-height:min(70dvh,520px);overflow-y:auto;overscroll-behavior:contain}
+.h754-appearance-body{display:grid;gap:13px}.h754-appearance-body>.h73-setting-row{border-bottom:1px solid var(--line);padding-bottom:12px}.h754-appearance-body>.h73-setting-row select{max-width:min(100%,420px);width:100%}.h754-appearance-body>p{margin:0;font-size:13px}
+.h754-preview[data-h74-theme="admin"]{--h74-sidebar:#17191d;--h74-action:#35373d;--h74-active:#30333a;--h74-accent:#f4a171}
+.h754-preview[data-h74-theme="official"],.h75-theme-preview[data-h74-theme="official"]{--h74-sidebar:#713117;--h74-active:#99491f;--h74-action:#bd4a19;--h74-accent:#ffd19b}
+.h754-preview[data-h74-theme="executive"],.h75-theme-preview[data-h74-theme="executive"]{--h74-sidebar:#10253e;--h74-active:#233f60;--h74-action:#224e7f;--h74-accent:#8ec5ff}
+.h754-preview{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:178px;display:grid;grid-template-columns:minmax(72px,24%) 1fr;overflow:hidden;max-width:620px;--h754-pop:var(--h74-action,#35373d)}
+.h754-preview-rail{background:var(--h74-sidebar,#17191d);display:flex;flex-direction:column;gap:11px;padding:14px;align-items:stretch;color:white}
+.h754-preview-rail b{font-size:18px}.h754-preview-rail span{height:10px;background:#ffffff40;border-radius:3px;width:85%}.h754-preview-rail span:nth-child(2){background:var(--h74-active,#30333a);border-left:3px solid var(--h74-accent,#f4a171);height:16px;width:100%}
+.h754-preview-main{min-width:0;display:grid;gap:10px;padding:11px}.h754-preview-top{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:9px 10px;background:var(--card);font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:7px}
+.h754-preview-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.h754-preview-tiles i{height:23px;border-radius:6px;border:1px solid var(--line);background:var(--card);border-left:3px solid var(--h754-pop)}
+.h754-preview-list{border:1px solid var(--line);border-radius:7px;background:var(--card);display:grid;gap:6px;padding:8px 10px}.h754-preview-list b{font-size:10px}.h754-preview-list i{height:4px;width:80%;background:color-mix(in srgb,var(--h754-pop) 27%,var(--card));border-radius:3px}
+.h754-preview[data-h754-preview-layout="heritage"]{border-radius:5px;grid-template-columns:minmax(64px,20%) 1fr}.h754-preview[data-h754-preview-layout="heritage"] .h754-preview-rail{background:var(--card);color:var(--h754-pop);border-right:1px solid var(--line);padding:10px 8px;gap:8px}.h754-preview[data-h754-preview-layout="heritage"] .h754-preview-rail span{background:color-mix(in srgb,var(--h754-pop) 30%,var(--card))}.h754-preview[data-h754-preview-layout="heritage"] .h754-preview-top{background:#34383c;color:white;border:0;border-bottom:3px solid var(--h754-pop);border-radius:2px}.h754-preview[data-h754-preview-layout="heritage"] .h754-preview-main{padding:7px;gap:6px}.h754-preview[data-h754-preview-layout="heritage"] .h754-preview-tiles i,.h754-preview[data-h754-preview-layout="heritage"] .h754-preview-list{border-radius:2px}.h754-preview[data-h754-preview-layout="heritage"] .h754-preview-list b{border-left:3px solid var(--h754-pop);padding-left:5px}
+
+.h754-preview[data-h74-theme="slate"]{--h74-sidebar:#273544;--h74-nav-text:#e3ebf4;--h74-nav-muted:#bbc8d6;--h74-active:#43536a;--h74-accent:#b5d6ff;--h74-brand:#536780;--h74-action:#3f536d;--h74-action-hover:#2e4159;}
+.h754-preview[data-h74-theme="teal"]{--h74-sidebar:#103c3c;--h74-nav-text:#e2f3ee;--h74-nav-muted:#acd3cd;--h74-active:#245c5a;--h74-accent:#99f2dc;--h74-brand:#287b73;--h74-action:#206963;--h74-action-hover:#164d49;}
+.h754-preview[data-h74-theme="forest"]{--h74-sidebar:#173d2a;--h74-nav-text:#e7f3e9;--h74-nav-muted:#b6d4bd;--h74-active:#315b42;--h74-accent:#b2eea7;--h74-brand:#43875c;--h74-action:#2e7147;--h74-action-hover:#205739;}
+.h754-preview[data-h74-theme="purple"]{--h74-sidebar:#362447;--h74-nav-text:#f1e8fc;--h74-nav-muted:#d3bce5;--h74-active:#574071;--h74-accent:#e1b8ff;--h74-brand:#7950a3;--h74-action:#64408a;--h74-action-hover:#4e2c70;}
+.h754-preview[data-h74-theme="burgundy"]{--h74-sidebar:#491f2a;--h74-nav-text:#fae9ed;--h74-nav-muted:#e5bdc8;--h74-active:#713b49;--h74-accent:#ffbdd0;--h74-brand:#96495e;--h74-action:#85354b;--h74-action-hover:#682a3b;}
+.h754-preview[data-h74-theme="blue"]{--h74-sidebar:#143d60;--h74-nav-text:#e2f1ff;--h74-nav-muted:#b1d0ea;--h74-active:#2a5b83;--h74-accent:#a7defe;--h74-brand:#367bb4;--h74-action:#28679b;--h74-action-hover:#1c4f7c;}
+.h754-preview[data-h74-theme="rose"]{--h74-sidebar:#49243e;--h74-nav-text:#fae8f4;--h74-nav-muted:#dfb9d2;--h74-active:#70405e;--h74-accent:#ffbfe6;--h74-brand:#9b527f;--h74-action:#88416c;--h74-action-hover:#6d3256;}
+.h754-preview[data-h74-theme="indigo"]{--h74-sidebar:#27294f;--h74-nav-text:#e9e9ff;--h74-nav-muted:#c2c5e9;--h74-active:#464a77;--h74-accent:#cbcaff;--h74-brand:#6266a3;--h74-action:#50568e;--h74-action-hover:#373c73;}
+.h754-preview[data-h74-theme="charcoal"]{--h74-sidebar:#25292d;--h74-nav-text:#e9e9e9;--h74-nav-muted:#bfc5cc;--h74-active:#424952;--h74-accent:#d1e3f4;--h74-brand:#555e68;--h74-action:#454e59;--h74-action-hover:#343b44;}
+body.h72-lab[data-h74-theme="myed_family"],.h75-theme-preview[data-h74-theme="myed_family"],.h754-preview[data-h74-theme="myed_family"]{--h74-sidebar:#344c2d;--h74-nav-text:#eaf4e4;--h74-nav-muted:#c7dfb8;--h74-active:#50733d;--h74-accent:#c6e0a9;--h74-brand:#648f46;--h74-action:#477036;--h74-action-hover:#395a2d;--h754-palette:#759760}
+body.h72-lab[data-h74-theme="myed_family"]{--o:var(--h74-action);--o2:var(--h74-action-hover);--h72-orange:var(--h74-action);--h72-blue:var(--h74-action);--h72-teal:var(--h754-palette)}
+body.h72-lab[data-h74-theme="myed_teacher"],.h75-theme-preview[data-h74-theme="myed_teacher"],.h754-preview[data-h74-theme="myed_teacher"]{--h74-sidebar:#394365;--h74-nav-text:#f0f2ff;--h74-nav-muted:#c7d0ef;--h74-active:#52649c;--h74-accent:#c8d3ff;--h74-brand:#788ac4;--h74-action:#4f609b;--h74-action-hover:#404d82;--h754-palette:#788ac4}
+body.h72-lab[data-h74-theme="myed_teacher"]{--o:var(--h74-action);--o2:var(--h74-action-hover);--h72-orange:var(--h74-action);--h72-blue:var(--h74-action);--h72-teal:var(--h754-palette)}
+body.h72-lab[data-h74-theme="myed_school"],.h75-theme-preview[data-h74-theme="myed_school"],.h754-preview[data-h74-theme="myed_school"]{--h74-sidebar:#234762;--h74-nav-text:#e7f4ff;--h74-nav-muted:#bdd7e6;--h74-active:#2c648b;--h74-accent:#b9d89a;--h74-brand:#2e7bb7;--h74-action:#236b9e;--h74-action-hover:#19537c;--h754-palette:#307eb7}
+body.h72-lab[data-h74-theme="myed_school"]{--o:var(--h74-action);--o2:var(--h74-action-hover);--h72-orange:var(--h74-action);--h72-blue:var(--h74-action);--h72-teal:var(--h754-palette)}
+body.h72-lab[data-h74-theme="myed_district"],.h75-theme-preview[data-h74-theme="myed_district"],.h754-preview[data-h74-theme="myed_district"]{--h74-sidebar:#52272f;--h74-nav-text:#fff3e6;--h74-nav-muted:#f2d4c5;--h74-active:#763d47;--h74-accent:#f1d18b;--h74-brand:#9a4d5d;--h74-action:#7c3544;--h74-action-hover:#602833;--h754-palette:#ad8b45}
+body.h72-lab[data-h74-theme="myed_district"]{--o:var(--h74-action);--o2:var(--h74-action-hover);--h72-orange:var(--h74-action);--h72-blue:var(--h74-action);--h72-teal:var(--h754-palette)}
+/* Distinct Hyacks school-office layout: compact tables, a light grouped navigation rail,
+   a graphite toolbar and colour accents. No copied MyEd interface/assets. */
+body.h72-lab[data-h754-layout="heritage"]{--h69-sidebar:195px;--h73-pad:9px;--h754-office:var(--h754-palette,var(--h74-action,#35373d));--v60-radius:5px;--h754-office-tint:color-mix(in srgb,var(--h754-office) 10%,var(--card));font-family:Arial,system-ui,sans-serif;font-size:14px;line-height:1.45}
+body.h72-lab[data-h754-layout="heritage"] .h69-sidebar{background:var(--card);border-right:1px solid var(--line);box-shadow:none;padding:13px 9px 11px}
+body.h72-lab[data-h754-layout="heritage"] .h69-brand{border-bottom:1px solid var(--line);padding:0 4px 13px;gap:8px;margin:0 0 7px}
+body.h72-lab[data-h754-layout="heritage"] .h69-brandmark{width:34px;height:34px;border-radius:5px;background:var(--h74-action);font-size:23px}
+body.h72-lab[data-h754-layout="heritage"] .h69-brand b{font-size:17px;letter-spacing:-.025em;color:var(--ink)}
+body.h72-lab[data-h754-layout="heritage"] .h69-brand small{color:var(--mute);font-size:9px}
+body.h72-lab[data-h754-layout="heritage"] .h69-nav{gap:1px;padding:0 0 6px;scrollbar-color:var(--line) transparent}
+body.h72-lab[data-h754-layout="heritage"] .h74-nav-section{border-top:1px solid var(--line);color:var(--mute);font-size:10px;letter-spacing:.05em;padding:11px 7px 5px;margin-top:5px}
+body.h72-lab[data-h754-layout="heritage"] .h74-nav-section:first-child{margin-top:0;padding-top:5px}
+body.h72-lab[data-h754-layout="heritage"] .h69-nav button{min-height:33px;color:var(--ink);border-radius:4px;font-size:12px;font-weight:600;padding:7px 7px;gap:8px}
+body.h72-lab[data-h754-layout="heritage"] .h69-nav button:hover{color:var(--ink);background:var(--h754-office-tint)}
+body.h72-lab[data-h754-layout="heritage"] .h69-nav button[aria-current="page"]{color:var(--ink);background:var(--h754-office-tint);border-left-color:var(--h754-office);box-shadow:none;font-weight:750}
+body.h72-lab[data-h754-layout="heritage"] .h69-nav button[aria-current="page"] svg{color:var(--h74-action)}
+body.h72-lab[data-h754-layout="heritage"] .h69-sidefoot{border-color:var(--line);color:var(--mute);padding:9px 6px 0}
+body.h72-lab[data-h754-layout="heritage"] .h69-sidefoot b{color:var(--ink)}
+body.h72-lab[data-h754-layout="heritage"] .h74-foot-role{background:var(--h754-office-tint);color:var(--ink);border-color:var(--line);border-radius:3px}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar{background:#373b40!important;color:white;border-bottom:4px solid var(--h754-office)}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar .portalbar{min-height:52px;padding:8px clamp(10px,2vw,24px);gap:10px;color:#fff}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar .h69-crumb,body.h72-lab[data-h754-layout="heritage"] #cloudbar .h69-crumb strong,body.h72-lab[data-h754-layout="heritage"] #cloudbar .portal-status,body.h72-lab[data-h754-layout="heritage"] #cloudbar #cloudstatus{color:#f3f5f7}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar #cloudstatus[data-state="error"]{color:#ffd3d3;font-weight:750}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar .account-menu summary{color:#fff;border-color:#ffffff50;border-radius:4px;min-height:34px}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar .account-panel{color:var(--ink);border-radius:5px}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar .h72-season-picker{min-height:34px;border-radius:4px}
+body.h72-lab[data-h754-layout="heritage"] #cloudbar .account-avatar{background:#e8edf1;color:#2e3942;border-radius:5px}
+body.h72-lab[data-h754-layout="heritage"] #app>.wrap,body.h72-lab[data-h754-layout="heritage"] #app>.hero .in{padding-left:clamp(12px,2vw,23px);padding-right:clamp(12px,2vw,23px)}
+body.h72-lab[data-h754-layout="heritage"] #app>.wrap{padding-top:18px}
+body.h72-lab[data-h754-layout="heritage"] .h73-header,body.h72-lab[data-h754-layout="heritage"] .h72-heading{margin-bottom:13px}
+body.h72-lab[data-h754-layout="heritage"] .h73-header h1,body.h72-lab[data-h754-layout="heritage"] .h72-heading h1,body.h72-lab[data-h754-layout="heritage"] #app>.hero h1{font-size:clamp(24px,2.6vw,32px);font-weight:750;letter-spacing:-.025em}
+body.h72-lab[data-h754-layout="heritage"] .h70-panel,body.h72-lab[data-h754-layout="heritage"] .h72-panel,body.h72-lab[data-h754-layout="heritage"] .h72-metric,body.h72-lab[data-h754-layout="heritage"] #app .card,body.h72-lab[data-h754-layout="heritage"] #app .box,body.h72-lab[data-h754-layout="heritage"] .h753-personbar,body.h72-lab[data-h754-layout="heritage"] .h753-bulk,body.h72-lab[data-h754-layout="heritage"] .h753-pager,body.h72-lab[data-h754-layout="heritage"] .h753-savebar{border-radius:5px;box-shadow:none}
+body.h72-lab[data-h754-layout="heritage"] .h72-metrics{gap:9px;margin-bottom:13px}
+body.h72-lab[data-h754-layout="heritage"] .h72-metric{padding:13px;border-top:3px solid var(--h754-office)}
+body.h72-lab[data-h754-layout="heritage"] .h70-panel-head,body.h72-lab[data-h754-layout="heritage"] .h72-panel-head{border-left:4px solid var(--h754-office);background:var(--h754-office-tint);padding:9px 13px;min-height:39px}
+body.h72-lab[data-h754-layout="heritage"] #app .h72-panel-head h2,body.h72-lab[data-h754-layout="heritage"] .h70-panel-head h2{font-size:15px!important;letter-spacing:0}
+body.h72-lab[data-h754-layout="heritage"] .h70-panel-body{padding:12px 13px}
+body.h72-lab[data-h754-layout="heritage"] .h72-panel-body{padding-inline:13px}
+body.h72-lab[data-h754-layout="heritage"] .h73-controls{padding:9px 11px}
+body.h72-lab[data-h754-layout="heritage"] .h73-tabtable td,body.h72-lab[data-h754-layout="heritage"] .h73-tabtable th{padding:9px 11px}
+body.h72-lab[data-h754-layout="heritage"] .h73-tabtable th{background:var(--h754-office-tint)}
+body.h72-lab[data-h754-layout="heritage"] .h73-tabtable tbody tr:nth-child(even) td{background-color:color-mix(in srgb,var(--bg) 42%,var(--card))}
+body.h72-lab[data-h754-layout="heritage"] #app button,body.h72-lab[data-h754-layout="heritage"] #app select,body.h72-lab[data-h754-layout="heritage"] #app input:not([type=checkbox]):not([type=radio]){border-radius:4px}
+body.h72-lab[data-h754-layout="heritage"] .h70-hour-tabs{gap:4px}
+body.h72-lab[data-h754-layout="heritage"] .h753-modebar button[aria-pressed=true]{background:var(--h74-action);border-color:var(--h74-action)}
+@media(max-width:760px){body.h72-lab[data-h754-layout="heritage"]{--h69-sidebar:min(260px,88vw)}body.h72-lab[data-h754-layout="heritage"] .h69-nav button{min-height:40px}body.h72-lab[data-h754-layout="heritage"] #cloudbar .portal-brand{color:white}body.h72-lab[data-h754-layout="heritage"] .h69-menu-toggle{background:var(--card);color:var(--ink)}.h754-appearance-body>.h73-setting-row select{max-width:100%}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
@@ -1790,7 +1873,7 @@ loginScreen=function(message=''){document.body.classList.remove('h72-lab','h72-d
 h70Mode='modern';h70Classic=false;h72Lab=true;
 h70InterfaceButton=function(){bar().querySelector('[data-h70-interface]')?.remove();document.querySelector('.h69-sidefoot .h70-interface')?.remove()};
 h70SetMode=function(){return};h70Toggle=function(){return};
-const h73Defaults={portalDensity:'comfortable',homeChart:true,homeActivity:true,homeActions:true,officialDashboardNotice:true,officialBonusDetails:true,calendarMonday:true,calendarCompleted:true,calendarCancelled:true,defaultStart:'',defaultEnd:'',defaultCourts:3,defaultCheckSort:'first',defaultBeginSound:false,defaultLockSound:false,requireBonusReview:false,hoursDefaultTab:'entry'};
+const h73Defaults={adminWorkspaceTheme:'admin',adminLayout:'modern',portalDensity:'comfortable',homeChart:true,homeActivity:true,homeActions:true,officialDashboardNotice:true,officialBonusDetails:true,calendarMonday:true,calendarCompleted:true,calendarCancelled:true,defaultStart:'',defaultEnd:'',defaultCourts:3,defaultCheckSort:'first',defaultBeginSound:false,defaultLockSound:false,requireBonusReview:false,hoursDefaultTab:'entry'};
 const h73BaseCfg=defCfg;defCfg=function(){return {...h73BaseCfg(),...h73Defaults}};
 const h73Pref=k=>CFG?.[k]??h73Defaults[k];
 let h73Route='',h73Routing=false,h73NavSig='',h73ExtraStatus='idle',h73OfficialMonth='',h73AdminMonth='',h73CiTab='',h73CiSession='',h73AccountsDraw=null;
@@ -1975,7 +2058,7 @@ function h73Approval(){
  if(!requests.length)h73Empty(list,'No bonus hour reviews. Enable review in Settings to queue new bonus awards.');bonus.body.append(list.wrap);root.append(bonus.panel);return root;
 }
 function h73Settings(main){
- if(!CF||main.querySelector('#h73-preferences'))return;const panel=h72Panel('Portal preferences'),grid=ciEl('div',null,'h73-setting-grid');panel.panel.id='h73-preferences';panel.body.classList.add('h73-panel-pad');
+ if(!CF||main.querySelector('#h73-preferences'))return;h754AppearanceSettings(main);const panel=h72Panel('Portal preferences'),grid=ciEl('div',null,'h73-setting-grid');panel.panel.id='h73-preferences';panel.body.classList.add('h73-panel-pad');
  function opt(key,title,desc,choices){const row=ciEl('label',null,'h73-setting-row'),words=ciEl('span');words.append(ciEl('strong',title),ciEl('small',desc));let input;if(choices){input=ciSelect(choices, String(CF[key]??h73Defaults[key]));if(key==='defaultCourts')input.dataset.n='1'}else{input=ciEl('input');input.type='checkbox';input.checked=CF[key]??h73Defaults[key]}input.dataset.y='cf';input.dataset.k=key;row.append(words,input);grid.append(row)}
  function time(key,title){const row=ciEl('label',null,'h73-setting-row'),words=ciEl('span');words.append(ciEl('strong',title),ciEl('small','Used for newly created match days.'));const input=ciEl('input');input.type='time';input.value=CF[key]||'';input.dataset.y='cf';input.dataset.k=key;row.append(words,input);grid.append(row)}
  opt('portalDensity','Table spacing','Comfortable or compact records.',[['comfortable','Comfortable'],['compact','Compact']]);opt('homeChart','Dashboard hours chart','Display volunteer hours by match day.');opt('homeActivity','Recent activity panel','Show dated record activity.');opt('homeActions','Action centre','Show overview shortcuts.');opt('officialDashboardNotice','Official dashboard notice','Show the active notice card on the personal overview. Popup and urgent delivery remain unchanged.');opt('officialBonusDetails','Bonus descriptions','Display individual bonus descriptions to their recipient.');opt('calendarMonday','Start week on Monday','Otherwise use Sunday.');opt('calendarCompleted','Calendar completed days','Include completed matches in calendar and schedule list.');opt('calendarCancelled','Calendar cancelled days','Include cancelled matches.');opt('requireBonusReview','Require review for new bonus hours','Queue new awards for Executive approval before adding hours.');opt('defaultCourts','Default check-in courts','Initial number of courts for preparing new check-ins.',[1,2,3,4,5,6].map(n=>[String(n),String(n)]));opt('defaultCheckSort','Default check-in sort','Ordering for executive check-in lists.',[['first','First name A–Z'],['last','Last name A–Z'],['student','Student number'],['grade','Grade'],['list','Roster order']]);opt('defaultBeginSound','Sound when opening check-in','Initial selection; can still be changed per session.');opt('defaultLockSound','Sound when locking check-in','Initial selection; can still be changed per session.');opt('hoursDefaultTab','Hours register opens at','Default view for opening the register.',[['entry','Match-day entry'],['overview','Overview'],['people','Officials & totals']]);time('defaultStart','Default match start');time('defaultEnd','Default match end');panel.body.append(grid);const first=main.querySelector('.h70-panel');if(first)first.before(panel.panel);else main.append(panel.panel);
@@ -2103,7 +2186,7 @@ const h74Builtins=[
  {id:'both',name:'Check-In Agent (Both)',theme:'executive',permissions:['players','officials'],builtin:true}
 ];
 let h74Catalog=null,h74CatalogLoading=false,h74RoleStatus='',h74Ops=null,h74OpsRoute='',h74OpsSeason='',h74OpsDay='',h74OpsQuery='',h74OpsSort='first',h74OpsLoading=false,h74RoleStamp='',h74RoleEdit=null;
-function h74Role(){if(role==='admin')return {id:'admin',name:'Administrator',theme:'admin',permissions:[]};const r=ciState?.portal_role;if(r&&typeof r.id==='string'&&Object.hasOwn(h75Themes,r.theme)&&Array.isArray(r.permissions))return r;return h74Builtins.find(r=>r.id===String(designation||'').replace(/^checkin_/,''))||h74Builtins[0]}
+function h74Role(){if(role==='admin')return {id:'admin',name:'Administrator',theme:h754AdminTheme(),permissions:[]};const r=ciState?.portal_role;if(r&&typeof r.id==='string'&&Object.hasOwn(h75Themes,r.theme)&&Array.isArray(r.permissions))return r;return h74Builtins.find(r=>r.id===String(designation||'').replace(/^checkin_/,''))||h74Builtins[0]}
 function h74Can(k){return role==='admin'||(role==='official'&&h74Role().permissions.includes(k))}
 function h74RoleLabel(){return h74Role().name}
 function h74CatalogChoices(){return (h74Catalog?.roles||h74Builtins).map(r=>[r.id,r.name])}
@@ -2113,7 +2196,7 @@ async function h74LoadCatalog(){if(h74CatalogLoading||!ready||role!=='admin')ret
 function h74Notice(text,cls='mut'){return ciEl('p',text,cls)}
 function h74RoleEditor(record=null){if(!h74Catalog||!ready||role!=='admin')return;const d=ciEl('dialog',null,'h74-role-editor'),form=ciEl('form'),name=ciEl('input'),theme=ciSelect(Object.entries(h75Themes),record?.theme||'executive'),status=ciEl('p','','mut'),checks=new Map(),saveBtn=ciEl('button',record?'Save permissions':'Create role','h72-primary');h74RoleEdit=d;name.value=record?.name||'';name.required=true;name.maxLength=60;name.readOnly=record?.id==='executive';name.readOnly=!!record?.builtin;saveBtn.type='submit';
  d.setAttribute('aria-label',record?'Edit role':'New role');d.append(ciEl('h2',record?'Edit '+record.name:'Create a role'),h74Notice('Every member retains their personal profile, hours, attendance and announcements. Select additional permissions below.'));
- const colourPreview=ciEl('div',null,'h75-theme-preview');function drawColour(){colourPreview.dataset.h74Theme=theme.value;colourPreview.textContent=h75Themes[theme.value]||'Workspace preview'}theme.onchange=drawColour;drawColour();form.append(ciField('Role name',name),ciField('Workspace colour',theme),colourPreview);for(const group of [...new Set(h74Permissions.map(x=>x[3]))]){const field=ciEl('fieldset',null,'h74-role-group');field.append(ciEl('legend',group));for(const [key,label,desc,g] of h74Permissions.filter(x=>x[3]===group)){const check=ciEl('input');check.type='checkbox';check.checked=record?.permissions?.includes(key)||false;check.disabled=!!record?.builtin&&record.id!=='executive';checks.set(key,check);const row=ciEl('label',null,'h74-permission'),words=ciEl('span');words.append(ciEl('b',label),ciEl('small',desc));row.append(check,words);field.append(row)}form.append(field)}
+ const colourPreview=ciEl('div',null,'h75-theme-preview');function drawColour(){colourPreview.dataset.h74Theme=theme.value;colourPreview.textContent=h75Themes[theme.value]||'Workspace preview';colourPreview.setAttribute('aria-label','Colour preview: '+colourPreview.textContent)}theme.onchange=drawColour;drawColour();form.append(ciField('Role name',name),ciField('Workspace colour',theme),colourPreview);for(const group of [...new Set(h74Permissions.map(x=>x[3]))]){const field=ciEl('fieldset',null,'h74-role-group');field.append(ciEl('legend',group));for(const [key,label,desc,g] of h74Permissions.filter(x=>x[3]===group)){const check=ciEl('input');check.type='checkbox';check.checked=record?.permissions?.includes(key)||false;check.disabled=!!record?.builtin&&record.id!=='executive';checks.set(key,check);const row=ciEl('label',null,'h74-permission'),words=ciEl('span');words.append(ciEl('b',label),ciEl('small',desc));row.append(check,words);field.append(row)}form.append(field)}
  for(const k of ['hours_edit','attendance_edit','hours_override'])checks.get(k).onchange=()=>{if(checks.get(k).checked)checks.get('hours').checked=true};checks.get('hours').onchange=()=>{if(!checks.get('hours').checked)for(const k of ['hours_edit','attendance_edit','hours_override'])checks.get(k).checked=false};checks.get('schedule_edit').onchange=()=>{if(checks.get('schedule_edit').checked)checks.get('programs').checked=true};checks.get('programs').onchange=()=>{if(!checks.get('programs').checked)checks.get('schedule_edit').checked=false};
  const buttons=ciEl('div',null,'row');buttons.append(saveBtn,ciButton('Cancel',()=>d.close()));form.append(status,buttons);d.append(form);document.body.append(d);d.addEventListener('close',()=>{d.remove();h74RoleEdit=null;h74DrawRolePage()},{once:true});
  form.onsubmit=async e=>{e.preventDefault();if(saveBtn.disabled||!ready||role!=='admin')return;saveBtn.disabled=true;status.textContent='Saving…';try{await h74AdminRequest('save',{id:record?.id||null,name:name.value.trim(),theme:theme.value,permissions:[...checks].filter(([,c])=>c.checked).map(([k])=>k)});toast('Role saved');d.close();ciRefresh()}catch(err){status.textContent=err.message;status.className='ci-error'}finally{saveBtn.disabled=false}};d.showModal();
@@ -2138,7 +2221,7 @@ function h74GroupNav(nav,groups){const buttons=[...nav.querySelectorAll('button[
 function h74AddNav(nav,id,label,icon,fn,active){const b=ciButton(label,()=>{if(!ready||!v4CanNavigate())return;h69SetDrawer(false);h73CloseExternal();fn()},'');b.dataset.h73Nav=id;b.replaceChildren();b.insertAdjacentHTML('afterbegin',h72Icon(icon));b.append(ciEl('span',label));if(active)b.setAttribute('aria-current','page');nav.append(b);return b}
 const h74OldShell=h73Shell;
 h73Shell=function(){
- h74OldShell();if(!ready||!['official','admin'].includes(role))return;const d=h74Role(),side=document.getElementById('h69-sidebar'),nav=side?.querySelector('.h69-nav');if(!nav)return;document.body.dataset.h74Theme=d.theme;
+ h74OldShell();if(!ready||!['official','admin'].includes(role))return;const d=h74Role(),side=document.getElementById('h69-sidebar'),nav=side?.querySelector('.h69-nav');if(!nav)return;document.body.dataset.h74Theme=d.theme;document.body.dataset.h754Layout=role==='admin'&&h754AdminConfig().adminLayout==='heritage'?'heritage':'modern';
  const label=role==='admin'?'Administrator':d.name,portal=bar().querySelector('.portalbar');const roleLabel=bar().querySelector('.portal-role');if(roleLabel)roleLabel.textContent=label;const cloud=bar().querySelector('#clouduser');if(cloud)cloud.textContent=user.email+' · '+label;
  const admin=role==='admin',active=admin?h73Route:h74OpsRoute,signature=JSON.stringify([nav.dataset.h73Sig,d.id,d.name,d.theme,d.permissions,active,!!ciDialog?.open,!!accountsPage?.open]);const rebuild=nav.dataset.h74Sig!==signature||!nav.querySelector('.h74-nav-section');if(rebuild){
  nav.dataset.h74Sig=signature;for(const b of [...nav.querySelectorAll('[data-h74-added]')])b.remove();
@@ -2150,7 +2233,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','reports','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.5.3'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.5.4'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
 };
 h72Shell=h73Shell;
@@ -2171,13 +2254,13 @@ function h74DrawOps(){if(!h74Ops||!h74Can(h74OpsPermission())||role!=='official'
 }
 const h74OldCIRefresh=ciRefresh;ciRefresh=async function(){const e=epoch;await h74OldCIRefresh();if(!ready||e!==epoch)return;if(role==='official'){const r=h74Role(),stamp=JSON.stringify([r.id,r.name,r.theme,r.permissions]);if(h74RoleStamp!==stamp&&officialData&&(h74RoleStamp||r.id!=='official')){h74Ops=null;if(h74OpsRoute&&!h74Can(h74OpsPermission()))h74OpsRoute='';if(h74OpsRoute)h74LoadOps();else if(!ciDialog?.open)h74OldPersonal()}h74RoleStamp=stamp}h73Shell()};
 const h74OldCIOpen=ciOpen;ciOpen=function(){h74OldCIOpen();h73Shell()};
-const h74OldClear=clearSession;clearSession=function(){h74OldClear();h74Catalog=null;h74CatalogLoading=false;h74RoleStatus='';h74Ops=null;h74OpsRoute=h74OpsSeason=h74OpsDay=h74OpsQuery=h74RoleStamp='';h74OpsLoading=false;if(h74RoleEdit?.open)h74RoleEdit.close();h74RoleEdit=null;delete document.body.dataset.h74Theme};
+const h74OldClear=clearSession;clearSession=function(){h74OldClear();h74Catalog=null;h74CatalogLoading=false;h74RoleStatus='';h74Ops=null;h74OpsRoute=h74OpsSeason=h74OpsDay=h74OpsQuery=h74RoleStamp='';h74OpsLoading=false;if(h74RoleEdit?.open)h74RoleEdit.close();h74RoleEdit=null;delete document.body.dataset.h74Theme;delete document.body.dataset.h754Layout};
 const h74OldHead=h73Head;h73Head=function(...args){const h=h74OldHead(...args),span=h.querySelector('.h72-eyebrow span:last-child');if(span&&ready)span.textContent=h74RoleLabel()+' portal'+(args[3]?' · '+args[3]:'');return h};
 
 const h74OldCommands=v4Commands;v4Commands=function(){if(role!=='official')return h74OldCommands();const items=[['Overview','overview'],['My volunteer hours','hours'],['My attendance','attendance'],['Schedule','schedule'],['Published reports','reports'],['My profile','profile']].map(([name,id])=>({name,group:'Personal portal',run:()=>h73GoOfficial(id)}));if(ciCanAccess())items.push({name:'Check-In',group:'Match operations',run:ciOpen});for(const [name,id,cap] of [['Seasons & schedule','ops-programs','programs'],['Officials directory','ops-roster','roster'],['Hours register','ops-hours','hours'],['Team directory','ops-teams','teams']])if(h74Can(cap))items.push({name,group:'Program management',run:()=>h74OpenOps(id)});return items};
 
 /* 7.5 — scoped role options, season management and calendar editing. */
-const h75Themes={official:'Burnt orange',executive:'Midnight navy',slate:'Slate',teal:'Deep teal',forest:'Forest green',purple:'Royal purple',burgundy:'Burgundy',blue:'Ocean blue',rose:'Deep rose',indigo:'Indigo',charcoal:'Charcoal'};
+const h75Themes={official:'Burnt orange',executive:'Midnight navy',slate:'Slate',teal:'Deep teal',forest:'Forest green',purple:'Royal purple',burgundy:'Burgundy',blue:'Ocean blue',rose:'Deep rose',indigo:'Indigo',charcoal:'Charcoal',myed_family:'MyEd inspired · Student / family green',myed_teacher:'MyEd inspired · Teacher periwinkle',myed_school:'MyEd inspired · School admin blue',myed_district:'MyEd inspired · District maroon / gold'};
 const h75Icons={auto:'Automatic',volleyball:'Volleyball',basketball:'Basketball',soccer:'Soccer / futsal',badminton:'Badminton',tennis:'Tennis',tabletennis:'Table tennis',hockey:'Hockey',football:'Football',baseball:'Baseball',softball:'Softball',rugby:'Rugby',running:'Track / running',swimming:'Swimming',ultimate:'Ultimate',trophy:'General sport',medal:'Tournament',none:'No icon'};
 // Original, monochrome sport glyphs; each uses the shared 24 × 24 stroke grid.
 const h751SportPaths={
@@ -2394,6 +2477,27 @@ function h753Mount(main,se){
   drawContent()
  }
  switchMode(st.mode)
+}
+
+
+
+/* 7.5.4 — independent appearance preferences and legacy-inspired colours. */
+function h754AdminConfig(){return ready&&role==='admin'&&S.page==='set'&&CF?CF:(CFG||{})}
+function h754AdminTheme(){const t=h754AdminConfig().adminWorkspaceTheme;return t&&Object.hasOwn(h75Themes,t)?t:'admin'}
+function h754AppearanceSettings(main){
+ if(!ready||role!=='admin'||!CF||main.querySelector('#h754-appearance'))return;
+ const p=h72Panel('Workspace appearance');p.panel.id='h754-appearance';p.body.classList.add('h73-panel-pad','h754-appearance-body');
+ const layoutChoices=[['modern','Current Hyacks design'],['heritage','School office · MyEd-inspired']];
+ const themeChoices=[['admin','Default administrator · black'],...Object.entries(h75Themes)];
+ const layout=ciSelect(layoutChoices,CF.adminLayout==='heritage'?'heritage':'modern'),theme=ciSelect(themeChoices,h754AdminTheme());
+ for(const [input,k] of [[layout,'adminLayout'],[theme,'adminWorkspaceTheme']]){input.dataset.y='cf';input.dataset.k=k}
+ function field(title,desc,input){const row=ciEl('label',null,'h73-setting-row'),words=ciEl('span');words.append(ciEl('strong',title),ciEl('small',desc));row.append(words,input);return row}
+ const preview=ciEl('div',null,'h754-preview');preview.dataset.h74Theme=h754AdminTheme();preview.dataset.h754PreviewLayout=layout.value;preview.setAttribute('aria-label','Preview of the selected workspace design');
+ const rail=ciEl('div',null,'h754-preview-rail');rail.setAttribute('aria-hidden','true');rail.append(ciEl('b','H.'),ciEl('span',''),ciEl('span',''),ciEl('span',''));
+ const mockMain=ciEl('div',null,'h754-preview-main');mockMain.setAttribute('aria-hidden','true');const head=ciEl('div',null,'h754-preview-top');head.append(ciEl('span','Hyacks ONE.'),ciEl('span','Account'));const tiles=ciEl('div',null,'h754-preview-tiles');for(let i=0;i<3;i++)tiles.append(ciEl('i'));const list=ciEl('div',null,'h754-preview-list');list.append(ciEl('b','Workspace'),ciEl('i'),ciEl('i'),ciEl('i'));mockMain.append(head,tiles,list);preview.append(rail,mockMain);
+ p.body.append(field('Interface design','Choose the current layout or a compact school-office layout. Only the administrator workspace changes.',layout),field('Administrator colour','Independent of the layout. Does not modify role permissions or document colours.',theme),preview);
+ const desc=ciEl('p','Changes preview immediately. Select Save changes to keep them. Assign colours to other roles under Roles & permissions.','mut');p.body.append(desc);
+ const next=main.querySelector('.h70-panel');if(next)next.before(p.panel);else main.append(p.panel);
 }
 
 
