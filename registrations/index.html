@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Registrations | Hyacks ONE.</title>
+<style>
+:root{
+--ink:#17262d;
+--mut:#52646d;
+--line:#dce3e5;
+--bg:#f5f6f5;
+--orange:#b74119;
+--orange2:#9d3513;
+--nav:#152b34;
+--soft:#f9eae1;
+--green:#176a4e;
+--paper:#fff
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.5}
+header{background:var(--nav);color:#fff}
+header .inner{display:flex;gap:13px;align-items:center;max-width:1110px;margin:auto;padding:22px 28px}
+.logo{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#d65327;font-size:28px;font-weight:900;font-style:italic;letter-spacing:-3px;padding-right:4px}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.6px;line-height:1.1}
+.brand small{display:block;font-size:11px;letter-spacing:2px;color:#c4d3db;font-weight:700;margin-top:5px}
+.headlabel{margin-left:auto;font-size:13px;color:#c4d3db}
+.wrap{max-width:1110px;margin:auto;padding:32px 28px 64px}
+.hero{padding:20px 0 30px;max-width:750px}
+.eyebrow{font-weight:750;font-size:13px;color:var(--orange);letter-spacing:1.2px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,45px);line-height:1.15;letter-spacing:-1.6px;margin:9px 0 10px}
+h2{letter-spacing:-.5px;margin:0 0 8px;font-size:22px}
+h3{font-size:17px;margin:0 0 12px}
+p{margin:0 0 14px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 5px #16353b07}
+.card{padding:24px;display:flex;flex-direction:column;min-height:228px}
+.card p{flex:1}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.iconbox{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--orange)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tag{font-size:12px;color:var(--green);background:#e5f3eb;border-radius:6px;padding:4px 9px;font-weight:800}
+.mut{font-size:14px;color:var(--mut)}
+button{font:inherit;cursor:pointer;border:1px solid transparent;background:var(--orange);color:#fff;padding:11px 16px;border-radius:9px;font-weight:750;min-height:44px;transition:background .15s}
+button:hover{background:var(--orange2)}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{background:#fff;border-color:var(--line);color:var(--ink)}
+.secondary:hover{background:#eef2f3}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #166aa4;outline-offset:3px}
+button svg{vertical-align:middle;margin-right:6px;width:17px;height:17px}
+.panel{padding:25px;margin:0 0 18px}
+.empty{text-align:center;padding:55px 25px}
+.empty .iconbox{margin:0 auto 15px}
+.formlayout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.aside{position:sticky;top:18px}
+.overviewline{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px}
+.steps{display:flex;align-items:center;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#62747a}
+.step.active{color:var(--orange)}
+.step span{border:1px solid var(--line);background:white;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.step.active span{background:var(--orange);border-color:var(--orange);color:white}
+.stepsep{height:1px;flex:1;background:var(--line);min-width:10px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:14px;font-weight:700;color:var(--ink);min-width:0}
+input:not([type=checkbox]),select,textarea{font:inherit;width:100%;min-height:43px;border:1px solid #bfcbd0;border-radius:8px;background:white;padding:9px 11px;color:var(--ink);margin-top:5px}
+textarea{resize:vertical;min-height:80px}
+.person{padding:18px 0;border-top:1px solid var(--line)}
+.person:first-child{border-top:0;padding-top:0}
+.person h3{display:flex;align-items:center;gap:8px}
+.person h3 span{background:#edf2f3;color:#34535e;border-radius:6px;padding:3px 9px;font-size:13px}
+.stack{display:grid;gap:15px}
+.full{grid-column:1/-1}
+.consent{display:flex;gap:11px;align-items:flex-start;font-weight:500;line-height:1.5}
+.consent input{width:20px;height:20px;accent-color:var(--orange);flex:0 0 auto;margin:2px 0}
+.error{color:#a52a25;font-weight:700;margin:12px 0;white-space:pre-wrap}
+.error:empty{display:none}
+.foot{text-align:center;font-size:12px;color:#596a71;margin-top:28px}
+.details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.summaryrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid #edf0f0}
+.summaryrow span{color:var(--mut)}
+.back{margin-bottom:18px}
+.submitbar{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.submitbar p{margin:0}
+.subtle{background:#eff4f5;border:1px solid #dce8e9;border-radius:9px;padding:12px;margin-bottom:16px}
+.groupmenu{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.groupmenu button{background:white;border:1px solid var(--line);color:var(--ink);min-width:44px}
+.groupmenu button[aria-pressed=true]{background:var(--orange);color:white;border-color:var(--orange)}
+.smallcheck{font-weight:600}
+.short{max-width:720px;margin:0 auto}
+.hidden,[hidden]{display:none!important}
+
+@media(max-width:790px){
+.formlayout{grid-template-columns:1fr}
+.aside{position:static;grid-row:1}
+.aside .summaryrow{display:none}
+.aside .details{display:none}
+.wrap{padding:20px 16px 45px}
+header .inner{padding:16px}
+.headlabel{display:none}
+.panel,.card{padding:19px}
+.formgrid{gap:12px}
+}
+@media(max-width:420px){
+.formgrid{grid-template-columns:1fr}
+.submitbar{flex-direction:column;align-items:stretch}
+.steps{font-size:12px}
+.step{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+*{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="inner">
+<div class="logo" aria-hidden="true">H.</div>
+<div class="brand">
+Hyacks ONE.
+<small>INTRAMURALS</small>
+</div>
+<span class="headlabel">Registration portal</span>
+</div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+<div class="hero">
+<span class="eyebrow">Intramurals registration</span>
+<h1>Find your next season.</h1>
+<p>Loading available registrations…</p>
+</div>
+</main>
+
+<footer class="foot">
+Hyacks ONE. · Intramurals registrations
+</footer>
+
+<script>
+'use strict';
+
+const API='https://lglqtwyofhflhtidxuus.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_mReOmjUsWOPqQOGZRAdatA_kXSp4yF6';
+
+const root=document.getElementById('main');
+
+let catalog=[],
+selected=null,
+formState=null,
+submitting=false;
+
+const icons={
+players:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+officials:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/><path d="m9 12 2 2 4-4"/></svg>',
+calendar:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+check:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>'
+};
+
+function el(t,txt,cls){
+const n=document.createElement(t);
+if(txt!==undefined&&txt!==null)n.textContent=txt;
+if(cls)n.className=cls;
+return n
+}
+
+function b(t,fn,cls=''){
+const n=el('button',t,cls);
+n.type='button';
+n.onclick=fn;
+return n
+}
+
+function icon(name){
+const n=el('span',null,'iconbox');
+n.innerHTML=icons[name]||icons.calendar;
+return n
+}
+
+function field(title,node,required=false){
+const n=el('label',title+(required?' *':''));
+n.append(node);
+return n
+}
+
+function inp(v='',type='text',max=60){
+const n=el('input');
+n.type=type;
+n.value=v;
+n.maxLength=max;
+return n
+}
+
+function select(options,v=''){
+const n=el('select');
+for(const [a,l] of options)n.append(new Option(l,a));
+n.value=v;
+return n
+}
+
+function heading(eyebrow,title,desc){
+const h=el('div',null,'hero');
+h.append(
+el('span',eyebrow,'eyebrow'),
+el('h1',title),
+el('p',desc)
+);
+return h
+}
+
+function fmt(s){
+return s?new Date(s).toLocaleString('en-CA',{
+dateStyle:'medium',
+timeStyle:'short',
+timeZone:'America/Vancouver'
+})+' PT':'Until closed'
+}
+
+async function rpc(action,args={}){
+const r=await fetch(API+action,{
+method:'POST',
+headers:{
+apikey:KEY,
+'Content-Type':'application/json'
+},
+body:JSON.stringify(args),
+cache:'no-store',
+credentials:'omit',
+referrerPolicy:'no-referrer'
+});
+if(!r.ok)throw Error('Registration service error');
+return r.json()
+}
+
+function clearURL(){
+const u=new URL(location.href);
+u.searchParams.delete('form');
+history.replaceState(null,'',u)
+}
+
+function list(message=''){
+selected=null;
+formState=null;
+
+root.replaceChildren(
+heading(
+'Intramurals registration',
+'Find your next season.',
+'Choose an open registration to sign up as a player or official. No account is needed.'
+)
+);
+
+if(message)root.append(el('p',message,'error'));
+
+if(!catalog.length){
+const empty=el('section',null,'panel empty');
+
+empty.append(
+icon('calendar'),
+el('h2','No registrations are open'),
+el('p','Check back when the next intramural season is announced.'),
+b('Check again',()=>load(),'secondary')
+);
+
+root.append(empty);
+return
+}
+
+const grid=el('div',null,'grid');
+
+for(const f of catalog){
+const card=el('article',null,'card'),
+top=el('div',null,'cardtop');
+
+top.append(
+icon(f.kind),
+el('span','Open','tag')
+);
+
+card.append(
+top,
+el('div',f.season_label,'mut'),
+el('h2',f.title),
+el('p',f.description||(
+f.kind==='players'
+?'Register yourself or a group of players.'
+:'Apply to be an intramural official.'
+)),
+el('p','Closes: '+fmt(f.closes_at),'mut'),
+b('Start registration',()=>openForm(f))
+);
+
+grid.append(card)
+}
+
+root.append(grid)
+}
+
+async function load(){
+root.replaceChildren(
+heading(
+'Intramurals registration',
+'Find your next season.',
+'Checking for open registrations…'
+)
+);
+
+try{
+const result=await rpc('hyacks_reg_public_v76');
+
+if(!Array.isArray(result))
+throw Error('Invalid response');
+
+catalog=result;
+
+const id=new URL(location.href).searchParams.get('form');
+const f=catalog.find(x=>x.id===id);
+
+if(f)openForm(f);
+
+else list(
+id?'This registration is no longer open or is unavailable.':''
+)
+
+}catch{
+root.replaceChildren(
+heading(
+'Intramurals registration',
+'Registration unavailable',
+'We could not connect to the registration service. Please try again.'
+),
+b('Try again',load,'secondary')
+)
+}
+}
+
+function emptyPerson(){
+return {
+first:'',
+last:'',
+student_number:'',
+grade:''
+}
+}
+
+function openForm(f){
+selected=f;
+
+const min=f.kind==='officials'
+?1
+:Number(f.config.min||1);
+
+formState={
+people:Array.from({length:min},emptyPerson),
+team_name:'',
+captain:'',
+answers:(f.config.questions||[]).map(()=>''),
+consent:false
+};
+
+const u=new URL(location.href);
+u.searchParams.set('form',f.id);
+history.replaceState(null,'',u);
+
+draw();
+root.focus();
+window.scrollTo(0,0)
+}
+
+function draw(error=''){
+
+const f=selected,x=formState;
+if(!f||!x)return;
+
+const c=f.config||{},
+isPlayers=f.kind==='players';
+
+root.replaceChildren(
+
+b('← All registrations',()=>{
+if(submitting)return;
+
+if(
+formState.people.some(p=>p.first||p.last||p.student_number)
+&&!confirm('Leave this form and discard your entries?')
+)return;
+
+clearURL();
+list()
+},'secondary back'),
+
+heading(
+f.season_label,
+f.title,
+f.description||'Complete all required fields. Your submission will be reviewed by the intramurals team.'
+)
+);
+
+const layout=el('div',null,'formlayout'),
+column=el('div'),
+aside=el('aside',null,'panel aside');
+
+aside.append(
+icon(f.kind),
+el('h2','Registration details'),
+el('p',isPlayers?'Player registration':'Official application','mut')
+);
+
+function summary(k,v){
+const n=el('div',null,'summaryrow');
+n.append(el('span',k),el('strong',v));
+aside.append(n)
+}
+
+summary('Season',f.season_label);
+summary('Closes',fmt(f.closes_at));
+summary('Eligible grades',(c.grades||[]).join(', '));
+
+if(isPlayers)
+summary('Group size',c.min+'–'+c.max);
+
+if(c.deadlineNote)
+aside.append(el('p',c.deadlineNote,'details'));
+
+aside.append(
+el('p',
+'Your submission is not a confirmed roster placement. An authorized administrator will review it.',
+'details mut')
+);
+
+const form=el('form');
+form.noValidate=false;
+
+column.append(form);
+layout.append(column,aside);
+root.append(layout);
+
+if(isPlayers){
+
+const panel=el('section',null,'panel');
+
+panel.append(
+el('h2','Your group'),
+el('p',
+'Choose how many players you are registering, including yourself.',
+'mut')
+);
+
+const buttons=el('div',null,'groupmenu');
+
+for(let i=Number(c.min||1);i<=Number(c.max||8);i++){
+
+const btn=b(String(i),()=>{
+
+if(
+i<x.people.length
+&&x.people.slice(i).some(p=>p.first||p.last||p.student_number)
+&&!confirm('Remove the details for these players?')
+)return;
+
+while(x.people.length<i)
+x.people.push(emptyPerson());
+
+x.people=x.people.slice(0,i);
+
+if(x.captain!==''&&+x.captain>=i)
+x.captain='';
+
+draw()
+});
+
+btn.setAttribute('aria-pressed',String(i===x.people.length));
+btn.setAttribute('aria-label',i+' player'+(i===1?'':'s'));
+
+buttons.append(btn)
+}
+
+panel.append(buttons);
+
+if(c.teamName!=='off'){
+
+const team=inp(x.team_name,'text',80);
+
+team.required=c.teamName==='required';
+team.oninput=()=>x.team_name=team.value;
+
+const l=field('Requested team name',team,team.required);
+l.style.marginTop='16px';
+
+panel.append(l)
+}
+
+form.append(panel)
+}
+
+const pp=el('section',null,'panel');
+
+pp.append(
+el('h2',isPlayers?'Player information':'Your information'),
+
+el('p',
+isPlayers
+?'Enter the full name and student number of every player. Make sure all group members agree to be registered.'
+:'Enter your school details exactly as they appear in your school records.',
+'mut')
+);
+
+const people=el('div');
+
+const capOptions=()=>[
+['','Not selected'],
+...x.people.map((p,i)=>[
+String(i),
+(p.first+' '+p.last).trim()||'Player '+(i+1)
+])
+];
+
+let cap;
+
+x.people.forEach((p,i)=>{
+
+const block=el('div',null,'person'),
+h=el('h3');
+
+h.append(
+el('span',String(i+1)),
+el('strong',isPlayers?'Player '+(i+1):'Applicant')
+);
+
+block.append(h);
+
+const g=el('div',null,'formgrid');
+
+for(const [key,title] of [
+['first','First name'],
+['last','Last name'],
+['student_number','Student number']
+]){
+
+const n=inp(
+p[key],
+'text',
+key==='student_number'?12:60
+);
+
+n.required=true;
+n.autocomplete='off';
+
+if(key==='student_number'){
+n.inputMode='numeric';
+n.pattern='[0-9]{4,12}';
+n.title='Enter 4 to 12 digits'
+}
+
+n.oninput=()=>{
+p[key]=n.value;
+
+if(cap&&key!=='student_number'){
+const prev=cap.value;
+
+cap.replaceChildren(
+...capOptions().map(([v,l])=>new Option(l,v))
+);
+
+cap.value=prev
+}
+};
+
+g.append(field(title,n,true))
+}
+
+const grade=select(
+[
+['','Select grade'],
+...(c.grades||[]).map(v=>[String(v),'Grade '+v])
+],
+p.grade
+);
+
+grade.required=true;
+grade.onchange=()=>p.grade=grade.value;
+
+g.append(field('Grade',grade,true));
+
+block.append(g);
+people.append(block)
+});
+
+pp.append(people);
+
+if(isPlayers&&c.captain!=='off'){
+
+cap=select(capOptions(),x.captain);
+
+cap.required=c.captain==='required';
+cap.onchange=()=>x.captain=cap.value;
+
+const l=field('Team captain',cap,cap.required);
+l.className='details';
+
+pp.append(l)
+}
+
+form.append(pp);
+
+if(c.questions?.length){
+
+const panel=el('section',null,'panel stack');
+
+panel.append(el('h2','Additional information'));
+
+c.questions.forEach((q,i)=>{
+
+let n;
+
+if(q.type==='choice')
+n=select(
+[
+['','Choose an answer'],
+...q.options.map(o=>[o,o])
+],
+x.answers[i]
+);
+
+else
+n=inp(x.answers[i],'text',300);
+
+n.required=q.required;
+n.oninput=()=>x.answers[i]=n.value;
+
+panel.append(field(q.label,n,q.required))
+});
+
+form.append(panel)
+}
+
+const consent=el('section',null,'panel');
+
+consent.append(
+
+el('h2','Privacy & confirmation'),
+
+el('p',
+c.privacy||'Your information is used to manage intramural registration and season records. It is not published on this page.',
+'mut')
+);
+
+const ack=el('input');
+
+ack.type='checkbox';
+ack.required=true;
+ack.checked=x.consent;
+ack.onchange=()=>x.consent=ack.checked;
+
+const label=el('label',null,'consent');
+
+label.append(
+
+ack,
+
+el('span',
+isPlayers
+?'I confirm that these details are accurate and that every listed participant agrees to this registration.'
+:'I confirm that my information is accurate and agree to submit it for official registration review.'
+)
+);
+
+consent.append(label);
+
+const err=el('p',error,'error');
+err.setAttribute('role','alert');
+
+consent.append(err);
+
+const bar=el('div',null,'submitbar'),
+submit=el('button','Submit registration');
+
+submit.type='submit';
+
+bar.append(
+el('p','Fields marked * are required.','mut'),
+submit
+);
+
+consent.append(bar);
+form.append(consent);
+
+form.onsubmit=async e=>{
+
+e.preventDefault();
+
+if(submitting)return;
+
+const people=x.people.map(p=>({
+first:p.first.trim(),
+last:p.last.trim(),
+student_number:p.student_number.trim(),
+grade:p.grade
+}));
+
+if(
+people.some(p=>!p.first||!p.last)
+||new Set(people.map(p=>p.student_number)).size!==people.length
+){
+
+err.textContent='Check all names. A student number must appear only once per group.';
+err.scrollIntoView({block:'nearest'});
+
+return
+}
+
+submitting=true;
+
+submit.disabled=true;
+submit.textContent='Submitting…';
+err.textContent='';
+
+form.querySelectorAll('input,select,textarea,button')
+.forEach(n=>n.disabled=true);
+
+try{
+
+const ok=await rpc(
+'hyacks_reg_submit_v76',
+{
+p_form:f.id,
+p_payload:{
+people,
+team_name:x.team_name.trim(),
+captain:x.captain===''?null:+x.captain,
+answers:x.answers,
+consent:x.consent
+}
+}
+);
+
+if(ok!==true)throw Error();
+
+formState=null;
+selected=null;
+
+clearURL();
+root.replaceChildren();
+
+const success=el('section',null,'panel empty short');
+
+success.append(
+
+icon('check'),
+
+el('h1','Registration received!'),
+
+el('p',
+c.confirmation||'Your registration has been submitted for review. Please wait for further instructions from the intramurals team.'
+),
+
+el('p',
+'A submission does not guarantee team placement or an official position.',
+'mut'
+),
+
+b('Return to registrations',load)
+
+);
+
+root.append(success);
+root.focus();
+
+scrollTo(0,0)
+
+}catch{
+
+err.textContent='We could not submit your registration. The form may be closed, full, or temporarily unavailable. Check your details and try again. Your entries are still on this page.';
+
+form.querySelectorAll('input,select,textarea,button')
+.forEach(n=>n.disabled=false);
+
+submit.textContent='Submit registration'
+
+}finally{
+
+submitting=false
+
+}
+};
+}
+
+load();
+
+</script>
+</body>
+</html>
