@@ -747,6 +747,55 @@ body.h763-custom .h74-foot-role{color:var(--h763-sidebar-text)!important}
 body.h763-custom.h72-lab[data-h74-theme] .h69-brand small{color:var(--h763-sidebar-text)!important}
 @media(max-width:600px){.h764-theme-pair{grid-template-columns:1fr}.h764-icon-filters{grid-template-columns:minmax(0,1fr)}.h764-icon-grid{grid-template-columns:repeat(auto-fill,minmax(77px,1fr));padding-inline:12px}.h764-picker-head{padding-inline:12px}.h764-picker-head h2{font-size:18px}}
 </style>
+<style>
+/* 7.6.5 – layout template library and editor */
+.h765-library-toolbar,.h765-edit-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:14px 0}
+.h765-library-toolbar .lbl,.h765-edit-toolbar .lbl{flex:1;min-width:140px;margin:0}
+.h765-library-row,.h765-account-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.h765-library-row>div:first-child,.h765-account-row>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}
+.h765-library-row small,.h765-account-row small{display:block;margin-top:4px}
+.h765-library-actions,.h765-page-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.h765-role-template{display:grid;gap:8px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.h765-role-template small{line-height:1.4}.h765-role-template p:empty{display:none}
+dialog.h765-editor{padding:0;width:min(1140px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0004}
+.h765-editor::backdrop{background:#10182090}
+.h765-dialog-header,.h765-dialog-footer{padding:16px 22px;background:var(--card);display:flex;gap:14px;align-items:center;justify-content:space-between;position:sticky;z-index:2}
+.h765-dialog-header{top:0;border-bottom:1px solid var(--line)}
+.h765-dialog-header h2{margin:0;font-size:21px}
+.h765-dialog-footer{bottom:0;border-top:1px solid var(--line)}
+.h765-dialog-footer p{margin:0;flex:1;line-height:1.4}
+.h765-layout-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,260px);gap:20px;padding:20px 22px;align-items:start}
+.h765-edit-content{min-width:0}.h765-edit-content>h3{margin:20px 0 5px}
+.h765-edit-content .lbl,.h765-section .lbl{display:flex;flex-direction:column;gap:5px;margin:0}
+.h765-edit-content>.lbl{margin-bottom:12px}
+.h765-edit-content input,.h765-edit-content select,.h765-account-content input,.h765-account-row select{width:100%;min-width:0;max-width:100%}
+.h765-page-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:7px;margin:8px 0 16px;padding:10px;border:1px solid var(--line);border-radius:10px}.h765-page-choices legend{font-weight:750;padding:0 5px}.h765-page-choice{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:7px;cursor:pointer}.h765-page-choice input{width:16px;height:16px;flex:none;margin:0;accent-color:var(--h74-action,#b74418)}.h765-page-choice span{min-width:0}.h765-page-choice b{font-size:12px;line-height:1.3;display:block}.h765-page-choice small{display:block;font-size:10px;color:var(--mut);line-height:1.3}
+.h765-section{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--card);overflow:hidden}
+.h765-section-top{display:flex;align-items:end;gap:7px;flex-wrap:wrap;padding:12px;background:var(--bg,#f6f6f6)}
+.h765-section-top>.lbl{min-width:125px;flex:1}
+.h765-section>p{padding:0 12px}
+.h765-page-row{padding:12px;display:grid;grid-template-columns:minmax(110px,1.15fr) minmax(105px,1fr) minmax(90px,.8fr);gap:8px;align-items:center;border-top:1px solid var(--line)}
+.h765-page-name{min-width:0}
+.h765-page-name>small{display:block;line-height:1.3;margin:3px 0}
+.h765-page-row .h765-page-actions{grid-column:1/-1;justify-content:flex-end}
+.h765-preview{position:sticky;top:78px;min-width:0}
+.h765-preview h3{margin:0 0 10px}
+.h765-menu-preview{background:#182b3b;color:white;border-radius:12px;padding:15px 11px;display:grid;gap:4px;margin:14px 0}
+.h765-preview-brand{padding:4px 8px 12px;margin-bottom:4px;border-bottom:1px solid #ffffff26}
+.h765-preview-section{font-weight:800;color:#bac7d4;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:12px 8px 3px;overflow-wrap:anywhere}
+.h765-preview-link{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;font-size:12px;min-width:0}
+.h765-preview-link>svg{width:18px;height:18px;flex:none}
+.h765-preview-link>span{flex:1;overflow-wrap:anywhere}
+.h765-preview-link>small{font-size:9px}
+.h765-preview-active{background:#354c60;border-left:3px solid #f28b56;padding-left:5px}
+.h765-preview-top{display:flex;flex-wrap:wrap;align-items:center}.h765-preview-top .h765-preview-brand,.h765-preview-top .h765-preview-section{flex-basis:100%}.h765-preview-top .h765-preview-link{padding:6px;font-size:11px}.h765-preview-top .h765-preview-link>svg{width:14px;height:14px}
+.h765-account-editor{width:min(820px,calc(100vw - 28px))!important}
+.h765-account-content{padding:18px 22px}.h765-account-row>.lbl{flex:1;margin:0;min-width:135px}
+.h765-admin-name{min-width:0}.h765-admin-name small{display:block;font-size:11px;color:var(--mut);margin-bottom:4px}
+.h765-admin-name input{width:100%;min-width:0}
+@media(max-width:740px){.h765-layout-grid{grid-template-columns:1fr;padding:14px}.h765-preview{position:static}.h765-dialog-header,.h765-dialog-footer{padding:12px 14px}.h765-page-row{grid-template-columns:1fr 1fr}.h765-page-name{grid-column:1/-1}.h765-library-row,.h765-account-row{align-items:stretch;flex-direction:column}.h765-library-actions button{flex:1}.h765-account-content{padding:14px}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
@@ -1484,7 +1533,7 @@ function ciPhaseNotice(){
  const locked=s.phase==='locked';const d=document.createElement('dialog');ciStartNotice=d;d.dataset.key=key;d.className='ci-start'+(locked?' ci-phase-locked':'');
  d.setAttribute('aria-label',locked?'Check-in locked':'Check-in started');
  d.append(ciEl('p','HYACKS ONE. / MATCH DAY','ci-kicker'),ciEl('h2',locked?'Check-in is locked.':'Check-in has started.'),ciEl('p',locked?'Check-in starting soon. Please wait for an Executive to begin.':'Please check everyone in at your assigned station.'));
- d.append(ciButton(locked?'Dismiss':'Open Check-In',()=>{d.close();if(!locked)ciOpen()},locked?'g':'ci-green'));
+ const canOpen=!locked&&(role!=='official'||h765Visible('checkin'));d.append(ciButton(canOpen?'Open Check-In':'Dismiss',()=>{d.close();if(canOpen)ciOpen()},canOpen?'ci-green':'g'));
  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();ciSeen=key;ciNotifyTone(d,'phase:'+key,locked?s.lock_sound:s.start_sound);
 }
 function ciOpen(){if(!ready||!ciCanAccess()||(!ciAdmin()&&noticeActive(currentNotice)&&currentNotice.mode==='lock'))return;if(!ciDialog){ciDialog=document.createElement('section');ciDialog.className='ci-dialog ci-page';ciDialog.hidden=true;ciDialog.open=false;ciDialog.showModal=()=>{ciDialog.open=true;ciDialog.hidden=false;document.body.classList.add('ci-page-active');window.scrollTo(0,0)};ciDialog.close=()=>{ciDialog.open=false;ciDialog.hidden=true;document.body.classList.remove('ci-page-active');window.scrollTo(0,0)};ciDialog.setAttribute('aria-labelledby','ci-title');ciDialog.innerHTML='<header class="ci-head"><div><span class="ci-kicker">HYACKS ONE. / MATCH OPERATIONS</span><h2 id="ci-title">Check-In.</h2></div></header><p class="ci-error" role="alert"></p><div class="ci-content"></div>';ciDialog.querySelector('header').append(ciButton('← Back to workspace',()=>ciDialog.close()));const nav=ciEl('nav',null,'ci-workspace-nav');nav.setAttribute('aria-label','Workspace navigation');ciDialog.prepend(nav);app().after(ciDialog)}if(!ciDialog.open)ciDialog.showModal();ciPageNav();ciDraw();ciRefresh()}
@@ -1521,7 +1570,7 @@ const ciOldPaint=paintNotice;paintNotice=function(n){ciOldPaint(n);if(ciMainNoti
 function ciCanAccess(){return role==='admin'||(role==='official'&&['checkin_players','checkin_officials','checkin_both'].includes(designation))}
 function ciSyncNav(){
  const nav=app().querySelector(role==='official'?'.official-nav':'.hero .tabs');
- const old=app().querySelector('[data-ci-nav]');if(!ciCanAccess()){old?.remove();return;}
+ const old=app().querySelector('[data-ci-nav]');if(!ciCanAccess()||(role==='official'&&!h765Visible('checkin'))){old?.remove();return;}
  if(nav&&!old){const b=ciButton('Check-In',ciOpen,'');b.dataset.ciNav='1';b.innerHTML=navIcon('att')+esc(CFG.checkinLabel||'Check-In');nav.append(b)}
  if(!nav)old?.remove();
 }
@@ -2263,7 +2312,8 @@ function h73OfficialProfile(latest){
 }
 function h73Personal(){
  if(!ready||role!=='official'||!officialData)return;
- h70Mode='modern';h70Classic=false;h72Lab=true;const {all,rows,latest}=h73OfficialSelection(),p=latest?.p||{},year=officialYear==='all'?(officialSeason==='all'?'All years':latest?.se.name):officialYear,title={overview:'Overview',hours:'My volunteer hours',attendance:'My attendance',schedule:'Schedule',reports:'Published reports',profile:'My profile'}[officialTab]||'Overview';
+ if(!h765Visible(officialTab))officialTab=h765Home();
+ h70Mode='modern';h70Classic=false;h72Lab=true;const {all,rows,latest}=h73OfficialSelection(),p=latest?.p||{},year=officialYear==='all'?(officialSeason==='all'?'All years':latest?.se.name):officialYear,title=h765MemberLabel(officialTab);
  const main=ciEl('main',null,'wrap official-main h73-page');main.id='maincontent';main.tabIndex=-1;const filters=ciEl('div',null,'h73-controls');filters.style.padding='0 0 12px';const years=ciSelect([['all','All school years'],...[...new Set(all.map(r=>yearOf(r.se)))].map(y=>[y,y])],officialYear),eligible=all.filter(r=>officialYear==='all'||yearOf(r.se)===officialYear),season=ciSelect([['all','All seasons'],...eligible.map(r=>[r.se.id,r.se.sport+' · '+r.se.name])],officialSeason);years.setAttribute('aria-label','School year');season.setAttribute('aria-label','Season or sport');years.onchange=()=>{officialYear=years.value;officialSeason='all';h73OfficialMonth='';renderOfficial()};season.onchange=()=>{officialSeason=season.value;h73OfficialMonth='';renderOfficial()};filters.append(ciField('School year',years),ciField('Season / sport',season),h73Button('Refresh records',loadOfficial));
  const actions=officialTab==='hours'||officialTab==='reports'?[h73Button('Print / save PDF',h73PDF,true)]:[];main.append(h73Head(title,({overview:'Your attendance, service hours and memberships.',hours:'Your recorded service hours, by season and match day.',attendance:'Your personal attendance records for the selected season.',schedule:'Browse match days for your linked seasons.',reports:'Download your personal volunteer hours and attendance reports.',profile:'Your linked official record.'})[officialTab]||'',actions,year),filters);
  if(h73Pref('officialDashboardNotice')&&officialTab==='overview')main.append(h72NoticeNode());
@@ -2276,7 +2326,7 @@ function h73Personal(){
   const total=rows.reduce((a,r)=>a+r.total,0),lifetime=all.reduce((a,r)=>a+r.total,0),att=rows.reduce((a,r)=>a+r.days,0),pending=rows.reduce((a,r)=>a+(r.se.hr.portalReviews||[]).filter(b=>b.pid===r.p.id&&b.status==='Pending').reduce((n,b)=>n+Number(b.hours||0),0),0),metrics=ciEl('div',null,'h72-metrics');
   metrics.append(h72Metric('Selected hours',h73H(total),'Recorded hours','hrs'),h72Metric('All seasons',h73H(lifetime),'Lifetime total','overview'),h72Metric('Match days',att,'Attended','att'),h72Metric(h73ExtraStatus==='ready'?'Pending bonus':'Recorded bonus',h73H(h73ExtraStatus==='ready'?pending:rows.reduce((a,r)=>a+r.bonus,0)),h73ExtraStatus==='ready'?'Awaiting review':'In this selection','accounts'));main.append(metrics);
   if(officialTab==='hours'){main.append(h73HistoryPanel(rows,'Match-day hours'),h73BonusPanel(rows))}
-  else{const col=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');left.append(h73HistoryPanel(rows,'Attendance records'));const memberships=h72Panel('My memberships');memberships.body.classList.add('h73-panel-pad');for(const r of rows)memberships.body.append(h72Row(r.se.sport,r.se.name,'layers','',h72Tag(h73H(r.total),'green')));left.append(memberships.panel);const profile=h72Panel('My profile');profile.body.classList.add('h73-panel-pad');profile.body.append(h73Name(p,latest?.se.photos?.[p.id]),h72Row('Volunteer hours','View match-day and bonus hours','hrs','blue',h72Link('View',()=>h73GoOfficial('hours'))),h72Row('Personal profile','View your linked details','directory','',h72Link('View',()=>h73GoOfficial('profile'))));right.append(profile.panel);if(ciCanAccess()){const check=h72Panel('Match operations');check.body.classList.add('h73-panel-pad');check.body.append(h72Row('Assigned check-in','Open your authorized check-in workspace','att','green',h72Link('Open',ciOpen)));right.append(check.panel)}col.append(left,right);main.append(col)}
+  else{const col=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');left.append(h73HistoryPanel(rows,'Attendance records'));const memberships=h72Panel('My memberships');memberships.body.classList.add('h73-panel-pad');for(const r of rows)memberships.body.append(h72Row(r.se.sport,r.se.name,'layers','',h72Tag(h73H(r.total),'green')));left.append(memberships.panel);const profile=h72Panel('My profile');profile.body.classList.add('h73-panel-pad');profile.body.append(h73Name(p,latest?.se.photos?.[p.id]));if(h765Visible('hours'))profile.body.append(h72Row(h765MemberLabel('hours'),'View match-day and bonus hours','hrs','blue',h72Link('View',()=>h73GoOfficial('hours'))));if(h765Visible('profile'))profile.body.append(h72Row(h765MemberLabel('profile'),'View your linked details','directory','',h72Link('View',()=>h73GoOfficial('profile'))));right.append(profile.panel);if(ciCanAccess()&&h765Visible('checkin')){const check=h72Panel('Match operations');check.body.classList.add('h73-panel-pad');check.body.append(h72Row('Assigned check-in','Open your authorized check-in workspace','att','green',h72Link('Open',ciOpen)));right.append(check.panel)}col.append(left,right);main.append(col)}
  }
  app().replaceChildren(main);document.body.classList.add('h73-modern-page');h69Shell();h72UpdateNotice();
 }
@@ -2454,7 +2504,7 @@ async function h74AdminRequest(action,payload={}){if(!ready||role!=='admin')thro
 async function h74LoadCatalog(){if(h74CatalogLoading||!ready||role!=='admin')return;h74CatalogLoading=true;const e=epoch;try{await h74AdminRequest('read');h74RoleStatus=''}catch(err){if(e===epoch)h74RoleStatus='Role management unavailable. '+(err?.message||'Role service did not respond.')+' Check the 7.4 SQL update or retry.'}finally{if(e===epoch){h74CatalogLoading=false;h73AccountsDraw?.();if(h73Route==='roles'&&!h74RoleEdit)h74DrawRolePage();if(ciDialog?.open&&!ciDialog.contains(document.activeElement))ciDraw()}}}
 function h74Notice(text,cls='mut'){return ciEl('p',text,cls)}
 function h74RoleEditor(record=null){if(!h74Catalog||!ready||role!=='admin')return;const d=ciEl('dialog',null,'h74-role-editor'),form=ciEl('form'),name=ciEl('input'),theme=ciSelect(Object.entries(h75Themes),record?.theme||'executive'),status=ciEl('p','','mut'),checks=new Map(),saveBtn=ciEl('button',record?'Save permissions':'Create role','h72-primary');h74RoleEdit=d;name.value=record?.name||'';name.required=true;name.maxLength=60;name.readOnly=record?.id==='executive';name.readOnly=!!record?.builtin;saveBtn.type='submit';
- d.setAttribute('aria-label',record?'Edit role':'New role');d.append(ciEl('h2',record?'Edit '+record.name:'Create a role'),h74Notice('Every member retains their personal profile, hours, attendance and announcements. Select additional permissions below.'));
+ d.setAttribute('aria-label',record?'Edit role':'New role');d.append(ciEl('h2',record?'Edit '+record.name:'Create a role'),h74Notice('Every member retains access to their personal records and announcements. Configure their visible navigation with a page template. Select additional server-side permissions below.'));
  const colourPreview=ciEl('div',null,'h75-theme-preview');function drawColour(){colourPreview.dataset.h74Theme=theme.value;colourPreview.textContent=h75Themes[theme.value]||'Workspace preview';colourPreview.setAttribute('aria-label','Colour preview: '+colourPreview.textContent)}theme.onchange=drawColour;drawColour();form.append(ciField('Role name',name),ciField('Workspace colour',theme),colourPreview);for(const group of [...new Set(h74Permissions.map(x=>x[3]))]){const field=ciEl('fieldset',null,'h74-role-group');field.append(ciEl('legend',group));for(const [key,label,desc,g] of h74Permissions.filter(x=>x[3]===group)){const check=ciEl('input');check.type='checkbox';check.checked=record?.permissions?.includes(key)||false;check.disabled=!!record?.builtin&&record.id!=='executive';checks.set(key,check);const row=ciEl('label',null,'h74-permission'),words=ciEl('span');words.append(ciEl('b',label),ciEl('small',desc));row.append(check,words);field.append(row)}form.append(field)}
  for(const k of ['hours_edit','attendance_edit','hours_override'])checks.get(k).onchange=()=>{if(checks.get(k).checked)checks.get('hours').checked=true};checks.get('hours').onchange=()=>{if(!checks.get('hours').checked)for(const k of ['hours_edit','attendance_edit','hours_override'])checks.get(k).checked=false};checks.get('schedule_edit').onchange=()=>{if(checks.get('schedule_edit').checked)checks.get('programs').checked=true};checks.get('programs').onchange=()=>{if(!checks.get('programs').checked)checks.get('schedule_edit').checked=false};
  const buttons=ciEl('div',null,'row');buttons.append(saveBtn,ciButton('Cancel',()=>d.close()));form.append(status,buttons);d.append(form);document.body.append(d);d.addEventListener('close',()=>{d.remove();h74RoleEdit=null;h74DrawRolePage()},{once:true});
@@ -2492,7 +2542,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','reports','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.6.4'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.6.5'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -2505,7 +2555,7 @@ function h74OpsPermission(){return h74OpsRoute.replace('ops-','')}
 async function h74OpenOps(id){const cap=id.replace('ops-','');if(role!=='official'||!ready||!h74Can(cap))return;if(h74OpsLoading){toast('Please wait for the current request.');return}h74OpsRoute=id;h74Ops=null;h74OpsQuery='';h74OpsDay='';h74OpsSeason='all';await h74LoadOps()}
 async function h74LoadOps(action='read',payload={}){if(h74OpsLoading||!ready||role!=='official'||!h74Can(h74OpsPermission()))return;h74OpsLoading=true;const e=epoch,route=h74OpsRoute;if(action==='read'&&!h74Ops){const main=ciEl('main',null,'wrap official-main h73-page');main.append(h73Head('Program workspace','Loading authorized records…'));app().replaceChildren(main);h73Shell()}try{const {data,error}=await db.rpc('hyacks_v74_operations',{p_action:action,p_payload:payload});if(e!==epoch||route!==h74OpsRoute||!h74Can(h74OpsPermission()))return;if(error)throw Error(error.message);h74Ops=data;h74DrawOps();if(action!=='read')toast('Record saved')}catch(err){if(e===epoch&&route===h74OpsRoute){toast(err.message);if(!h74Ops){h74OpsRoute='';h74OldPersonal()}}}finally{if(e===epoch)h74OpsLoading=false}}
 function h74OpsTotals(se){const old=CFG;try{CFG={...defCfg(),...Object.fromEntries(Object.entries(h74Ops.cfg||{}).filter(([,v])=>v!==null))};return calc(se)}finally{CFG=old}}
-function h74DrawOps(){if(!h74Ops||!h74Can(h74OpsPermission())||role!=='official')return;if(h74OpsSeason==='all')return h75DrawOpsAll();const route=h74OpsRoute,main=ciEl('main',null,'wrap official-main h73-page'),seasons=h74Ops.seasons||[],se=seasons.find(s=>s.id===h74OpsSeason)||seasons.find(s=>!s.arch)||seasons[0],title={'ops-programs':'Seasons & schedule','ops-roster':'Officials directory','ops-hours':'Hours register','ops-teams':'Team directory'}[route];main.id='maincontent';main.tabIndex=-1;main.append(h73Head(title,route==='ops-hours'?'Review authorized volunteer hours and attendance.':route==='ops-roster'?'Browse authorized season membership.':route==='ops-teams'?'Browse team names, pools and roster counts.':'Browse program dates and upcoming match days.',[h73Button('Refresh records',()=>h74LoadOps())],se?.name));if(!se){main.append(h74Notice('No seasons available.'));app().replaceChildren(main);h73Shell();return}h74OpsSeason=se.id;
+function h74DrawOps(){if(!h74Ops||!h74Can(h74OpsPermission())||role!=='official'||!h765Visible(h74OpsRoute))return;if(h74OpsSeason==='all')return h75DrawOpsAll();const route=h74OpsRoute,main=ciEl('main',null,'wrap official-main h73-page'),seasons=h74Ops.seasons||[],se=seasons.find(s=>s.id===h74OpsSeason)||seasons.find(s=>!s.arch)||seasons[0],title={'ops-programs':'Seasons & schedule','ops-roster':'Officials directory','ops-hours':'Hours register','ops-teams':'Team directory'}[route];main.id='maincontent';main.tabIndex=-1;main.append(h73Head(title,route==='ops-hours'?'Review authorized volunteer hours and attendance.':route==='ops-roster'?'Browse authorized season membership.':route==='ops-teams'?'Browse team names, pools and roster counts.':'Browse program dates and upcoming match days.',[h73Button('Refresh records',()=>h74LoadOps())],se?.name));if(!se){main.append(h74Notice('No seasons available.'));app().replaceChildren(main);h73Shell();return}h74OpsSeason=se.id;
  const select=ciSelect([['all','All seasons'],...seasons.map(s=>[s.id,h75SeasonLabel(s)])],se.id),tools=ciEl('div',null,'h73-controls');select.onchange=()=>{h74OpsSeason=select.value;h74OpsDay='';h74DrawOps()};tools.append(ciField('Season',select));main.append(tools);
  if(route==='ops-teams'){const panel=h72Panel('Teams'),t=h73Table(['Team','Pool','Players']);for(const x of se.teams||[])t.body.append(h73TR([x.name,x.pool||'No pool',x.count??0]));if(!t.body.children.length)h73Empty(t,'No teams registered.');panel.body.append(t.wrap);main.append(panel.panel)}
  else if(route==='ops-programs'){const grid=ciEl('div',null,'h72-metrics');grid.append(h72Metric('Registered officials',se.count,'Selected season','directory'),h72Metric('Match days',se.hr.days.length,'Scheduled and completed','calendar'),h72Metric('Program status',se.arch?'Completed':'Active',se.sport,'layers'));main.append(grid);const p=h72Panel('Match days'),t=h73Table(['Date','Match day','Time / location','Status',...(h74Can('schedule_edit')?['Actions']:[])]);for(const d of h73Days([se]))t.body.append(h73TR([fmt(d.date),d.name,h73Time(d)+(d.location?' · '+d.location:''),h73Status(d.status),...(h74Can('schedule_edit')?[d.status==='Scheduled'&&!se.arch?h73Button('Edit',()=>h75DayEditor(se,d.id,true)):'Read only']:[])]));if(!t.body.children.length)h73Empty(t,'No match days recorded.');p.body.append(t.wrap);main.append(p.panel)}
@@ -3202,8 +3252,8 @@ function h764RefreshPreview(){const preview=document.querySelector('.h754-previe
 async function h763FetchThemes(){if(!ready||role!=='official'||h763ThemeFetch||Date.now()-h763LastThemeFetch<4500)return;h763ThemeFetch=true;h763LastThemeFetch=Date.now();const ep=epoch;try{const {data,error}=await db.rpc('hyacks_theme_v763');if(!error&&ep===epoch&&role==='official'&&data&&JSON.stringify(data)!==JSON.stringify(h763SharedThemes)){h763SharedThemes=data;h73Shell()}}catch{}finally{if(ep===epoch)h763ThemeFetch=false}}
 setInterval(h763FetchThemes,2500);
 const h763Clear=clearSession;clearSession=function(){h763Clear();h763SharedThemes={};h763ThemeFetch=false;h763LastThemeFetch=0;h763Vars.forEach(k=>document.body.style.removeProperty(k));document.body.classList.remove('h763-custom')};
-function h763Org(c){const init=h763AdminGroups.map(([name,ids],i)=>({id:'group'+i,name,pages:ids.map(id=>({id,icon:h763DefaultIcons[id]}))})),raw=c?.h763Org;if(!Array.isArray(raw)||!raw.length)return init;const used=new Set(),groups=[];for(const g of raw.slice(0,16)){if(!g||typeof g.id!=='string'||typeof g.name!=='string'||!g.name.trim()||groups.some(x=>x.id===g.id))continue;const pages=[];for(const p of Array.isArray(g.pages)?g.pages:[]){if(!p||!Object.hasOwn(h763PageNames,p.id)||used.has(p.id))continue;used.add(p.id);pages.push({id:p.id,icon:Object.hasOwn(h763Icons,p.icon)?p.icon:h763DefaultIcons[p.id]})}groups.push({id:g.id,name:g.name.slice(0,60),pages})}if(!groups.length)return init;for(const g of init)for(const p of g.pages)if(!used.has(p.id))(groups.find(x=>x.id===g.id)||groups[0]).pages.push(p);return groups}
-const h763GroupNav=h74GroupNav;h74GroupNav=function(nav,groups){if(role!=='admin')return h763GroupNav(nav,groups);const cfg=h754AdminConfig(),org=h763Org(cfg);h763GroupNav(nav,org.map(g=>[g.name,g.pages.map(p=>p.id)]));for(const g of org)for(const p of g.pages){const b=[...nav.querySelectorAll('[data-h73-nav]')].find(x=>x.dataset.h73Nav===p.id);if(b&&p.icon){b.querySelector('svg')?.remove();b.insertAdjacentHTML('afterbegin',h72Icon(p.icon))}}};
+function h763Org(c){const init=h763AdminGroups.map(([name,ids],i)=>({id:'group'+i,name,pages:ids.map(id=>({id,icon:h763DefaultIcons[id],label:h763PageNames[id]}))})),raw=c?.h763Org;if(!Array.isArray(raw)||!raw.length)return init;const used=new Set(),groups=[];for(const g of raw.slice(0,16)){if(!g||typeof g.id!=='string'||typeof g.name!=='string'||!g.name.trim()||groups.some(x=>x.id===g.id))continue;const pages=[];for(const p of Array.isArray(g.pages)?g.pages:[]){if(!p||!Object.hasOwn(h763PageNames,p.id)||used.has(p.id))continue;used.add(p.id);pages.push({id:p.id,icon:Object.hasOwn(h763Icons,p.icon)?p.icon:h763DefaultIcons[p.id],label:typeof p.label==='string'&&p.label.trim()?p.label.trim().slice(0,60):h763PageNames[p.id]})}groups.push({id:g.id,name:g.name.slice(0,60),pages})}if(!groups.length)return init;for(const g of init)for(const p of g.pages)if(!used.has(p.id))(groups.find(x=>x.id===g.id)||groups[0]).pages.push(p);return groups}
+const h763GroupNav=h74GroupNav;h74GroupNav=function(nav,groups){if(role!=='admin')return h763GroupNav(nav,groups);const cfg=h754AdminConfig(),org=h763Org(cfg);h763GroupNav(nav,org.map(g=>[g.name,g.pages.map(p=>p.id)]));for(const g of org)for(const p of g.pages){const b=[...nav.querySelectorAll('[data-h73-nav]')].find(x=>x.dataset.h73Nav===p.id);if(b&&p.icon){b.querySelector('svg')?.remove();b.insertAdjacentHTML('afterbegin',h72Icon(p.icon));const label=b.querySelector('span');if(label)label.textContent=p.label||h763PageNames[p.id]}}};
 const h763Shell=h73Shell;h73Shell=function(){const nav=document.querySelector('#h69-sidebar .h69-nav');if(ready&&role==='admin'&&nav){const sig=JSON.stringify(h763Org(h754AdminConfig()));if(nav.dataset.h763Org!==sig){delete nav.dataset.h74Sig;nav.dataset.h763Org=sig}}h763Shell();if(!ready||!['admin','official'].includes(role))return;const a=h755Appearance(),c=role==='admin'?h754AdminConfig():h763SharedThemes;h763ApplyTheme(document.body,c,h74Role().theme,a.tone);if(role==='admin')h764RefreshPreview();const brand=document.querySelector('#h69-sidebar .h69-brand');if(brand){const mark=brand.querySelector('.h69-brandmark'),title=brand.querySelector('b'),sub=brand.querySelector('small');if(a.layout==='modern'){if(mark&&!mark.querySelector('img')){const img=ciEl('img');img.src=LOGO;img.alt='';mark.replaceChildren(img)}if(title&&!title.querySelector('.h763-one'))title.replaceChildren(document.createTextNode('Hyacks '),ciEl('span','ONE.','h763-one'));if(sub)sub.textContent=h74Role().name.toUpperCase()}else{if(mark&&mark.querySelector('img'))mark.textContent='H.';if(title&&title.querySelector('.h763-one'))title.textContent='Hyacks ONE.';if(sub)sub.textContent='INTRAMURALS'}}};
 h72Shell=h73Shell;
 function h763Settings(main){
@@ -3222,13 +3272,264 @@ function h763Settings(main){
  const buttons=ciEl('div',null,'h760-actions');buttons.append(h760Btn('Apply theme edits',()=>{if(!name.value.trim())return toast('Enter a theme name');const {id,tone,sidebar,action,accent}=draft;CF.h763Themes=[...(CF.h763Themes||[]).filter(x=>x.id!==t.id),{id,name:name.value.trim(),tone,sidebar,action,accent}];h73Shell();drawThemes();toast('Theme edited. Save changes to publish.')},true),h760Btn(Object.hasOwn(h763BaseNames,t.id)?'Reset theme':'Delete theme',()=>{if(!confirm('Reset or remove this theme? Assignments to a removed custom theme will return to their default.'))return;CF.h763Themes=(CF.h763Themes||[]).filter(x=>x.id!==t.id);if(!Object.hasOwn(h763BaseNames,t.id)){CF.h763ThemeMap=Object.fromEntries(Object.entries(CF.h763ThemeMap||{}).filter(([k,v])=>v!==t.id));selected='admin'}h73Shell();drawThemes()}));themeArea.append(g,ciEl('p','Edit one version; the other is generated automatically. Changing the editing mode alone doesn’t overwrite your original colours.','mut'),sample,buttons,ciEl('h3','Theme assignments'),ciEl('p','Each role retains its colour slot in Roles & permissions. Choose the palette that slot displays.','mut'));
  const assignments=ciEl('div',null,'h760-fields');for(const [slot,label] of Object.entries(h763BaseNames)){const x=ciSelect(list.map(a=>[a.id,a.name]),CF.h763ThemeMap?.[slot]||slot);x.onchange=()=>{CF.h763ThemeMap={...(CF.h763ThemeMap||{}),[slot]:x.value};h73Shell()};assignments.append(ciField(label,x))}themeArea.append(assignments)}
  drawThemes();
- const op=h72Panel('Organization');op.panel.id='h763-organization';op.body.classList.add('h73-panel-pad');op.body.append(ciEl('p','Arrange administrator pages, rename navigation sections, and choose page icons. These changes never grant or remove permissions.','mut'));main.append(op.panel);const area=ciEl('div');op.body.append(area);
+ const op=h72Panel('Organization');op.panel.id='h763-organization';op.body.classList.add('h73-panel-pad');op.body.append(ciEl('p','Arrange administrator pages, rename navigation sections and individual pages, and choose page icons. These changes never grant or remove permissions.','mut'));main.append(op.panel);const area=ciEl('div');op.body.append(area);
  function drawOrg(){const groups=h763Org(CF);CF.h763Org=groups;area.replaceChildren();const toolbar=ciEl('div',null,'h760-actions');toolbar.append(h760Btn('Add section',()=>{if(groups.length>=16)return toast('Maximum 16 sections');groups.push({id:'group_'+crypto.randomUUID().replaceAll('-',''),name:'New section '+(groups.length+1),pages:[]});commit()}),h760Btn('Reset organization',()=>{if(confirm('Restore the default navigation structure?')){delete CF.h763Org;drawOrg();h73Shell()}}));area.append(toolbar);function commit(){CF.h763Org=groups;drawOrg();h73Shell()}
  for(const [i,g] of groups.entries()){const box=ciEl('div',null,'h763-org-group'),top=ciEl('div',null,'h760-actions'),name=h760Input('text',g.name,60);name.onchange=()=>{const v=name.value.trim();if(!v||groups.some(x=>x!==g&&x.name.toLowerCase()===v.toLowerCase())){toast('Choose a unique section name.');name.value=g.name;return}g.name=v;commit()};top.append(ciField('Section name',name));const up=h760Btn('Up',()=>{[groups[i-1],groups[i]]=[groups[i],groups[i-1]];commit()}),down=h760Btn('Down',()=>{[groups[i+1],groups[i]]=[groups[i],groups[i+1]];commit()}),del=h760Btn('Remove section',()=>{if(groups.length<=1||g.pages.length)return;groups.splice(i,1);commit()});up.disabled=i===0;down.disabled=i===groups.length-1;del.disabled=groups.length<=1||!!g.pages.length;top.append(up,down,del);box.append(top);
- for(const [j,page] of g.pages.entries()){const r=ciEl('div',null,'h763-org-row'),icon=ciEl('span',null,'h763-icon-sample');icon.innerHTML=h72Icon(page.icon);const label=ciEl('strong',h763PageNames[page.id]),group=ciSelect(groups.map(x=>[x.id,x.name]),g.id),ico=h764IconButton(Object.entries(h763Icons),page.icon,'navigation',id=>{page.icon=id;commit()});group.setAttribute('aria-label','Move '+label.textContent+' to section');ico.setAttribute('aria-label','Choose icon for '+label.textContent);group.onchange=()=>{const dest=groups.find(q=>q.id===group.value);if(dest&&dest!==g){g.pages.splice(j,1);dest.pages.push(page);commit()}};const prev=h760Btn('↑',()=>{[g.pages[j-1],g.pages[j]]=[g.pages[j],g.pages[j-1]];commit()}),next=h760Btn('↓',()=>{[g.pages[j+1],g.pages[j]]=[g.pages[j],g.pages[j+1]];commit()});prev.setAttribute('aria-label','Move '+label.textContent+' up');next.setAttribute('aria-label','Move '+label.textContent+' down');prev.disabled=j===0;next.disabled=j===g.pages.length-1;r.append(icon,label,group,ico,prev,next);box.append(r)}area.append(box)}
+ for(const [j,page] of g.pages.entries()){const r=ciEl('div',null,'h763-org-row'),icon=ciEl('span',null,'h763-icon-sample');icon.innerHTML=h72Icon(page.icon);const label=ciEl('div',null,'h765-admin-name'),pageName=h760Input('text',page.label||h763PageNames[page.id],60),group=ciSelect(groups.map(x=>[x.id,x.name]),g.id),ico=h764IconButton(Object.entries(h763Icons),page.icon,'navigation',id=>{page.icon=id;commit()});label.append(ciEl('small',h763PageNames[page.id]),pageName);pageName.setAttribute('aria-label','Rename '+h763PageNames[page.id]);pageName.onchange=()=>{const val=pageName.value.trim();if(!val){pageName.value=page.label;return}page.label=val;CF.h763Org=groups;h73Shell()};group.setAttribute('aria-label','Move '+h763PageNames[page.id]+' to section');ico.setAttribute('aria-label','Choose icon for '+h763PageNames[page.id]);group.onchange=()=>{const dest=groups.find(q=>q.id===group.value);if(dest&&dest!==g){g.pages.splice(j,1);dest.pages.push(page);commit()}};const prev=h760Btn('↑',()=>{[g.pages[j-1],g.pages[j]]=[g.pages[j],g.pages[j-1]];commit()}),next=h760Btn('↓',()=>{[g.pages[j+1],g.pages[j]]=[g.pages[j],g.pages[j+1]];commit()});prev.setAttribute('aria-label','Move '+label.textContent+' up');next.setAttribute('aria-label','Move '+label.textContent+' down');prev.disabled=j===0;next.disabled=j===g.pages.length-1;r.append(icon,label,group,ico,prev,next);box.append(r)}area.append(box)}
  }drawOrg()
 }
 const h763AppearanceSettings=h754AppearanceSettings;h754AppearanceSettings=function(main){h763AppearanceSettings(main);h763Settings(main);h764RefreshPreview();const panel=main.querySelector('#h754-appearance');if(panel&&!panel.dataset.h764Preview){panel.dataset.h764Preview='1';panel.addEventListener('change',()=>queueMicrotask(h764RefreshPreview))}};
+
+
+/* 7.6.5 — presentation-only page layouts, per role and account. */
+const h765Pages={
+ overview:['Overview','home'],hours:['My volunteer hours','hrs'],attendance:['My attendance','att'],schedule:['Schedule','calendar'],reports:['Published reports','file'],profile:['My profile','off'],
+ checkin:['Match-day check-in','scan-line','checkin'],'ops-programs':['Seasons & schedule','calendar','programs'],'ops-roster':['Officials directory','directory','roster'],'ops-hours':['Hours register','hrs','hours'],'ops-teams':['Team directory','teams','teams']
+};
+const h765Personal=Object.keys(h765Pages).filter(id=>!h765Pages[id][2]);
+const h765Presets={personal:[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','reports','profile']]],checkin:[['My workspace',['overview','hours','attendance','profile']],['Match operations',['checkin']],['Personal records',['schedule','reports']]],executive:[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','reports','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams']]],minimal:[['My workspace',['overview']]]};
+let h765Member=null,h765MemberWhen=0,h765MemberLoading=false,h765MemberLoaded=false,h765Admin=null,h765AdminBusy=false,h765AdminError='',h765Dialog=null,h765SelectedPreset='personal';
+function h765Preset(key){return (h765Presets[key]||h765Presets.personal).map(([name,ids],i)=>({id:'section_'+i,name,pages:ids.map(id=>({id,label:h765Pages[id][0],icon:h765Pages[id][1]}))}))}
+function h765Normalize(t){
+ if(!t||!Array.isArray(t.groups)||!t.groups.length)return null;
+ const used=new Set(),groups=[],names=new Set(),ids=new Set();
+ for(const g of t.groups.slice(0,16)){
+  if(!g||typeof g.id!=='string'||!g.id||ids.has(g.id)||typeof g.name!=='string'||!g.name.trim()||names.has(g.name.trim().toLowerCase()))continue;
+  const name=g.name.trim().slice(0,60);ids.add(g.id);names.add(name.toLowerCase());const pages=[];
+  for(const p of Array.isArray(g.pages)?g.pages:[]){
+   if(!p||!Object.hasOwn(h765Pages,p.id)||used.has(p.id))continue;
+   used.add(p.id);pages.push({id:p.id,label:typeof p.label==='string'&&p.label.trim()?p.label.trim().slice(0,60):h765Pages[p.id][0],icon:Object.hasOwn(h763Icons,p.icon)?p.icon:h765Pages[p.id][1]});
+  }
+  groups.push({id:g.id,name,pages});
+ }
+ const home=h765Personal.includes(t.home)&&used.has(t.home)?t.home:h765Personal.find(p=>used.has(p));
+ if(!home)return null;
+ return {...t,groups,home,navigation:['side','top'].includes(t.navigation)?t.navigation:'inherit'};
+}
+function h765RoleAllowed(id,r=h74Role()){
+ const cap=h765Pages[id]?.[2];if(!Object.hasOwn(h765Pages,id))return false;
+ if(!cap)return true;const p=Array.isArray(r?.permissions)?r.permissions:[];
+ return cap==='checkin'?p.includes('players')||p.includes('officials'):p.includes(cap);
+}
+function h765Visible(id){if(role!=='official')return true;if(!h765RoleAllowed(id))return false;return !h765Member||h765Member.groups.some(g=>g.pages.some(p=>p.id===id))}
+function h765Home(){return h765Member?.home||'overview'}
+function h765MemberPage(id){return h765Member?.groups.flatMap(g=>g.pages).find(p=>p.id===id)}
+function h765MemberLabel(id){return h765MemberPage(id)?.label||h765Pages[id]?.[0]||'Overview'}
+function h765SetNavLabel(b,p){const s=b.querySelector('span');if(s)s.textContent=p.label;b.querySelector('svg')?.remove();b.insertAdjacentHTML('afterbegin',h72Icon(p.icon))}
+const h765PrevGroup=h74GroupNav;
+h74GroupNav=function(nav,groups){
+ if(role!=='official'||!h765Member)return h765PrevGroup(nav,groups);
+ const visible=h765Member.groups.map(g=>[g.name,g.pages.filter(p=>h765Visible(p.id)).map(p=>p.id)]);
+ const pages=new Map(h765Member.groups.flatMap(g=>g.pages).map(p=>[p.id,p]));
+ for(const b of nav.querySelectorAll('button[data-h73-nav]')){const id=b.dataset.h73Nav,p=pages.get(id);if(!p||!h765Visible(id))b.remove();else h765SetNavLabel(b,p)}
+ h765PrevGroup(nav,visible);
+};
+const h765PrevAppearance=h755Appearance;
+h755Appearance=function(){const a=h765PrevAppearance();if(role==='official'&&['side','top'].includes(h765Member?.navigation))a.nav=h765Member.navigation;return a};
+const h765PrevShell=h73Shell;
+h73Shell=function(){
+ const nav=document.querySelector('#h69-sidebar .h69-nav');
+ if(ready&&role==='official'&&nav){
+  const s=JSON.stringify([h765Member,h74Role().permissions]);if(nav.dataset.h765Layout!==s){delete nav.dataset.h73Sig;delete nav.dataset.h74Sig;nav.dataset.h765Layout=s}
+ }
+ h765PrevShell();
+ if(!ready||!['admin','official'].includes(role))return;
+ const active=document.querySelector('#h69-sidebar .h69-nav button[aria-current="page"]');
+ if(active){const label=active.querySelector('span')?.textContent;if(label)bar().querySelector('.h69-crumb strong')?.replaceChildren(label)}
+};
+h72Shell=h73Shell;
+const h765PrevOfficial=h73GoOfficial;
+h73GoOfficial=function(tab){if(role==='official'&&!h765Visible(tab))return;h765PrevOfficial(tab)};
+const h765PrevOps=h74OpenOps;
+h74OpenOps=async function(id){if(role==='official'&&!h765Visible(id))return;return h765PrevOps(id)};
+const h765PrevCi=ciOpen;
+ciOpen=function(){if(role==='official'&&!h765Visible('checkin'))return;h765PrevCi()};
+const h765PrevCiNav=ciPageNav;
+ciPageNav=function(){
+ if(role!=='official'||!h765Member)return h765PrevCiNav();
+ const nav=ciDialog?.querySelector('.ci-workspace-nav');if(!nav)return;
+ nav.replaceChildren();for(const p of h765Member.groups.flatMap(g=>g.pages).filter(p=>h765Visible(p.id)&&p.id!=='checkin')){
+  const b=ciButton(p.label,()=>{ciDialog.close();if(p.id.startsWith('ops-'))h74OpenOps(p.id);else h73GoOfficial(p.id)},'g');nav.append(b)
+ }
+ const active=ciButton(h765MemberLabel('checkin'),()=>{},'ci-active-tab');active.setAttribute('aria-current','page');nav.append(active);
+};
+async function h765FetchMember(initial=false){
+ if(!ready||role!=='official'||h765MemberLoading||(!initial&&Date.now()-h765MemberWhen<5500))return;
+ const ep=epoch;h765MemberLoading=true;h765MemberWhen=Date.now();
+ try{
+  const {data,error}=await db.rpc('hyacks_v765_my_layout');if(error||ep!==epoch||!ready||role!=='official'||!data)return;
+  const next=h765Normalize(data.layout),changed=JSON.stringify(next)!==JSON.stringify(h765Member);
+  if(!changed&&!initial&&h765MemberLoaded)return;
+  const first=!h765MemberLoaded;h765MemberLoaded=true;h765Member=next;
+  if(first||initial||!h765Visible(officialTab))officialTab=h765Home();
+  if(h74OpsRoute&&!h765Visible(h74OpsRoute)){h74OpsRoute='';h74Ops=null;officialTab=h765Home()}
+  if(ciDialog?.open&&!h765Visible('checkin'))ciDialog.close();
+  if(!initial&&officialData&&!h74OpsRoute&&!ciDialog?.open)renderOfficial();
+  else {h73Shell();if(ciDialog?.open)ciPageNav()}
+ }catch{}finally{if(ep===epoch)h765MemberLoading=false}
+}
+const h765PrevLoad=loadOfficial;loadOfficial=async function(...args){
+ if(!officialData)await h765FetchMember(true);return h765PrevLoad(...args)
+};
+setInterval(h765FetchMember,3500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){h765MemberWhen=0;h765FetchMember()}});
+const h765PrevClear=clearSession;clearSession=function(){
+ h765Member=null;h765MemberWhen=0;h765MemberLoading=false;h765MemberLoaded=false;h765Admin=null;h765AdminBusy=false;h765AdminError='';
+ if(h765Dialog?.open)h765Dialog.close();h765Dialog=null;
+ h765PrevClear()
+};
+async function h765AdminRequest(action='read',payload={}){
+ if(!ready||role!=='admin')throw Error('Administrator required');
+ if(h765AdminBusy)throw Error('Another layout request is in progress. Please wait.');
+ const ep=epoch;h765AdminBusy=true;
+ try{
+  const {data,error}=await db.rpc('hyacks_v765_layout_admin',{p_action:action,p_payload:payload});
+  if(ep!==epoch||!ready||role!=='admin')throw Error('Session changed');
+  if(error)throw Error(error.message);
+  if(!data||!Array.isArray(data.layouts)||!Array.isArray(data.accounts)||!data.roles)throw Error('Layout service unavailable');
+  h765Admin={...data,layouts:data.layouts.map(h765Normalize).filter(Boolean)};h765AdminError='';return h765Admin;
+ }finally{if(ep===epoch)h765AdminBusy=false}
+}
+function h765TemplateName(id){return h765Admin?.layouts.find(t=>t.id===id)?.name||'Default navigation'}
+function h765Choices(first='Default navigation'){return [['',first],...(h765Admin?.layouts||[]).map(t=>[t.id,t.name])]}
+function h765RoleName(id){return h74Catalog?.roles?.find(r=>r.id===id)?.name||h74Builtins.find(r=>r.id===id)?.name||'Custom role'}
+function h765Status(msg){const p=ciEl('p',msg||'','mut');p.setAttribute('role','status');return p}
+async function h765LoadAdmin(){
+ if(h765AdminBusy||role!=='admin'||!ready)return;
+ try{await h765AdminRequest()}catch(err){h765AdminError=err.message||'Unable to load layout templates.'}
+ if(h73Route==='roles'&&ready&&role==='admin')h74DrawRolePage()
+}
+function h765Move(arr,i,j){if(i<0||j<0||i>=arr.length||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
+function h765Arrow(label,fn,disabled){const b=h760Btn(label,fn);b.disabled=disabled;return b}
+function h765TemplateEditor(record=null,preset='personal',copy=false){
+ if(!ready||role!=='admin'||!h765Admin||h765Dialog?.open)return;
+ const ep=epoch,editing=!!record&&!copy,d=ciEl('dialog',null,'h765-editor'),layout=ciEl('div',null,'h765-layout-grid'),left=ciEl('div',null,'h765-edit-content'),right=ciEl('aside',null,'h765-preview'),status=h765Status(),name=h760Input('text',record?(copy?record.name.slice(0,55)+' copy':record.name):'',60),groups=record?structuredClone(record.groups):h765Preset(preset),roleOptions=(h74Catalog?.roles||h74Builtins),rolePick=ciSelect([['all','All possible pages'],...roleOptions.map(r=>[r.id,r.name])],preset==='executive'?'executive':preset==='checkin'?'both':'official');
+ let home=record?.home||'overview',navigation=record?.navigation||'inherit',addTo=groups[0]?.id||'',busy=false;name.required=true;name.placeholder='e.g. Match-day team';
+ const top=ciEl('div',null,'h765-dialog-header'),close=h760Btn('Close',()=>{if(!busy)d.close()});top.append(ciEl('h2',editing?'Edit page template':copy?'Duplicate page template':'New page template'),close);
+ const save=h760Btn(editing?'Save template':'Create template',async()=>{
+  if(busy||ep!==epoch||role!=='admin')return;
+  const norm=h765Normalize({name:name.value.trim(),groups,home});if(!name.value.trim())return status.textContent='Enter a template name.';
+  if(!norm||!h765Personal.includes(home)||!groups.some(g=>g.pages.some(p=>p.id===home)))return status.textContent='Keep at least one personal page and select the starting page.';
+  if(groups.some(g=>!g.name.trim()||g.pages.some(p=>!p.label.trim()))||new Set(groups.map(g=>g.name.trim().toLowerCase())).size!==groups.length)return status.textContent='Enter unique section names and a name for every page.';
+  busy=true;save.disabled=close.disabled=true;status.textContent='Saving template…';
+  try{await h765AdminRequest('save',{id:editing?record.id:null,updated_at:editing?record.updated_at:null,name:name.value.trim(),groups:norm.groups,home,navigation});busy=false;d.close();toast('Page template saved');if(h73Route==='roles')h74DrawRolePage()}
+  catch(err){status.textContent=err.message;status.className='ci-error'}
+  finally{busy=false;save.disabled=close.disabled=false}
+ },true);
+ function preview(){
+  const r=roleOptions.find(x=>x.id===rolePick.value),allowed=p=>!r||h765RoleAllowed(p.id,r);right.replaceChildren(ciEl('h3','Navigation preview'),ciField('Preview for role',rolePick),ciEl('p','Pages without the required role permission will not appear.','mut'));
+  const mode=navigation==='inherit'?h755Appearance().nav:navigation;const mock=ciEl('div',null,'h765-menu-preview'+(mode==='top'?' h765-preview-top':''));mock.append(ciEl('b','Hyacks ONE.','h765-preview-brand'));
+  let count=0;for(const g of groups){const rows=g.pages.filter(allowed);if(!rows.length)continue;mock.append(ciEl('small',g.name,'h765-preview-section'));for(const p of rows){count++;const row=ciEl('div',null,'h765-preview-link'+(p.id===home?' h765-preview-active':''));row.innerHTML=h72Icon(p.icon);row.append(ciEl('span',p.label));if(p.id===home)row.append(ciEl('small','Start'));mock.append(row)}}
+  right.append(mock,ciEl('p',count+' visible pages'+(r?' for '+r.name:' in this template')+'.','mut'));
+ }
+ rolePick.onchange=preview;
+ function draw(){
+  left.replaceChildren(ciField('Template name',name));
+  const personal=groups.flatMap(g=>g.pages).filter(p=>h765Personal.includes(p.id));if(!personal.some(p=>p.id===home))home=personal[0]?.id||'';
+  const homePick=ciSelect(personal.map(p=>[p.id,p.label]),home);homePick.onchange=()=>{home=homePick.value;preview()};
+  const navPick=ciSelect([['inherit','Follow workspace settings'],['side','Side navigation'],['top','Top navigation']],navigation);navPick.onchange=()=>{navigation=navPick.value;preview()};left.append(ciField('Starting page',homePick),ciField('Navigation location',navPick));
+  const tool=ciEl('div',null,'h765-edit-toolbar'),addSection=h760Btn('Add section',()=>{
+   if(groups.length>=16)return toast('Maximum 16 sections.');
+   let n=groups.length+1;while(groups.some(g=>g.name.toLowerCase()===('New section '+n).toLowerCase()))n++;
+   groups.push({id:'section_'+crypto.randomUUID().replaceAll('-',''),name:'New section '+n,pages:[]});draw()
+  });
+  const used=new Set(groups.flatMap(g=>g.pages.map(p=>p.id)));
+  if(!groups.some(g=>g.id===addTo))addTo=groups[0]?.id||'';
+  const target=ciSelect(groups.map(g=>[g.id,g.name]),addTo);target.onchange=()=>{addTo=target.value};
+  tool.append(ciField('Add newly selected pages to',target),addSection);
+  const choices=ciEl('fieldset',null,'h765-page-choices');choices.append(ciEl('legend','Visible pages'));
+  for(const [id,p] of Object.entries(h765Pages)){
+   const cb=ciEl('input');cb.type='checkbox';cb.checked=used.has(id);cb.dataset.h765PageChoice=id;
+   const lbl=ciEl('label',null,'h765-page-choice'),words=ciEl('span');words.append(ciEl('b',p[0]));if(p[2])words.append(ciEl('small','Requires role permission'));
+   cb.onchange=()=>{if(cb.checked){const dest=groups.find(g=>g.id===addTo)||groups[0];if(dest&&!used.has(id))dest.pages.push({id,label:p[0],icon:p[1]})}else for(const g of groups)g.pages=g.pages.filter(x=>x.id!==id);draw();left.querySelector('[data-h765-page-choice="'+id+'"]')?.focus()};
+   lbl.append(cb,words);choices.append(lbl)
+  }
+  left.append(ciEl('h3','Sections and pages'),ciEl('p','Select the pages to include. Move, rename or change their icons in the sections below.','mut'),tool,choices);
+  for(const [i,g] of groups.entries()){
+   const box=ciEl('section',null,'h765-section'),row=ciEl('div',null,'h765-section-top'),input=h760Input('text',g.name,60);
+   input.onchange=()=>{const val=input.value.trim();if(!val||groups.some(x=>x!==g&&x.name.toLowerCase()===val.toLowerCase())){input.value=g.name;toast('Choose a unique section name.');return}g.name=val;for(const o of left.querySelectorAll('option'))if(o.value===g.id)o.textContent=val;preview()};
+   row.append(ciField('Section name',input),h765Arrow('↑',()=>{h765Move(groups,i,i-1);draw()},i===0),h765Arrow('↓',()=>{h765Move(groups,i,i+1);draw()},i===groups.length-1));
+   row.children[1].setAttribute('aria-label','Move '+g.name+' up');row.children[2].setAttribute('aria-label','Move '+g.name+' down');
+   const remove=h760Btn('Remove section',()=>{if(g.pages.length||groups.length===1)return;groups.splice(i,1);draw()});remove.disabled=!!g.pages.length||groups.length===1;row.append(remove);box.append(row);
+   if(!g.pages.length)box.append(ciEl('p','No pages in this section.','mut'));
+   for(const [j,p] of g.pages.entries()){
+    const item=ciEl('div',null,'h765-page-row'),label=h760Input('text',p.label,60),move=ciSelect(groups.map(x=>[x.id,x.name]),g.id),icon=h764IconButton(Object.entries(h763Icons),p.icon,'navigation',v=>{p.icon=v;draw()});
+    label.onchange=()=>{if(!label.value.trim()){label.value=p.label;return}p.label=label.value.trim();for(const o of homePick.options)if(o.value===p.id)o.textContent=p.label;preview()};
+    move.onchange=()=>{const dest=groups.find(x=>x.id===move.value);if(dest&&dest!==g){g.pages.splice(j,1);dest.pages.push(p);draw()}};
+    const actions=ciEl('div',null,'h765-page-actions'),up=h765Arrow('↑',()=>{h765Move(g.pages,j,j-1);draw()},j===0),down=h765Arrow('↓',()=>{h765Move(g.pages,j,j+1);draw()},j===g.pages.length-1),hide=h760Btn('Hide page',()=>{g.pages.splice(j,1);draw()});
+    up.setAttribute('aria-label','Move '+p.label+' up');down.setAttribute('aria-label','Move '+p.label+' down');hide.setAttribute('aria-label','Hide '+p.label);actions.append(up,down,hide);
+    const title=ciEl('div',null,'h765-page-name');title.append(ciEl('small',h765Pages[p.id][0],'mut'),ciField('Page name',label));
+    const req=h765Pages[p.id][2];if(req)title.append(ciEl('small',req==='checkin'?'Requires check-in permission':'Requires '+h765Pages[p.id][0]+' permission','mut'));
+    item.append(title,ciField('Section',move),icon,actions);box.append(item)
+   }left.append(box)
+  }
+  preview();
+ }
+ const footer=ciEl('div',null,'h765-dialog-footer');footer.append(status,save);
+ d.append(top,layout,footer);layout.append(left,right);d.setAttribute('aria-label',editing?'Edit page template':'Create page template');document.body.append(d);h765Dialog=d;d.addEventListener('cancel',e=>{if(busy)e.preventDefault()});d.addEventListener('close',()=>{d.remove();if(h765Dialog===d)h765Dialog=null},{once:true});draw();d.showModal()
+}
+function h765AccountDialog(userId=''){
+ if(!ready||role!=='admin'||!h765Admin||h765Dialog?.open)return;
+ const d=ciEl('dialog',null,'h765-editor h765-account-editor'),top=ciEl('div',null,'h765-dialog-header'),body=ciEl('div',null,'h765-account-content'),q=h760Input('search','',100),list=ciEl('div',null,'h765-account-list'),status=h765Status();
+ q.placeholder='Search username or role…';q.setAttribute('aria-label','Search accounts');top.append(ciEl('h2','Individual page layouts'),h760Btn('Close',()=>{if(!h765AdminBusy)d.close()}));
+ body.append(ciEl('p','An individual template takes priority over the account’s role template. It never changes the account’s permissions. Select Inherit role template to remove an override.','mut'),q,status,list);
+ function draw(){
+  list.replaceChildren();const term=q.value.trim().toLowerCase(),rows=(h765Admin?.accounts||[]).filter(a=>(!userId||a.id===userId)&&[a.username,h765RoleName(a.role)].join(' ').toLowerCase().includes(term));
+  for(const a of rows){
+   const row=ciEl('div',null,'h765-account-row'),words=ciEl('div'),choice=ciSelect(h765Choices('Inherit role template'),a.layout||''),apply=h760Btn('Apply',async()=>{
+    apply.disabled=choice.disabled=true;status.textContent='Saving account layout…';try{await h765AdminRequest('assign_account',{user:a.id,layout:choice.value||null});status.textContent='Account layout updated.';draw();if(h73Route==='roles')h74DrawRolePage();else if(accountsPage?.open)h73AccountsDraw?.()}catch(err){status.textContent=err.message;apply.disabled=choice.disabled=false}
+   },true);
+   words.append(ciEl('strong',a.username||('Unassigned username · '+a.id.slice(-8))),ciEl('small',h765RoleName(a.role)+' · '+(a.layout?'Override: '+h765TemplateName(a.layout):'Inherits '+h765TemplateName(h765Admin.roles[a.role])),'mut'));
+   row.append(words,ciField('Template',choice),apply);list.append(row);
+  }
+  if(!rows.length)list.append(ciEl('p','No matching accounts.','mut'));
+ }
+ q.oninput=draw;d.append(top,body);document.body.append(d);h765Dialog=d;d.setAttribute('aria-label','Individual account page layouts');d.addEventListener('cancel',e=>{if(h765AdminBusy)e.preventDefault()});d.addEventListener('close',()=>{d.remove();if(h765Dialog===d)h765Dialog=null},{once:true});draw();d.showModal()
+}
+const h765PrevRolePage=h74DrawRolePage;
+h74DrawRolePage=function(){
+ h765PrevRolePage();if(!ready||role!=='admin'||h73Route!=='roles'||!h74Catalog)return;
+ const main=app().querySelector('main'),grid=main?.querySelector('.h74-role-grid');if(!grid)return;
+ const panel=h72Panel('Page layout templates');panel.panel.id='h765-layouts';panel.body.classList.add('h73-panel-pad');
+ panel.body.append(ciEl('p','Design reusable navigation for Officials, Executives and any custom roles. Templates control what appears in the menu; access to records and actions is still controlled by role permissions.','mut'));grid.before(panel.panel);
+ if(!h765Admin){
+  panel.body.append(h765Status(h765AdminError?'Layout service unavailable: '+h765AdminError+' — install the 7.6.5 SQL update or retry.':'Loading page templates…'),h760Btn('Retry',h765LoadAdmin));
+  if(!h765AdminError&&!h765AdminBusy)h765LoadAdmin();return
+ }
+ const toolbar=ciEl('div',null,'h765-library-toolbar'),preset=ciSelect([['personal','Personal portal'],['checkin','Check-in workspace'],['executive','Executive workspace'],['minimal','Minimal workspace']],h765SelectedPreset);preset.onchange=()=>h765SelectedPreset=preset.value;
+ toolbar.append(ciField('Start from',preset),h760Btn('New template',()=>h765TemplateEditor(null,preset.value),true),h760Btn('Individual account layouts',()=>h765AccountDialog()),h760Btn('Refresh templates',h765LoadAdmin));panel.body.append(toolbar);
+ if(!h765Admin.layouts.length)panel.body.append(ciEl('p','No custom templates yet. Choose a starter above to build one. Existing roles keep their current menus.','mut'));
+ for(const t of h765Admin.layouts){
+  const row=ciEl('div',null,'h765-library-row'),words=ciEl('div'),actions=ciEl('div',null,'h765-library-actions'),roles=Object.values(h765Admin.roles).filter(x=>x===t.id).length,overrides=h765Admin.accounts.filter(a=>a.layout===t.id).length;
+  words.append(ciEl('strong',t.name),ciEl('small',t.groups.flatMap(g=>g.pages).length+' pages · '+roles+' roles · '+overrides+' individual overrides','mut'));
+  actions.append(h760Btn('Edit',()=>h765TemplateEditor(t)),h760Btn('Duplicate',()=>h765TemplateEditor(t,'personal',true)),h760Btn('Delete',async()=>{
+   if(!confirm('Delete "'+t.name+'"? Its role assignments will revert to default navigation and individual overrides will inherit their role. No student data or permissions will change.'))return;
+   try{await h765AdminRequest('delete',{id:t.id,updated_at:t.updated_at});toast('Template deleted');h74DrawRolePage()}catch(err){toast(err.message)}
+  }));
+  row.append(words,actions);panel.body.append(row)
+ }
+ for(const [i,r] of h74Catalog.roles.entries()){
+  const card=grid.children[i],dest=card?.querySelector('.h72-panel-body')||card?.lastElementChild;if(!dest)continue;
+  const row=ciEl('div',null,'h765-role-template'),current=h765Admin.roles[r.id]||'',selector=ciSelect(h765Choices(),current),feedback=h765Status(),apply=h760Btn('Apply template',async()=>{
+   apply.disabled=selector.disabled=true;feedback.textContent='Saving…';
+   try{await h765AdminRequest('assign_role',{role:r.id,layout:selector.value||null});toast('Layout assigned to '+r.name);h74DrawRolePage()}catch(err){feedback.textContent=err.message;apply.disabled=selector.disabled=false}
+  },true);
+  const selected=h765Admin.layouts.find(t=>t.id===current),count=selected?selected.groups.flatMap(g=>g.pages).filter(p=>h765RoleAllowed(p.id,r)).length:null;
+  selector.setAttribute('aria-label','Page template for '+r.name);row.append(ciField('Page layout template',selector),apply,ciEl('small',count===null?'Uses standard role navigation.':count+' visible pages with current permissions.','mut'),feedback);dest.append(row)
+ }
+};
+const h765PrevOpenRoles=h74OpenRoles;h74OpenRoles=function(){h765PrevOpenRoles();if(ready&&role==='admin'){h765AdminError='';if(!h765AdminBusy)h765LoadAdmin()}};
+const h765PrevAccountTable=h73AccountTable;
+h73AccountTable=function(d,shown){
+ h765PrevAccountTable(d,shown);if(role!=='admin'||!ready)return;
+ const rows=[...d.querySelectorAll('#accounts-list tbody tr')];
+ shown.forEach((a,i)=>{const td=rows[i]?.lastElementChild?.querySelector('.h73-buttonset');if(!td||!a.user_id)return;
+  const b=h760Btn('Page layout',async()=>{
+   try{if(!h765Admin||!h765Admin.accounts.some(x=>x.id===a.user_id))await h765AdminRequest();h765AccountDialog(a.user_id)}
+   catch(err){toast('Layout service unavailable: '+err.message)}
+  });td.append(b)
+ })
+};
 
 setInterval(ciRefresh,2000);
 
