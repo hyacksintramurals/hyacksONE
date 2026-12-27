@@ -841,6 +841,12 @@ body:not([data-h755-nav=top]) .h769-single-section{display:none!important}
 
 .h69-nav [data-h769-folded]{display:none!important}.h769-foldable{cursor:pointer;display:flex!important;justify-content:space-between;align-items:center}.h769-foldable:after{content:"›";font-size:16px;line-height:1;transform:rotate(90deg)}.h769-foldable[aria-expanded=true]:after{transform:rotate(-90deg)}.h769-foldable:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 
+/* 7.6.9.1 — a direct Students tab and unrestricted question wording. */
+body[data-h755-nav=top] #h69-sidebar .h69-nav[data-h7691-direct=true]{display:none!important}
+.h7691-question-label{width:100%;min-width:0;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+.h7691-question-collapse>summary{overflow-wrap:anywhere;display:list-item}
+.h7691-question-collapse>summary>span{white-space:pre-wrap;overflow-wrap:anywhere;display:inline-block;max-width:calc(100% - 30px);vertical-align:top;max-height:3.15em;overflow:hidden}
+.h7691-review-question{white-space:pre-wrap;overflow-wrap:anywhere}
 </style></head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
@@ -2590,7 +2596,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','reports','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.6.9'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.6.9.1'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -2892,7 +2898,7 @@ function h755ApplyNavigation(side,nav,choice){
  let tabs=side.querySelector('.h755-group-tabs');
  if(choice!=='top'){
   if(side.previousElementSibling===bar())body.prepend(side);
-  tabs?.remove();delete side.h755Group;delete side.h755Active;
+  tabs?.remove();delete side.h755Group;delete side.h755Active;delete nav.dataset.h7691Direct;
   for(const el of nav.querySelectorAll('[data-h755-hidden]'))el.removeAttribute('data-h755-hidden');
   return;
  }
@@ -2901,13 +2907,15 @@ function h755ApplyNavigation(side,nav,choice){
  const groups=[];let name='';
  for(const el of nav.children){if(el.classList.contains('h74-nav-section')){name=el.textContent;groups.push({name,buttons:[]})}else if(el.matches('button[data-h73-nav]')){if(!groups.length)groups.push({name:'Workspace',buttons:[]});groups.at(-1).buttons.push(el)}}
  const available=groups.filter(g=>g.buttons.length);
+ const isStudentGroup=g=>role==='admin'&&g?.buttons.length===1&&g.buttons[0].dataset.h73Nav==='directory';
  const current=available.find(g=>g.buttons.some(b=>b.getAttribute('aria-current')==='page'));
  const currentKey=current?.buttons.find(b=>b.getAttribute('aria-current')==='page')?.dataset.h73Nav||'';
  if(currentKey!==side.h755Active||!available.some(g=>g.name===side.h755Group)){side.h755Group=current?.name||available[0]?.name||'';side.h755Active=currentKey}
  if(!tabs){tabs=ciEl('div',null,'h755-group-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Workspace sections');nav.before(tabs)}
- const sig=available.map(g=>g.name).join('|');if(tabs.dataset.sig!==sig){tabs.dataset.sig=sig;tabs.replaceChildren(...available.map(g=>{const b=ciButton(g.name,()=>{side.h755Group=g.name;h755ApplyNavigation(side,nav,'top')},'h755-group-tab');b.dataset.group=g.name;return b}))}
+ const sig=JSON.stringify(available.map(g=>[g.name,!!isStudentGroup(g)]));if(tabs.dataset.sig!==sig){tabs.dataset.sig=sig;tabs.replaceChildren(...available.map(g=>{const direct=!!isStudentGroup(g);const b=ciButton(g.name,()=>{if(direct){if(!ready||!v4CanNavigate())return;const student=side.querySelector('.h69-nav button[data-h73-nav="directory"]');if(student){delete side.h755Active;student.click()}return}side.h755Group=g.name;h755ApplyNavigation(side,side.querySelector('.h69-nav'),'top')},'h755-group-tab');b.dataset.group=g.name;return b}))}
  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.group===side.h755Group));
- for(const g of available)for(const b of g.buttons){if(g.name===side.h755Group)b.removeAttribute('data-h755-hidden');else b.setAttribute('data-h755-hidden','')}
+ const selectedGroup=available.find(g=>g.name===side.h755Group);nav.dataset.h7691Direct=String(!!isStudentGroup(selectedGroup));
+ for(const g of available)for(const b of g.buttons){if(g.name===side.h755Group&&!isStudentGroup(g))b.removeAttribute('data-h755-hidden');else b.setAttribute('data-h755-hidden','')}
 }
 function h755AccountMenu(){
  if(role!=='admin'||!ready)return;
@@ -3064,9 +3072,9 @@ function h760Editor(old=null,mode='',copy=null){
  row.append(ciField('Section title',t),ciEl('b','Description / instructions'),editor.box,controls);const part=h768Collapsible(s.title||'Untitled section',row,false);secBox.append(part.d)}
  const addSec=h760Btn('Add section',()=>{sections.push({id:'sec_'+crypto.randomUUID().replaceAll('-',''),title:'New section',description:''});drawSections();refreshSections();const details=secBox.querySelectorAll('details');if(details.length)details[details.length-1].open=true});addSec.disabled=locked||sections.length>=8;secBox.append(addSec);refreshSections()}
  function addQuestion(q={label:'',type:'text',required:false,options:[]}){
-  if(qRows.length>=24)return;const row=ciEl('div',null,'h760-question'),label=h760Input('text',q.label,100),type=ciSelect([['text','Short answer'],['textarea','Long answer'],['choice','Single choice'],['multi','Multiple selections'],['ack','Acknowledgement checkbox']],q.type),req=h760Input('checkbox'),opts=h760Text((q.options||[]).join('\n'),1000);label.required=true;req.checked=!!q.required;
+  if(qRows.length>=24)return;const row=ciEl('div',null,'h760-question'),label=ciEl('textarea'),type=ciSelect([['text','Short answer'],['textarea','Long answer'],['choice','Single choice'],['multi','Multiple selections'],['ack','Acknowledgement checkbox']],q.type),req=h760Input('checkbox'),opts=h760Text((q.options||[]).join('\n'),1000);label.value=q.label||'';label.rows=3;label.classList.add('h7691-question-label');label.required=true;req.checked=!!q.required;
   const check=ciEl('label');check.append(req,ciEl('span','Required'));const optLabel=ciField('Choices (one per line, 2–12)',opts);optLabel.hidden=!['choice','multi'].includes(type.value);type.onchange=()=>{optLabel.hidden=!['choice','multi'].includes(type.value)};
-  const section=ciSelect(sectionOptions(),q.section||''),description=h768Editor(q.descriptionRich,q.description||''),part=h768Collapsible(q.label||'New question',row,!q.label),obj={label,type,req,opts,row:part.d,section,description,original:q};label.oninput=()=>part.name.textContent=label.value||'New question';const ctl=ciEl('div',null,'h760-actions');function move(delta){const i=qRows.indexOf(obj),j=i+delta;if(j<0||j>=qRows.length)return;[qRows[i],qRows[j]]=[qRows[j],qRows[i]];qs.replaceChildren(...qRows.map(x=>x.row))}ctl.append(h760Btn('Move up',()=>move(-1)),h760Btn('Move down',()=>move(1)),h760Btn('Remove question',()=>{qRows.splice(qRows.indexOf(obj),1);part.d.remove();add.disabled=false}));row.append(ciField('Question',label),ciField('Answer type',type),ciField('Section',section),check,optLabel,ciEl('b','Question description (optional)'),description.box,ctl);qRows.push(obj);qs.append(part.d);if(qRows.length>=24)add.disabled=true;
+  const section=ciSelect(sectionOptions(),q.section||''),description=h768Editor(q.descriptionRich,q.description||''),part=h768Collapsible(q.label||'New question',row,!q.label),obj={label,type,req,opts,row:part.d,section,description,original:q};part.d.classList.add('h7691-question-collapse');label.oninput=()=>part.name.textContent=label.value||'New question';const ctl=ciEl('div',null,'h760-actions');function move(delta){const i=qRows.indexOf(obj),j=i+delta;if(j<0||j>=qRows.length)return;[qRows[i],qRows[j]]=[qRows[j],qRows[i]];qs.replaceChildren(...qRows.map(x=>x.row))}ctl.append(h760Btn('Move up',()=>move(-1)),h760Btn('Move down',()=>move(1)),h760Btn('Remove question',()=>{qRows.splice(qRows.indexOf(obj),1);part.d.remove();add.disabled=false}));row.append(ciField('Question',label),ciField('Answer type',type),ciField('Section',section),check,optLabel,ciEl('b','Question description (optional)'),description.box,ctl);qRows.push(obj);qs.append(part.d);if(qRows.length>=24)add.disabled=true;
   if(locked){label.disabled=type.disabled=req.disabled=opts.disabled=section.disabled=true;ctl.querySelectorAll('button').forEach(x=>x.disabled=true)}
  }
  const add=h760Btn('Add question',()=>addQuestion());(c.questions||[]).forEach(addQuestion);drawSections();if(locked){season.disabled=kind.disabled=add.disabled=playerMode.disabled=true;Object.values(contactFields).forEach(e=>e.disabled=true)}
@@ -3140,7 +3148,7 @@ function h760Details(r){
  d.append(ciEl('h3',r.p.first+' '+r.p.last),ciEl('p','Student # '+r.p.student_number+' · Grade '+r.p.grade,'mut'),ciEl('p','Submitted '+new Date(r.s.created_at).toLocaleString(),'mut'));
  for(const [k,label] of [['email','Email'],['phone','Phone number'],['dob','Date of birth']])if(r.p[k])d.append(ciEl('b',label),ciEl('p',r.p[k],'mut'));
  if(f.kind==='players'){const type={solo:'Solo',small_group:'Small group',team:'Team'}[payload.group_type]||((payload.people||[]).length===1?'Solo':(payload.people||[]).length<=3?'Small group':'Team');d.append(ciEl('h3','Group information'),ciEl('p',type+(payload.team_name?' · '+payload.team_name:'')));for(const [i,p] of (payload.people||[]).entries())d.append(ciEl('p',p.first+' '+p.last+(i===payload.captain?' · Captain':''),'mut'))}
- d.append(ciEl('h3','Form answers'));for(const [i,q] of (f.config.questions||[]).entries()){d.append(ciEl('b',q.label),ciEl('p',h761Answer(payload.answers?.[i]),'mut'))}d.append(h760Btn('Close',()=>d.close()));d.showModal()
+ d.append(ciEl('h3','Form answers'));for(const [i,q] of (f.config.questions||[]).entries()){d.append(ciEl('b',q.label,'h7691-review-question'),ciEl('p',h761Answer(payload.answers?.[i]),'mut'))}d.append(h760Btn('Close',()=>d.close()));d.showModal()
 }
 function h760Draw(){
  if(!h760Active())return;const main=app().querySelector('main');if(!main)return;document.body.classList.add('h73-modern-page');main.classList.add('h760-main');
@@ -3909,9 +3917,7 @@ const H769_SETTINGS=[
  ['settings-content','Content & dashboard','layout-dashboard','Customize page titles, descriptions, metric cards and notes.'],
  ['settings-match','Match operations','calendar','Calendar, check-in and match types.'],
  ['settings-hours','Hours & attendance','hrs','Hour categories, approval and attendance rules.'],
- ['settings-seasons','Season management','layers','Configure season order and securely remove seasons.'],
- ['settings-notices','Sign-in notice','notice','Manage sign-in announcements and maintenance.'],
- ['settings-reset','Restore defaults','settings','Reset presentation settings or use existing administrative reset controls.']
+ ['settings-seasons','Season management','layers','Configure season order and securely remove seasons.']
 ];
 const H769_REG=[['registrations','Registration forms','clipboard-pen-line'],['registration-review','Submissions & team builder','directory'],['registration-settings','Registration settings','settings']];
 const H769_PREFS={
@@ -3935,14 +3941,14 @@ h763Org=function(c){
  const page=id=>pages.get(id)||{id,label:h763PageNames[id],icon:h763DefaultIcons[id]};
  const special=(id,set,name,ids)=>{const prior=groups.find(g=>g.id===id);const order=prior?prior.pages.map(p=>p.id).filter(x=>set.has(x)):[];return {id,name:prior?.name||name,pages:[...new Set([...order,...ids])].map(page)}};
  const student=page('directory');student.asSection=true;
- const middle=groups.filter(g=>!['h769_students','h769_registrations','h769_settings'].includes(g.id)).map(g=>({...g,pages:g.pages.filter(p=>p.id!=='directory'&&!h769SettingsIds.has(p.id)&&!h769RegIds.has(p.id))})).filter(g=>g.pages.length||!/^group[0-3]$/.test(g.id));
+ const middle=groups.filter(g=>!['h769_students','h769_registrations','h769_settings'].includes(g.id)).map(g=>({...g,pages:g.pages.filter(p=>p.id!=='directory'&&!['settings-notices','settings-reset'].includes(p.id)&&!h769SettingsIds.has(p.id)&&!h769RegIds.has(p.id))})).filter(g=>g.pages.length||!/^group[0-3]$/.test(g.id));
  return [{id:'h769_students',name:groups.find(g=>g.id==='h769_students')?.name||'Students',pages:[student]},...middle,special('h769_registrations',h769RegIds,'Registrations',H769_REG.map(x=>x[0])),special('h769_settings',h769SettingsIds,'Settings',H769_SETTINGS.map(x=>x[0]))];
 };
 function h769Reserved(id){return id==='directory'?'h769_students':h769SettingsIds.has(id)?'h769_settings':h769RegIds.has(id)?'h769_registrations':null}
 const h769OldMove=h767MovePage;h767MovePage=function(groups,id,dest,before){const r=h769Reserved(id);if(r&&r!==dest||!r&&['h769_students','h769_settings','h769_registrations'].includes(dest))return false;return h769OldMove(groups,id,dest,before)};
 function h769OpenSettings(key='settings'){
  if(!ready||role!=='admin'||!v4CanNavigate())return;
- h73CloseExternal();h73Route='';h769SettingsKey=key;
+ h73CloseExternal();h73Route='';h769SettingsKey=h769SettingsIds.has(key)||key==='registration-settings'?key:'settings';
  if(S.page!=='set'||!CF){CF=JSON.parse(JSON.stringify(S.cfg));S.page='set'}
  render();window.scrollTo(0,0);app().querySelector('main')?.scrollTo(0,0);
 }
@@ -4038,11 +4044,11 @@ function h769SettingsUI(main){
  if(!CF||!main||main.dataset.h769Settings==='1')return;main.dataset.h769Settings='1';const id=h769SettingsKey,desc=H769_SETTINGS.find(x=>x[0]===id)||H769_REG.find(x=>x[0]===id),head=main.querySelector(':scope > .h73-header');if(head){h769SetText(head.querySelector('h1'),desc?.[1]||'Settings');h769SetText(head.querySelector(':scope > div > p'),desc?.[3]||'Customize the public registration experience.')}
  main.querySelectorAll('.h70-settings-nav').forEach(x=>x.remove());
  const original=[...main.querySelectorAll(':scope > .h70-panel,:scope > .h72-panel')];
- const split={'Branding and appearance':'settings-brand','Workspace customization':'settings-brand','Pages and navigation':'settings-navigation','Sign-in announcement':'settings-notices','Match types':'settings-match','Hour categories, courts and limits':'settings-hours','Share of hours earned by attendance status':'settings-hours','Seasons':'settings-seasons','Reset':'settings-reset'};
+ const split={'Branding and appearance':'settings-brand','Workspace customization':'settings-brand','Pages and navigation':'settings-navigation','Match types':'settings-match','Hour categories, courts and limits':'settings-hours','Share of hours earned by attendance status':'settings-hours','Seasons':'settings-seasons'};
  const ids={'h754-appearance':'settings-appearance','h763-customization':'settings-appearance','h763-organization':'settings-navigation','h75-order':'settings-seasons'};
- for(const node of original){const section=ids[node.id]||split[node.dataset.section]||'settings-brand';node.hidden=section!==id||node.id==='h73-preferences'}
+ for(const node of original){if(['Sign-in announcement','Reset'].includes(node.dataset.section)){node.remove();continue}const section=ids[node.id]||split[node.dataset.section]||'settings-brand';node.hidden=section!==id||node.id==='h73-preferences'}
  const pref=main.querySelector('#h73-preferences .h73-setting-grid');if(pref&&H769_PREFS[id]){const panel=h72Panel('Preferences'),grid=ciEl('div',null,'h73-setting-grid');panel.body.classList.add('h73-panel-pad');for(const row of [...pref.children])if(H769_PREFS[id].includes(row.querySelector('[data-k]')?.dataset.k))grid.append(row);panel.body.append(grid);if(grid.children.length)main.append(panel.panel);}
- const save=main.querySelector('[data-x=savecfg]')?.closest('.row');if(save){save.classList.add('h769-settings-save');const reset=save.querySelector('[data-x=defcfg]');if(reset)reset.hidden=id!=='settings-reset';save.hidden=id==='settings';if(id!=='settings')main.append(save)}
+ const save=main.querySelector('[data-x=savecfg]')?.closest('.row');if(save){save.classList.add('h769-settings-save');save.querySelector('[data-x=defcfg]')?.remove();save.hidden=id==='settings';if(id!=='settings')main.append(save)}
  if(id==='settings'){const grid=ciEl('div',null,'h769-setting-cards');for(const [k,title,icon,note] of H769_SETTINGS.slice(1)){const b=ciEl('button',null,'h769-setting-card');b.type='button';b.insertAdjacentHTML('beforeend',h72Icon(icon));const words=ciEl('div');words.append(ciEl('h3',title),ciEl('p',note));b.append(words,ciEl('span','›'));b.onclick=()=>h769OpenSettings(k);grid.append(b)}main.append(grid)}
  if(id==='settings-login')h769LoginEditor(main);if(id==='settings-content')h769ContentEditor(main);if(id==='registration-settings')h769RegEditor(main);if(id==='settings-seasons')h769SeasonRemoval(main);
  if(id!=='settings'&&save)main.append(save);
