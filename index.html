@@ -878,6 +878,25 @@ body:not([data-h755-nav=top]) .h771-direct-heading{display:none!important}
 .h772-report-compact{width:100%;min-width:0}.h772-report-compact .h771-doc-table{min-width:0!important;width:100%}.h772-report-compact .h771-doc-table th,.h772-report-compact .h771-doc-table td{padding:10px 8px}.h772-report-compact .h771-file{min-width:0}.h772-report-compact .h771-filelink{text-align:left;overflow-wrap:anywhere}.h772-report-meta{line-height:1.35;overflow-wrap:anywhere}.h772-report-compact .h771-pagination{flex-wrap:wrap}.h772-report-compact .h771-doc-table th:last-child{width:34%}.h772-denial{margin:6px 0;color:var(--text,#262b2d);overflow-wrap:anywhere;font-size:.9rem}.h772-request-row{align-items:flex-start;flex-wrap:wrap}.h772-request-row .h760-actions{margin:0;flex-wrap:wrap}.h772-danger{color:#b42318!important}.h772-role-nav{padding:16px;border:1px solid var(--h75-line,#d4d8da);border-radius:10px;margin-bottom:18px}.h772-role-nav h3{margin:0 0 8px}.h772-role-nav>label{max-width:420px}.h772-nav-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;margin:12px 0}.h772-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #d5d9dc;border-radius:8px;min-width:0}.h772-nav-row>div{flex:1;min-width:0}.h772-nav-row small{display:block;margin-top:3px;font-size:.82rem}.h772-nav-row select{width:auto;max-width:45%;min-width:108px}.h772-role-nav [hidden]{display:none!important}.h772-role-nav+div[hidden]{display:none!important}
 @media(max-width:600px){.h772-report-compact .h771-doc-table th:last-child{width:auto}.h772-request-row .h760-actions{width:100%}}
 </style>
+<style>
+#h77-live-records,.h768-live:empty,[data-h775-last][hidden]{display:none!important}
+.h775-added-tagline{margin:.4rem 0 1rem}
+[data-h775-layout="stack"] :is(.h72-columns,.h70-split,.h69-home-columns,.h755-notice-columns){grid-template-columns:minmax(0,1fr)!important;display:grid!important}
+@media(min-width:960px){[data-h775-layout="reverse"] :is(.h72-columns,.h70-split,.h69-home-columns,.h755-notice-columns){grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)!important}[data-h775-layout="reverse"] :is(.h72-columns,.h70-split,.h69-home-columns,.h755-notice-columns)>:first-child{grid-column:2;grid-row:1}[data-h775-layout="reverse"] :is(.h72-columns,.h70-split,.h69-home-columns,.h755-notice-columns)>:nth-child(2){grid-column:1;grid-row:1}}
+[data-h775-density="compact"] :is(.h72-panel-head,.h73-panel-pad,.h72-metric,.h72-row,.h73-tabtable td,.h73-tabtable th){padding:8px 12px!important}
+[data-h775-density="comfortable"] :is(.h72-panel-head,.h73-panel-pad,.h72-metric,.h72-row,.h73-tabtable td,.h73-tabtable th){padding:18px 20px!important}
+[data-h775-metrics="2"] :is(.h72-metrics,.h73-metrics){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+[data-h775-metrics="1"] :is(.h72-metrics,.h73-metrics){grid-template-columns:minmax(0,1fr)!important}
+.h775-preview{margin:16px 0;padding:16px;border:1px solid var(--line,#d5d8db);border-radius:10px;background:var(--bg,#f4f5f6)}
+.h775-preview h3{margin:6px 0}.h775-preview p{margin:4px 0 12px}
+.h775-preview-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:8px;margin-top:12px}.h775-preview-grid>div{border:1px solid var(--line,#d5d8db);background:var(--card,#fff);color:var(--text,#20252a);border-radius:6px;padding:18px 12px;text-align:center}
+.h775-preview-grid[data-layout="stack"]{grid-template-columns:1fr}.h775-preview-grid[data-layout="reverse"]{grid-template-columns:1fr 1.65fr}.h775-preview-grid[data-layout="reverse"]>div:first-child{grid-column:2;grid-row:1}.h775-preview-grid[data-layout="reverse"]>div:last-child{grid-column:1;grid-row:1}
+@media(max-width:640px){[data-h775-metrics="2"] :is(.h72-metrics,.h73-metrics){grid-template-columns:minmax(0,1fr)!important}.h775-preview-grid{grid-template-columns:1fr!important}.h775-preview-grid>div{grid-column:auto!important;grid-row:auto!important}}
+
+[data-h775-layout="stack"].h755-notice-columns form{grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:960px){[data-h775-layout="reverse"].h755-notice-columns form{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)!important}[data-h775-layout="reverse"].h755-notice-columns form>.h755-notice-edit{grid-column:2;grid-row:1}[data-h775-layout="reverse"].h755-notice-columns form>.h755-notice-preview{grid-column:1;grid-row:1}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
@@ -1508,7 +1527,7 @@ async function loadOfficial(){const e=epoch;const {data,error}=await db.rpc('hya
 function yearOf(se){return se.name||'Unspecified year'}
 function officialRows(){const cfg=defCfg();for(const [k,v] of Object.entries(officialData?.cfg||{}))if(v!==null)cfg[k]=v;CFG=cfg;return (officialData?.seasons||[]).flatMap(se=>calc(se).map(r=>({se,...r}))).sort((a,b)=>yearOf(b.se).localeCompare(yearOf(a.se)))}
 function renderOfficial(){if(role!=='official'||!officialData)return;const all=officialRows(),years=[...new Set(all.map(x=>yearOf(x.se)))],eligible=all.filter(x=>officialYear==='all'||yearOf(x.se)===officialYear),rows=eligible.filter(x=>officialSeason==='all'||x.se.id===officialSeason),latest=all[0],p=latest?.p||{},name=dn(p)||'Official',photo=latest?.se.photos?.[p.id],safePhoto=typeof photo==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(photo)?photo:'',sum=k=>r2(rows.reduce((n,r)=>n+r[k],0));
- app().innerHTML=`<header class="official-hero"><div class="wrap"><div class="eyebrow">HYACKS ONE. / OFFICIAL PORTAL</div><div class="official-profile">${safePhoto?`<img src="${safePhoto}" alt="">`:`<span class="official-avatar">${esc((name[0]||'O').toUpperCase())}</span>`}<div><h1>${esc(name)}</h1><p>${esc(p.role||'Official')} · ${esc(v66GradeLabel(p.g))}</p></div></div><nav aria-label="Official portal" class="official-nav">${[['overview','Overview'],['attendance','Attendance'],['hours','My hours'],['profile','Profile']].map(([id,l])=>`<button type="button" data-ot="${id}" aria-current="${officialTab===id?'page':'false'}">${navIcon(id)}${l}</button>`).join('')}</nav></div></header><main class="wrap official-main" id="maincontent"><div class="row official-filters"><label class="lbl">School year<select id="oy"><option value="all">All years</option>${years.map(y=>`<option ${y===officialYear?'selected':''}>${esc(y)}</option>`).join('')}</select></label><label class="lbl">Season / sport<select id="os"><option value="all">All seasons</option>${eligible.map(r=>`<option value="${esc(r.se.id)}" ${r.se.id===officialSeason?'selected':''}>${esc(r.se.sport+' · '+r.se.name)}</option>`).join('')}</select></label><button class="g" id="orefresh">Refresh records</button></div>${!all.length?'<div class="empty">No linked records yet. Ask an Executive to verify your student number.</div>':officialTab==='profile'?`<h2>My profile</h2><div class="box"><p><b>Full name</b><br>${esc(name)}</p><p><b>Student number</b><br>${esc(p.s||'—')}</p><p><b>Grade</b><br>${esc(p.g||'—')}</p><p><b>Linked email</b><br>${esc(user.email||'—')}</p><p class="mut">Profile details can only be changed by an Executive or authorized editor.</p></div>`:officialTab==='attendance'?`<h2>Attendance history</h2>${rows.map(r=>`<section class="box"><h3>${esc(r.se.sport+' · '+r.se.name)}</h3>${r.hist.length?r.hist.map(h=>`<div class="official-record"><div><b>${esc(h.d.name||'Match day')}</b><small>${esc(h.d.date||'')} · ${esc(h.d.type||'')}</small></div><span>${esc(ST.find(x=>x[0]===h.st)?.[1]||h.st)} · ${r2(h.h)}h</span></div>`).join(''):'<p class="mut">No attendance recorded.</p>'}</section>`).join('')}`:`<h2>${officialTab==='hours'?'My hours':'Your activity at a glance'}</h2><div class="stats official-stats">${[[sum('total'),'Total earned hours'],[sum('bonus'),'Bonus hours'],[sum('days'),'Days attended'],[sum('done'),'Recorded completed days']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div><h2>Season breakdown</h2>${rows.map(r=>`<div class="box official-record"><div><b>${esc(r.se.sport+' · '+r.se.name)}</b><small>${r.days} days attended · ${r.bonus} bonus hours</small></div><strong>${r.total}h</strong></div>`).join('')}<p class="mut">Published reports are available from My profile.</p>`}</main>`;
+ app().innerHTML=`<header class="official-hero"><div class="wrap"><div class="eyebrow">HYACKS ONE. / OFFICIAL PORTAL</div><div class="official-profile">${safePhoto?`<img src="${safePhoto}" alt="">`:`<span class="official-avatar">${esc((name[0]||'O').toUpperCase())}</span>`}<div><h1>${esc(name)}</h1><p>${esc(p.role||'Official')} · ${esc(v66GradeLabel(p.g))}</p></div></div><nav aria-label="Official portal" class="official-nav">${[['overview','Overview'],['hours','My Hours & Attendance'],['profile','Profile']].map(([id,l])=>`<button type="button" data-ot="${id}" aria-current="${officialTab===id?'page':'false'}">${navIcon(id)}${l}</button>`).join('')}</nav></div></header><main class="wrap official-main" id="maincontent"><div class="row official-filters"><label class="lbl">School year<select id="oy"><option value="all">All years</option>${years.map(y=>`<option ${y===officialYear?'selected':''}>${esc(y)}</option>`).join('')}</select></label><label class="lbl">Season / sport<select id="os"><option value="all">All seasons</option>${eligible.map(r=>`<option value="${esc(r.se.id)}" ${r.se.id===officialSeason?'selected':''}>${esc(r.se.sport+' · '+r.se.name)}</option>`).join('')}</select></label><button class="g" id="orefresh">Refresh records</button></div>${!all.length?'<div class="empty">No linked records yet. Ask an Executive to verify your student number.</div>':officialTab==='profile'?`<h2>My profile</h2><div class="box"><p><b>Full name</b><br>${esc(name)}</p><p><b>Student number</b><br>${esc(p.s||'—')}</p><p><b>Grade</b><br>${esc(p.g||'—')}</p><p><b>Linked email</b><br>${esc(user.email||'—')}</p><p class="mut">Profile details can only be changed by an Executive or authorized editor.</p></div>`:officialTab==='attendance'?`<h2>Attendance history</h2>${rows.map(r=>`<section class="box"><h3>${esc(r.se.sport+' · '+r.se.name)}</h3>${r.hist.length?r.hist.map(h=>`<div class="official-record"><div><b>${esc(h.d.name||'Match day')}</b><small>${esc(h.d.date||'')} · ${esc(h.d.type||'')}</small></div><span>${esc(ST.find(x=>x[0]===h.st)?.[1]||h.st)} · ${r2(h.h)}h</span></div>`).join(''):'<p class="mut">No attendance recorded.</p>'}</section>`).join('')}`:`<h2>${officialTab==='hours'?'My hours':'Your activity at a glance'}</h2><div class="stats official-stats">${[[sum('total'),'Total earned hours'],[sum('bonus'),'Bonus hours'],[sum('days'),'Days attended'],[sum('done'),'Recorded completed days']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div><h2>Season breakdown</h2>${rows.map(r=>`<div class="box official-record"><div><b>${esc(r.se.sport+' · '+r.se.name)}</b><small>${r.days} days attended · ${r.bonus} bonus hours</small></div><strong>${r.total}h</strong></div>`).join('')}<p class="mut">Published reports are available from My profile.</p>`}</main>`;
  app().querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{officialTab=b.dataset.ot;renderOfficial()});document.getElementById('oy').onchange=e=>{officialYear=e.target.value;officialSeason='all';renderOfficial()};document.getElementById('os').onchange=e=>{officialSeason=e.target.value;renderOfficial()};document.getElementById('orefresh').onclick=loadOfficial;}
 
 let accountsPage=null;
@@ -1548,7 +1567,7 @@ root.innerHTML=`<header class="hero sm"><div class="in"><h1>${esc(specialistRole
 let v4Dialog=null;
 function v4CanNavigate(){return ready && ![...document.querySelectorAll('dialog[open]')].some(d=>d!==v4Dialog);}
 function v4Go(seId,tab){if(!ready||role==='official'||isSpecialist())return; if(S.cur!==seId){S.cur=seId;D=O=CF=null;SEL.clear();OPEN.clear();F={q:'',role:'',type:'',from:'',to:'',min:''};} S.page=null;S.tab=CFG.tabs.some(t=>t.on&&t.id===tab)?tab:(CFG.tabs.find(t=>t.on)?.id||'teams');render();window.scrollTo(0,0);}
-function v4Commands(){const items=[];const add=(name,group,run)=>items.push({name,group,run});if(role==='official'){for(const [id,label] of [['overview','Overview'],['attendance','My attendance'],['hours','My hours'],['profile','My profile']])add(label,'Personal portal',()=>{officialTab=id;renderOfficial()});add('Refresh my records','Personal portal',loadOfficial);}else if(isSpecialist()){add('Refresh workspace','Workspace',specialistLoad);}else{add('All seasons','Workspace',()=>v4Go(null));const current=cur();if(current)for(const t of CFG.tabs.filter(x=>x.on))add(t.n,'Current season',()=>v4Go(current.id,t.id));for(const se of S.seasons.filter(x=>!x.arch))add(se.sport+' · '+se.name,'Season',()=>v4Go(se.id));add('Settings','Workspace',()=>app().querySelector('[data-x="gear"]')?.click());if(role==='admin'){add('Accounts','Executive tools',openAccounts);add('Announcements','Executive tools',openNoticeAdmin);}}return items;}
+function v4Commands(){const items=[];const add=(name,group,run)=>items.push({name,group,run});if(role==='official'){for(const [id,label] of [['overview','Overview'],['hours','My Hours & Attendance'],['profile','My profile']])add(label,'Personal portal',()=>{officialTab=id;renderOfficial()});add('Refresh my records','Personal portal',loadOfficial);}else if(isSpecialist()){add('Refresh workspace','Workspace',specialistLoad);}else{add('All seasons','Workspace',()=>v4Go(null));const current=cur();if(current)for(const t of CFG.tabs.filter(x=>x.on))add(t.n,'Current season',()=>v4Go(current.id,t.id));for(const se of S.seasons.filter(x=>!x.arch))add(se.sport+' · '+se.name,'Season',()=>v4Go(se.id));add('Settings','Workspace',()=>app().querySelector('[data-x="gear"]')?.click());if(role==='admin'){add('Accounts','Executive tools',openAccounts);add('Announcements','Executive tools',openNoticeAdmin);}}return items;}
 function v4Open(){if(!v4CanNavigate())return;if(!v4Dialog){v4Dialog=document.createElement('dialog');v4Dialog.className='v4-command';v4Dialog.setAttribute('aria-labelledby','v4-command-title');document.body.append(v4Dialog);}const d=v4Dialog;d.innerHTML='<div class="row"><h2 id="v4-command-title">Quick navigation</h2><button class="g" type="button" aria-label="Close navigation">Close</button></div><input type="search" aria-label="Find a page or season" placeholder="Find a page or season…"><div class="v4-command-list"></div><p class="mut" role="status"></p>';const input=d.querySelector('input'),list=d.querySelector('.v4-command-list'),out=d.querySelector('[role=status]'),items=v4Commands();function draw(){list.replaceChildren();const query=input.value.toLowerCase().trim();const shown=items.filter(i=>query.split(/\s+/).every(w=>(i.name+' '+i.group).toLowerCase().includes(w)));for(const item of shown){const b=document.createElement('button');b.type='button';const n=document.createElement('span'),g=document.createElement('small');n.textContent=item.name;g.textContent=item.group;b.append(n,g);b.onclick=()=>{d.close();if(ready)item.run()};list.append(b)}out.textContent=shown.length?shown.length+' destinations':'No matching destinations';}input.oninput=draw;input.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('button')?.focus()}if(e.key==='Enter'){e.preventDefault();list.querySelector('button')?.click()}};d.querySelector('.g').onclick=()=>d.close();draw();if(!d.open)d.showModal();input.focus();}
 const v4OldClear=clearSession;clearSession=function(){if(v4Dialog?.open)v4Dialog.close();v4Dialog?.replaceChildren();v4OldClear();};
 const v4OldEnhance=enhanceWorkspace;enhanceWorkspace=function(se,ps){v4OldEnhance(se,ps);if(ps)return;const main=app().querySelector('main');if(!main)return;const tools=document.createElement('div');tools.className='v4-tools';const label=document.createElement('label');label.className='lbl';label.textContent='Switch season';const select=document.createElement('select');select.setAttribute('aria-label','Switch season');const empty=new Option('All seasons','');select.append(empty);for(const x of S.seasons.filter(x=>!x.arch))select.append(new Option(x.sport+' · '+x.name,x.id));select.value=se?.id||'';select.onchange=()=>v4Go(select.value||null);label.append(select);tools.append(label);const quick=document.createElement('button');quick.type='button';quick.className='g';quick.textContent='Quick navigation';quick.onclick=v4Open;tools.append(quick);if(se){const toggle=document.createElement('button');toggle.type='button';toggle.className='g';toggle.textContent='Expand sections';let expanded=false;toggle.onclick=()=>{expanded=!expanded;main.querySelectorAll('details').forEach(d=>d.open=expanded);toggle.textContent=expanded?'Collapse sections':'Expand sections'};tools.append(toggle);}main.prepend(tools);
@@ -1656,7 +1675,7 @@ function ciSyncNav(){
  if(nav&&!old){const b=ciButton('Check-In',ciOpen,'');b.dataset.ciNav='1';b.innerHTML=navIcon('att')+esc(CFG.checkinLabel||'Check-In');nav.append(b)}
  if(!nav)old?.remove();
 }
-function ciPageNav(){const nav=ciDialog?.querySelector('.ci-workspace-nav');if(!nav)return;nav.replaceChildren();const items=role==='official'?[['overview','Overview'],['attendance','Attendance'],['hours','My hours'],['profile','Profile']]:CFG.tabs.filter(t=>t.on).map(t=>[t.id,t.n]);for(const [id,label] of items){const b=ciButton(label,()=>{ciDialog.close();if(role==='official'){officialTab=id;renderOfficial()}else if(cur())v4Go(cur().id,id);else v4Go(null)},'g');nav.append(b)}const active=ciButton('Check-In',()=>{},'ci-active-tab');active.setAttribute('aria-current','page');nav.append(active)}
+function ciPageNav(){const nav=ciDialog?.querySelector('.ci-workspace-nav');if(!nav)return;nav.replaceChildren();const items=role==='official'?[['overview','Overview'],['hours','My Hours & Attendance'],['profile','Profile']]:CFG.tabs.filter(t=>t.on).map(t=>[t.id,t.n]);for(const [id,label] of items){const b=ciButton(label,()=>{ciDialog.close();if(role==='official'){officialTab=id;renderOfficial()}else if(cur())v4Go(cur().id,id);else v4Go(null)},'g');nav.append(b)}const active=ciButton('Check-In',()=>{},'ci-active-tab');active.setAttribute('aria-current','page');nav.append(active)}
 const v56Render=render;render=function(){v56Render();ciSyncNav()};
 const v56Official=renderOfficial;renderOfficial=function(){v56Official();ciSyncNav()};
 function ciCapturePrepare(root){const f=root.querySelector('[data-prepare]');if(!f)return null;return {season:f.querySelector('[data-prepare-season]')?.value,day:f.querySelector('[data-prepare-day]')?.value,count:f.querySelector('[data-prepare-count]')?.value,pairs:[...f.querySelectorAll('[data-prepare-courts] .ci-row')].map(r=>[...r.querySelectorAll('select')].map(x=>x.value))}}
@@ -1895,7 +1914,7 @@ function h69Shell(){
  document.body.classList.add('h69-live');
  const admin=role==='admin',se=admin?cur():null,check=!!ciDialog?.open,settings=admin&&S.page==='set',directory=admin&&!se&&masterPage&&!settings,tab=admin?S.tab:officialTab;
  const active=check?'checkin':settings?'settings':directory?'directory':admin?(se?'season:'+tab:'home'):'official:'+tab;
- const title=check?(CFG?.checkinLabel||'Check-In'):settings?'Settings':directory?'Students':admin?(se?(CFG.tabs.find(t=>t.id===tab)?.n||'Season'):'All seasons'):({overview:'Overview',attendance:'My attendance',hours:'My hours',profile:'My profile'}[tab]||'Overview');
+ const title=check?(CFG?.checkinLabel||'Check-In'):settings?'Settings':directory?'Students':admin?(se?(CFG.tabs.find(t=>t.id===tab)?.n||'Season'):'All seasons'):({overview:'Overview',attendance:'My Hours & Attendance',hours:'My Hours & Attendance',profile:'My profile'}[tab]||'Overview');
  const crumbLabel=admin?(se?se.sport+' · '+se.name:'Workspace'):'My records';
  let crumb=portal.querySelector('.h69-crumb');if(!crumb){crumb=ciEl('div',null,'h69-crumb');portal.prepend(crumb)}crumb.replaceChildren(ciEl('span',crumbLabel),ciEl('span','/'),ciEl('strong',title));
  let toggle=document.getElementById('h69-menu-toggle');if(!toggle){toggle=ciButton('Menu',()=>h69SetDrawer(!h69Drawer,true),'h69-menu-toggle');toggle.id='h69-menu-toggle';toggle.setAttribute('aria-label','Open navigation');toggle.setAttribute('aria-controls','h69-sidebar');toggle.innerHTML=h69Icon('menu');portal.prepend(toggle)}
@@ -1916,7 +1935,7 @@ function h69Shell(){
       group('Executive tools');add('accounts','Accounts','accounts',openAccounts);add('announcement','Announcements','notice',openNoticeAdmin);add('signin-notice','Sign-in notice','notice',v60NoticeAdmin);add('settings','Settings','settings',()=>{leaveCheck();if(S.page!=='set')app().querySelector('[data-x="gear"]')?.click()});
       const c=ciEl('div',null,'h69-context'),l=ciEl('label','Switch season'),s=ciEl('select');s.id='h69-season';l.htmlFor=s.id;s.append(new Option('All seasons',''));for(const x of S.seasons.filter(x=>!x.arch||x.id===se?.id))s.append(new Option(x.sport+' · '+x.name,x.id));s.value=se?.id||'';s.onchange=()=>{if(!ready||!v4CanNavigate()){s.value=cur()?.id||'';return}leaveCheck();h69SetDrawer(false);v4Go(s.value||null)};c.append(l,s);side.insertBefore(c,nav);
    }else{
-      for(const [id,label] of [['overview','Overview'],['attendance','My attendance'],['hours','My hours'],['profile','My profile']])add('official:'+id,label,id,()=>{leaveCheck();officialTab=id;renderOfficial()});
+      for(const [id,label] of [['overview','Overview'],['hours','My Hours & Attendance'],['profile','My profile']])add('official:'+id,label,id,()=>{leaveCheck();officialTab=id;renderOfficial()});
       if(ciCanAccess()){group('Match operations');add('checkin',CFG?.checkinLabel||'Check-In','att',ciOpen)}
    }
    const foot=ciEl('div',null,'h69-sidefoot');foot.append(ciEl('b','Hyacks ONE.'),ciEl('span','Workspace'));side.append(foot);
@@ -2394,10 +2413,10 @@ function h73OfficialProfile(latest){
 }
 function h73Personal(){
  if(!ready||role!=='official'||!officialData)return;
- if(officialTab==='reports')officialTab='profile';if(!h765Visible(officialTab))officialTab=h765Home();
+ if(officialTab==='reports')officialTab='profile';if(officialTab==='attendance')officialTab='hours';if(!h765Visible(officialTab))officialTab=h765Home();
  h70Mode='modern';h70Classic=false;h72Lab=true;const {all,rows,latest}=h73OfficialSelection(),p=latest?.p||{},year=officialYear==='all'?(officialSeason==='all'?'All years':latest?.se.name):officialYear,title=h765MemberLabel(officialTab);
  const main=ciEl('main',null,'wrap official-main h73-page');main.id='maincontent';main.tabIndex=-1;const filters=ciEl('div',null,'h73-controls');filters.style.padding='0 0 12px';const years=ciSelect([['all','All school years'],...[...new Set(all.map(r=>yearOf(r.se)))].map(y=>[y,y])],officialYear),eligible=all.filter(r=>officialYear==='all'||yearOf(r.se)===officialYear),season=ciSelect([['all','All seasons'],...eligible.map(r=>[r.se.id,r.se.sport+' · '+r.se.name])],officialSeason);years.setAttribute('aria-label','School year');season.setAttribute('aria-label','Season or sport');years.onchange=()=>{officialYear=years.value;officialSeason='all';h73OfficialMonth='';renderOfficial()};season.onchange=()=>{officialSeason=season.value;h73OfficialMonth='';renderOfficial()};filters.append(ciField('School year',years),ciField('Season / sport',season),h73Button('Refresh records',loadOfficial));
- const actions=[];main.append(h73Head(title,({overview:'Your attendance, service hours and memberships.',hours:'Your recorded service hours, by season and match day.',attendance:'Your personal attendance records for the selected season.',schedule:'Browse match days for your linked seasons.',profile:'Your linked official record.'})[officialTab]||'',actions,year),filters);
+ const actions=[];main.append(h73Head(title,({overview:'Your attendance, service hours and memberships.',hours:'Your volunteer hours, attendance and bonus hours, organized by season.',schedule:'Browse match days for your linked seasons.',profile:'Your linked official record.'})[officialTab]||'',actions,year),filters);
  if(h73Pref('officialDashboardNotice')&&officialTab==='overview')main.append(h72NoticeNode());
  if(!all.length){const empty=h72Panel('No linked records');h72Empty(empty.body,'Ask an Executive to verify your student number and season membership.');main.append(empty.panel)}
  else if(officialTab==='profile'){if(latest){main.append(h73OfficialProfile(latest));const ap=h72Panel('Season assignments'),at=h73Table(['Season / sport','Assignment','Season status']);for(const r of rows)at.body.append(h73TR([h75SeasonLabel(r.se),r.p.role?.trim()||'Not assigned',h72Tag(r.se.arch?'Completed':'Current season',r.se.arch?'gray':'green')]));ap.body.append(at.wrap);main.append(ap.panel)}else {const panel=h72Panel('No record in this selection');h72Empty(panel.body,'Select another year or season to view your profile.');main.append(panel.panel)}}
@@ -2407,10 +2426,10 @@ function h73Personal(){
  else {
   const total=rows.reduce((a,r)=>a+r.total,0),lifetime=all.reduce((a,r)=>a+r.total,0),att=rows.reduce((a,r)=>a+r.days,0),pending=rows.reduce((a,r)=>a+(r.se.hr.portalReviews||[]).filter(b=>b.pid===r.p.id&&b.status==='Pending').reduce((n,b)=>n+Number(b.hours||0),0),0),metrics=ciEl('div',null,'h72-metrics');
   metrics.append(h72Metric('Selected hours',h73H(total),'Recorded hours','hrs'),h72Metric('All seasons',h73H(lifetime),'Lifetime total','overview'),h72Metric('Match days',att,'Attended','att'),h72Metric(h73ExtraStatus==='ready'?'Pending bonus':'Recorded bonus',h73H(h73ExtraStatus==='ready'?pending:rows.reduce((a,r)=>a+r.bonus,0)),h73ExtraStatus==='ready'?'Awaiting review':'In this selection','accounts'));main.append(metrics);
-  if(officialTab==='hours'){main.append(h73HistoryPanel(rows,'Match-day hours'),h73BonusPanel(rows))}
-  else{const col=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');left.append(h73HistoryPanel(rows,'Attendance records'));const memberships=h72Panel('My memberships');memberships.body.classList.add('h73-panel-pad');for(const r of rows)memberships.body.append(h72Row(r.se.sport,r.se.name,'layers','',h72Tag(h73H(r.total),'green')));left.append(memberships.panel);const profile=h72Panel('My Profile');profile.body.classList.add('h73-panel-pad');profile.body.append(h73Name(p,latest?.se.photos?.[p.id]));if(h765Visible('hours'))profile.body.append(h72Row(h765MemberLabel('hours'),'View match-day and bonus hours','hrs','blue',h72Link('View',()=>h73GoOfficial('hours'))));if(h765Visible('profile'))profile.body.append(h72Row(h765MemberLabel('profile'),'View your linked details','directory','',h72Link('View',()=>h73GoOfficial('profile'))));right.append(profile.panel,h77ProfileReports(false));if(ciCanAccess()&&h765Visible('checkin')){const check=h72Panel('Match operations');check.body.classList.add('h73-panel-pad');check.body.append(h72Row('Assigned check-in','Open your authorized check-in workspace','att','green',h72Link('Open',ciOpen)));right.append(check.panel)}col.append(left,right);main.append(col)}
+  if(officialTab==='hours'){main.append(h73HistoryPanel(rows,'Hours & attendance'),h73BonusPanel(rows))}
+  else{const col=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack');left.append(h73HistoryPanel(rows,'Attendance records'));const memberships=h72Panel('My memberships');memberships.body.classList.add('h73-panel-pad');for(const r of rows)memberships.body.append(h72Row(r.se.sport,r.se.name,'layers','',h72Tag(h73H(r.total),'green')));left.append(memberships.panel);const profile=h72Panel('My Profile');profile.body.classList.add('h73-panel-pad');profile.body.append(h73Name(p,latest?.se.photos?.[p.id]));if(h765Visible('hours'))profile.body.append(h72Row(h765MemberLabel('hours'),'View attendance, match-day and bonus hours','hrs','blue',h72Link('View',()=>h73GoOfficial('hours'))));if(h765Visible('profile'))profile.body.append(h72Row(h765MemberLabel('profile'),'View your linked details','directory','',h72Link('View',()=>h73GoOfficial('profile'))));right.append(profile.panel,h77ProfileReports(false));if(ciCanAccess()&&h765Visible('checkin')){const check=h72Panel('Match operations');check.body.classList.add('h73-panel-pad');check.body.append(h72Row('Assigned check-in','Open your authorized check-in workspace','att','green',h72Link('Open',ciOpen)));right.append(check.panel)}col.append(left,right);main.append(col)}
  }
- if(officialTab==='overview'&&!main.querySelector('#h77-profile-reports')){const col=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack'),profile=h72Panel('My Profile');profile.body.classList.add('h73-panel-pad');profile.body.append(h72Row('My Profile','View your linked account','directory','',h72Link('View',()=>h73GoOfficial('profile'))));right.append(profile.panel,h77ProfileReports(false));col.append(left,right);main.append(col)}else if(officialTab==='profile')main.append(h77ProfileReports(true));const live=ciEl('p',h77LiveRecords,'mut h77-live');live.id='h77-live-records';filters.after(live);app().replaceChildren(main);document.body.classList.add('h73-modern-page');h69Shell();h72UpdateNotice();
+ if(officialTab==='overview'&&!main.querySelector('#h77-profile-reports')){const col=ciEl('div',null,'h72-columns'),left=ciEl('div',null,'h72-stack'),right=ciEl('div',null,'h72-stack'),profile=h72Panel('My Profile');profile.body.classList.add('h73-panel-pad');profile.body.append(h72Row('My Profile','View your linked account','directory','',h72Link('View',()=>h73GoOfficial('profile'))));right.append(profile.panel,h77ProfileReports(false));col.append(left,right);main.append(col)}else if(officialTab==='profile')main.append(h77ProfileReports(true));app().replaceChildren(main);document.body.classList.add('h73-modern-page');h69Shell();h72UpdateNotice();
 }
 function h73GoOfficial(tab){if(role!=='official'||!ready)return;if(ciDialog?.open)ciDialog.close();officialTab=tab;renderOfficial();window.scrollTo(0,0)}
 renderOfficial=h73Personal;
@@ -2424,7 +2443,7 @@ loadOfficial=async function(quiet=false){
  if(quiet&&h73ExtraStatus==='ready'&&(extra.status!=='fulfilled'||extra.value.error||!extra.value.data)){h77LiveRecords='Live updates paused · retrying';h77LiveText();return}
   if(quiet){oldTab=officialTab;oldYear=officialYear;oldSeason=officialSeason}officialData=base.value.data;h73ExtraStatus='unavailable';
   if(extra.status==='fulfilled'&&!extra.value.error&&extra.value.data){const x=extra.value.data;h73ExtraStatus='ready';for(const [k,v] of Object.entries(x.options||{}))if(Object.hasOwn(h73Defaults,k)&&v!=null)officialData.cfg={...officialData.cfg,[k]:v};for(const se of officialData.seasons||[]){const p=se.officials?.[0],match=(x.seasons||[]).find(z=>z.id===se.id&&String(z.pid)===String(p?.id));if(match){if(typeof match.assignment==='string'&&p)p.role=match.assignment;se.sportIcon=match.sportIcon??se.sportIcon;se.arch=match.arch??se.arch;se.hr={...se.hr,days:match.days||[],bonus:match.bonus||[],portalReviews:match.reviews||[]}}}}
-  officialTab=['overview','hours','attendance','schedule','profile'].includes(oldTab)?oldTab:'overview';officialYear=oldYear||'all';officialSeason=oldSeason||'all';const valid=officialData.seasons||[];if(officialYear!=='all'&&!valid.some(s=>yearOf(s)===officialYear))officialYear='all';if(officialSeason!=='all'&&!valid.some(s=>s.id===officialSeason&&(officialYear==='all'||yearOf(s)===officialYear)))officialSeason='all';h77LiveRecords='Live · refreshes every 3 seconds';if(!quiet||signature!==JSON.stringify(officialData)){const y=window.scrollY;renderOfficial();if(quiet)window.scrollTo(0,y)}else h77LiveText();
+  officialTab=['overview','hours','attendance','schedule','profile'].includes(oldTab)?oldTab:'overview';officialYear=oldYear||'all';officialSeason=oldSeason||'all';const valid=officialData.seasons||[];if(officialYear!=='all'&&!valid.some(s=>yearOf(s)===officialYear))officialYear='all';if(officialSeason!=='all'&&!valid.some(s=>s.id===officialSeason&&(officialYear==='all'||yearOf(s)===officialYear)))officialSeason='all';h77LiveRecords='';if(!quiet||signature!==JSON.stringify(officialData)){const y=window.scrollY;renderOfficial();if(quiet)window.scrollTo(0,y)}else h77LiveText();
  }catch(err){if(e===epoch){if(quiet){h77LiveRecords='Live updates paused · retrying';h77LiveText()}else app().textContent='Unable to load your records. Contact an Executive.'}}finally{if(e===epoch)h73OfficialLoading=false}
 };
 function h73AdminRoute(route,se){
@@ -2539,7 +2558,7 @@ function h73Shell(){
   for(const id of ['teams','off','att','ros','hrs']){const t=CFG.tabs.find(t=>t.id===id&&t.on);if(!t)continue;const l={teams:'Teams',off:'Assigned officials',att:'Attendance sheets',ros:'Rosters',hrs:'Hours register'}[id];items.push([id,l,id,()=>h75SeasonRoute(id)])}
   items.push(['approvals','Approvals','accounts',()=>h73AdminRoute('approvals')],['schedule','Schedule','calendar',()=>h73AdminRoute('schedule',h75AdminSeason())],['accounts','Accounts & access','accounts',openAccounts],['announcement','Announcements','notice',()=>openNoticeAdmin(true)],['signin-notice','Sign-in notice','notice',()=>v60NoticeAdmin(true)],['reports','Reports','file',()=>h75SeasonRoute('reports')],['my-profile','My Profile','off',()=>h73AdminRoute('my-profile')],['settings','Settings overview','settings',()=>h769OpenSettings('settings')]);for(const [id,label,icon] of H769_SETTINGS.slice(1))items.push([id,label,icon,()=>h769OpenSettings(id)]);
  }else{
-  for(const [id,l,icon] of [['overview','Overview','home'],['hours','My volunteer hours','hrs'],['attendance','My attendance','att'],['schedule','Schedule','calendar'],['profile','My Profile','directory']])items.push([id,l,icon,()=>h73GoOfficial(id)]);
+  for(const [id,l,icon] of [['overview','Overview','home'],['hours','My Hours & Attendance','hrs'],['schedule','Schedule','calendar'],['profile','My Profile','directory']])items.push([id,l,icon,()=>h73GoOfficial(id)]);
   if(ciCanAccess())items.push(['checkin',CFG.checkinLabel||'Check-in','att',ciOpen]);
  }
  const sig=JSON.stringify([role,designation,active,items.map(x=>x.slice(0,3)),base?.id]);if(nav.dataset.h73Sig!==sig){nav.dataset.h73Sig=sig;nav.replaceChildren(ciEl('div',admin?'Executive workspace':'Officials workspace','h69-group'));for(const [id,label,icon,fn] of items){const b=ciButton(label,()=>{if(!ready||!v4CanNavigate())return;h69SetDrawer(false);if(id!=='checkin'&&id!=='accounts')h73CloseExternal();fn()},'');b.dataset.h73Nav=id;b.replaceChildren();b.insertAdjacentHTML('afterbegin',h72Icon(icon));b.append(ciEl('span',label));if(active===id)b.setAttribute('aria-current','page');nav.append(b)}}
@@ -2641,10 +2660,10 @@ h73Shell=function(){
   const extras=[['ops-programs','Seasons & schedule','calendar','programs'],['ops-roster','Officials directory','directory','roster'],['ops-hours','Hours register','hrs','hours'],['ops-teams','Team directory','teams','teams'],['ops-student_profiles','Students','directory','student_profiles']];
   for(const [id,l,icon,permission] of extras)if(h74Can(permission)){const b=h74AddNav(nav,id,l,icon,()=>h74OpenOps(id),active===id&&!ciDialog?.open);b.dataset.h74Added='1'}
   if(active&&!ciDialog?.open){for(const b of nav.querySelectorAll('button[aria-current]'))if(b.dataset.h73Nav!==active)b.removeAttribute('aria-current')}
-  h74GroupNav(nav,[['My workspace',['overview','hours','attendance']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
+  h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.7.4'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.7.5'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -2671,7 +2690,7 @@ const h74OldCIOpen=ciOpen;ciOpen=function(){h74OldCIOpen();h73Shell()};
 const h74OldClear=clearSession;clearSession=function(){h74OldClear();h74Catalog=null;h74CatalogLoading=false;h74RoleStatus='';h74Ops=null;h74OpsRoute=h74OpsSeason=h74OpsDay=h74OpsQuery=h74RoleStamp='';h74OpsLoading=false;if(h74RoleEdit?.open)h74RoleEdit.close();h74RoleEdit=null;delete document.body.dataset.h74Theme;delete document.body.dataset.h754Layout;delete document.body.dataset.h755Nav;delete document.body.dataset.h755Tone;h755Shared=null;h755LastFetch=0;h755InFlight=false;h755CloseNoticePage()};
 const h74OldHead=h73Head;h73Head=function(...args){const h=h74OldHead(...args),span=h.querySelector('.h72-eyebrow span:last-child');if(span&&ready)span.textContent=h74RoleLabel()+' portal'+(args[3]?' · '+args[3]:'');return h};
 
-const h74OldCommands=v4Commands;v4Commands=function(){if(role!=='official')return h74OldCommands();const items=[['Overview','overview'],['My volunteer hours','hours'],['My attendance','attendance'],['Schedule','schedule'],['My profile','profile']].map(([name,id])=>({name,group:'Personal portal',run:()=>h73GoOfficial(id)}));if(ciCanAccess())items.push({name:'Check-In',group:'Match operations',run:ciOpen});for(const [name,id,cap] of [['Seasons & schedule','ops-programs','programs'],['Officials directory','ops-roster','roster'],['Hours register','ops-hours','hours'],['Team directory','ops-teams','teams']])if(h74Can(cap))items.push({name,group:'Program management',run:()=>h74OpenOps(id)});return items};
+const h74OldCommands=v4Commands;v4Commands=function(){if(role!=='official')return h74OldCommands();const items=[['Overview','overview'],['My Hours & Attendance','hours'],['Schedule','schedule'],['My profile','profile']].map(([name,id])=>({name,group:'Personal portal',run:()=>h73GoOfficial(id)}));if(ciCanAccess())items.push({name:'Check-In',group:'Match operations',run:ciOpen});for(const [name,id,cap] of [['Seasons & schedule','ops-programs','programs'],['Officials directory','ops-roster','roster'],['Hours register','ops-hours','hours'],['Team directory','ops-teams','teams']])if(h74Can(cap))items.push({name,group:'Program management',run:()=>h74OpenOps(id)});return items};
 
 /* 7.5 — scoped role options, season management and calendar editing. */
 const h75Themes={official:'Burnt orange',executive:'Midnight navy',slate:'Slate',teal:'Deep teal',forest:'Forest green',purple:'Royal purple',burgundy:'Burgundy',blue:'Ocean blue',rose:'Deep rose',indigo:'Indigo',charcoal:'Charcoal',myed_family:'MyEd inspired · Student / family green',myed_teacher:'MyEd inspired · Teacher periwinkle',myed_school:'MyEd inspired · School admin blue',myed_district:'MyEd inspired · District maroon / gold'};
@@ -3422,11 +3441,11 @@ const h763AppearanceSettings=h754AppearanceSettings;h754AppearanceSettings=funct
 
 /* 7.6.5 — presentation-only page layouts, per role and account. */
 const h765Pages={
- overview:['Overview','home'],hours:['My volunteer hours','hrs'],attendance:['My attendance','att'],schedule:['Schedule','calendar'],profile:['My Profile','off'],
+ overview:['Overview','home'],hours:['My Hours & Attendance','hrs'],schedule:['Schedule','calendar'],profile:['My Profile','off'],
  checkin:['Match-day check-in','scan-line','checkin'],'ops-programs':['Seasons & schedule','calendar','programs'],'ops-roster':['Officials directory','directory','roster'],'ops-hours':['Hours register','hrs','hours'],'ops-teams':['Team directory','teams','teams'],'ops-student_profiles':['Students','directory','student_profiles']
 };
 const h765Personal=Object.keys(h765Pages).filter(id=>!h765Pages[id][2]);
-const h765Presets={personal:[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','profile']]],checkin:[['My workspace',['overview','hours','attendance','profile']],['Match operations',['checkin']],['Personal records',['schedule']]],executive:[['My workspace',['overview','hours','attendance']],['Personal records',['schedule','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]],minimal:[['My workspace',['overview']]]};
+const h765Presets={personal:[['My workspace',['overview','hours']],['Personal records',['schedule','profile']]],checkin:[['My workspace',['overview','hours','profile']],['Match operations',['checkin']],['Personal records',['schedule']]],executive:[['My workspace',['overview','hours']],['Personal records',['schedule','profile']],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]],minimal:[['My workspace',['overview']]]};
 let h765Member=null,h765MemberWhen=0,h765MemberLoading=false,h765MemberLoaded=false,h765Admin=null,h765AdminBusy=false,h765AdminError='',h765Dialog=null,h765SelectedPreset='personal';
 function h765Preset(key){return (h765Presets[key]||h765Presets.personal).map(([name,ids],i)=>({id:'section_'+i,name,pages:ids.map(id=>({id,label:h765Pages[id][0],icon:h765Pages[id][1]}))}))}
 function h765Normalize(t){
@@ -3970,7 +3989,7 @@ async function h768Poll(force=false){
    if(changed||force){const ok=await h760Load(true);if(ep!==epoch||!h760Active())return;if(ok){h768Revision=String(data.revision);const added=h768SeenCounts?Object.entries(h768Counts).reduce((n,[id,count])=>n+Math.max(0,Number(count)-Number(h768SeenCounts[id]||0)),0):0;h768SeenCounts={...h768Counts};if(had&&added>0)toast(added+' new registration'+(added===1?'':'s')+' received')}}
    else h760Draw();h768LastStatus=h768StatusStamp();
   }
-  h768Live=changed&&(h760Dialog?.open||focused)?'New updates waiting · will refresh when finished':'Live · refreshes every 2 seconds';h768LiveLabel();
+  h768Live=changed&&(h760Dialog?.open||focused)?'New updates waiting · will refresh when finished':'';h768LiveLabel();
  }catch(err){if(ep===epoch&&h760Active()){h768Live='Live updates paused · retrying';h768LiveLabel()}}
  finally{if(ep===epoch)h768Polling=false}
 }
@@ -3990,6 +4009,7 @@ const H769_SETTINGS=[
  ['settings-navigation','Organization & navigation','layers','Arrange sections, rename pages and choose icons.'],
  ['settings-login','Login page','lock','Customize the sign-in screen and preview it live.'],
  ['settings-content','Content & dashboard','layout-dashboard','Customize page titles, descriptions, metric cards and notes.'],
+ ['settings-pages','Page taglines & layouts','layout-dashboard','Customize page descriptions and layouts for each role.'],
  ['settings-match','Match operations','calendar','Calendar, check-in and match types.'],
  ['settings-hours','Hours & attendance','hrs','Hour categories, approval and attendance rules.'],
  ['settings-seasons','Season management','layers','Configure season order and securely remove seasons.'],
@@ -4151,7 +4171,7 @@ function h769SettingsUI(main){
  const pref=main.querySelector('#h73-preferences .h73-setting-grid');if(pref&&H769_PREFS[id]){const panel=h72Panel('Preferences'),grid=ciEl('div',null,'h73-setting-grid');panel.body.classList.add('h73-panel-pad');for(const row of [...pref.children])if(H769_PREFS[id].includes(row.querySelector('[data-k]')?.dataset.k))grid.append(row);panel.body.append(grid);if(grid.children.length)main.append(panel.panel);}
  const save=main.querySelector('[data-x=savecfg]')?.closest('.row');if(save){save.classList.add('h769-settings-save');save.querySelector('[data-x=defcfg]')?.remove();save.hidden=id==='settings'||id==='settings-reports';if(id!=='settings'&&id!=='settings-reports')main.append(save)}
  if(id==='settings'){const grid=ciEl('div',null,'h769-setting-cards');for(const [k,title,icon,note] of H769_SETTINGS.slice(1)){if(h772AdminHidden(k))continue;const b=ciEl('button',null,'h769-setting-card');b.type='button';b.insertAdjacentHTML('beforeend',h72Icon(icon));const words=ciEl('div');words.append(ciEl('h3',title),ciEl('p',note));b.append(words,ciEl('span','›'));b.onclick=()=>h769OpenSettings(k);grid.append(b)}main.append(grid)}
- if(id==='settings-login')h769LoginEditor(main);if(id==='settings-content')h769ContentEditor(main);if(id==='registration-settings')h769RegEditor(main);if(id==='settings-seasons')h769SeasonRemoval(main);if(id==='settings-reports')h773RequestSettings(main);
+ if(id==='settings-login')h769LoginEditor(main);if(id==='settings-content')h769ContentEditor(main);if(id==='registration-settings')h769RegEditor(main);if(id==='settings-seasons')h769SeasonRemoval(main);if(id==='settings-reports')h773RequestSettings(main);if(id==='settings-pages')h775Editor(main);
  if(id!=='settings'&&id!=='settings-reports'&&save)main.append(save);
 }
 let h769NavFolds={settings:false,registration:false},h769NavLast='';
@@ -4261,8 +4281,8 @@ const h77Date=v=>new Date(v).toLocaleString('en-CA',{timeZone:'America/Vancouver
 function h77KindLabel(k){return H77_KINDS.find(x=>x[0]===k)?.[1]||'Volunteer hours report'}
 async function h77RPC(action,payload={}){const {data,error}=await db.rpc('hyacks_v77_reports_access',{p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
 function h77Owner(){return ready&&role==='admin'&&!!h77Admin&&!h77AdminError}
-function h77LiveText(){const el=app().querySelector('#h77-live-records');if(el)el.textContent=h77LiveRecords}
-let h77LiveRecords='Live · refreshes every 3 seconds';
+function h77LiveText(){let el=app().querySelector('#h775-record-error');if(!h77LiveRecords){el?.remove();return}const filters=app().querySelector('.official-main .h73-controls');if(!filters)return;if(!el){el=ciEl('p',null,'mut');el.id='h775-record-error';filters.after(el)}el.textContent=h77LiveRecords}
+let h77LiveRecords='';
 function h77ReportName(kind,scope){return h77KindLabel(kind)+' · '+(scope==='all'?'All-time hours':'Season hours')}
 function h77PDFSave(base64,id,filename){if(typeof base64!=='string'||!base64.startsWith('JVBERi0'))throw Error('Invalid report file');const str=atob(base64),bytes=new Uint8Array(str.length);for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),a=ciEl('a');a.href=url;a.download=h771Filename(filename||('Hyacks-ONE-report-'+id+'.pdf'));a.click();setTimeout(()=>URL.revokeObjectURL(url),15000)}
 async function h77Download(id,b){const ep=epoch;if(b)b.disabled=true;try{const result=await h77RPC('download',{id});if(ep!==epoch||!ready)return;h77PDFSave(result.pdf,result.id,result.filename)}catch(err){if(ep===epoch)toast(err.message||'Could not download the published report')}finally{if(b)b.disabled=false}}
@@ -4441,7 +4461,7 @@ const h77RegDraw=h760Draw;h760Draw=function(...args){const active=document.activ
 const h77PrevRender=render;render=function(){h77PrevRender();if(ready&&role==='admin'&&h73Route==='reports'){h77DrawAdmin();if(!h77Admin&&!h77AdminError)void h77AdminLoad()}};
 const h77PrevPaint=h766Paint;h766Paint=function(...args){h77PrevPaint(...args);if(role==='admin'&&h767Director?.mine&&h766OnProfile()){const r=h766Record(),main=app().querySelector('main');if(main&&r?.officialCount>0&&r.sn&&!r.conflict&&!main.querySelector('[data-h77-report]')){const b=ciButton('Manage published reports',()=>h77AdminOpen(r.sn),'h72-primary');b.dataset.h77Report='1';(main.querySelector('.h73-head-actions')||main.querySelector('.h766-photo-actions')||main.querySelector('.h766-hero'))?.append(b)}}};
 const h77PrevOfficial=renderOfficial;renderOfficial=function(...args){h77PrevOfficial(...args);if(ready&&role==='official'&&!h74OpsRoute&&!ciDialog?.open){h77LiveText();if(['overview','profile'].includes(officialTab))void h77LoadMine()}};
-const h77PrevClear=clearSession;clearSession=function(){h77ReportDialog?.close();h77ReportDialog=null;h77Admin=h77Mine=null;h77AdminBusy=h77MineBusy=h77Publishing=false;h77AdminError=h77MineError='';h77Selected=new Set();h77Seasons=new Set();h77Scope='all';h77Search='';h77Request=null;h77Kind='up_to_date';h77LiveRecords='Live · refreshes every 3 seconds';h771MinePage=h771HistoryPage=0;h771HistoryQuery='';h771HistoryStatus='active';h77PrevClear()};
+const h77PrevClear=clearSession;clearSession=function(){h77ReportDialog?.close();h77ReportDialog=null;h77Admin=h77Mine=null;h77AdminBusy=h77MineBusy=h77Publishing=false;h77AdminError=h77MineError='';h77Selected=new Set();h77Seasons=new Set();h77Scope='all';h77Search='';h77Request=null;h77Kind='up_to_date';h77LiveRecords='';h771MinePage=h771HistoryPage=0;h771HistoryQuery='';h771HistoryStatus='active';h77PrevClear()};
 function h77Poll(){if(!ready||document.hidden)return;if(role==='official'){if(!h74OpsRoute&&!ciDialog?.open&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))void h755OldLoadOfficial(true);void h77LoadMine()}else if(role==='admin'&&h73Route==='reports'&&!h77ReportDialog?.open)void h77AdminLoad()}
 setInterval(h77Poll,3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)h77Poll()});
@@ -4499,7 +4519,7 @@ function h772RoleNavEditor(root,org){
  const valid=()=>ready&&role==='admin'&&ep===epoch&&root.isConnected&&!root.closest('[hidden]'),isAdmin=()=>roleId==='admin',current=()=>data?.roles?.find(r=>r.id===roleId);
  root.append(ciEl('h3','Customize navigation by role'),ciEl('p','Choose a role, arrange its sections and pages, and set page visibility. Navigation never grants permissions.','mut'),ciField('Customize role',picker),visibleList,arrangement,actions,status);visibleList.append(ciEl('summary','Page visibility'),panel);actions.append(saveBtn,resetBtn);
  saveBtn.disabled=resetBtn.disabled=picker.disabled=true;
- function choose(id){roleId=id;h772EditorRole=id;local={...(data?.policies?.[id]?.visibility||{})};const saved=data?.policies?.[id]?.layout_order;draft=saved?h773NormalizeOrder(saved):null;layoutDirty=false;dirty=false;collapsed.clear();org.hidden=!isAdmin();visibleList.open=false;draw()}
+ function choose(id){roleId=id;h772EditorRole=id;local=isAdmin()?{...(data?.policies?.[id]?.visibility||{})}:h775Visibility(data?.policies?.[id]?.visibility,current()?.layout);const saved=data?.policies?.[id]?.layout_order;draft=saved?h773NormalizeOrder(saved):null;layoutDirty=false;dirty=false;collapsed.clear();org.hidden=!isAdmin();visibleList.open=false;draw()}
  function change(){dirty=true;saveBtn.disabled=false}
  function groups(){return (draft||(draft=h773CreateOrder(current()?.layout))).groups}
  function touch(){layoutDirty=true;change();draw()}
@@ -4554,7 +4574,7 @@ function h772RoleNavEditor(root,org){
  async function saveRole(){if(busy||!dirty||!valid())return;busy=true;picker.disabled=true;saveBtn.disabled=true;status.textContent='Saving role navigation…';
   // A visibility-only edit preserves the existing layout override, if any.
   const order=isAdmin()||layoutDirty==='clear'?null:layoutDirty?(draft?h773NormalizeOrder(draft):null):(data.policies?.[roleId]?.layout_order||null);for(const input of root.querySelectorAll('input,select,button'))input.disabled=true;
-  try{const result=await h772NavRPC('save',{role:roleId,visibility:local,layout_order:order,expected_updated_at:data.policies?.[roleId]?.updated_at||null});if(!valid())return;data=result;local={...(data.policies?.[roleId]?.visibility||{})};draft=data.policies?.[roleId]?.layout_order?h773NormalizeOrder(data.policies[roleId].layout_order):null;dirty=false;layoutDirty=false;if(isAdmin()){h772AdminPolicy={...local};h73Shell()}status.textContent='Saved role navigation.';toast('Role navigation saved')}catch(err){if(valid())status.textContent=err.message||'Unable to save.'}finally{if(valid()){busy=false;picker.disabled=false;draw()}}}
+  try{const result=await h772NavRPC('save',{role:roleId,visibility:isAdmin()?local:h775WriteVisibility(local),layout_order:order,expected_updated_at:data.policies?.[roleId]?.updated_at||null});if(!valid())return;data=result;local=isAdmin()?{...(data.policies?.[roleId]?.visibility||{})}:h775Visibility(data.policies?.[roleId]?.visibility,current()?.layout);draft=data.policies?.[roleId]?.layout_order?h773NormalizeOrder(data.policies[roleId].layout_order):null;dirty=false;layoutDirty=false;if(isAdmin()){h772AdminPolicy={...local};h73Shell()}status.textContent='Saved role navigation.';toast('Role navigation saved')}catch(err){if(valid())status.textContent=err.message||'Unable to save.'}finally{if(valid()){busy=false;picker.disabled=false;draw()}}}
  queueMicrotask(()=>{if(valid())void load()})
 }
 
@@ -4661,6 +4681,173 @@ function h773RequestSettings(main){
 }
 const h773OldClear=clearSession;clearSession=function(){h773Naming={title:'',filename:''};h773DirectorYear=h773DirectorSeason='all';h773DirectorMine=null;h773DirectorError=h773DirectorKey='';h773DirectorWhen=0;h773DirectorBusy=false;h773AdminCollapsed.clear();h773OldClear()};
 setInterval(()=>{if(ready&&role==='admin'&&h73Route==='my-profile')void h773LoadDirectorReports()},3000);
+
+/* 7.7.5: one personal hours/attendance page and administrator-managed page presentation. */
+function h775Canonical(id){return id==='attendance'?'hours':id}
+function h775MergeGroups(layout){
+ if(!layout||!Array.isArray(layout.groups))return layout;
+ const hasHours=layout.groups.some(g=>Array.isArray(g.pages)&&g.pages.some(p=>p?.id==='hours')),used=new Set();
+ const groups=layout.groups.map(g=>({...g,pages:(Array.isArray(g.pages)?g.pages:[]).flatMap(p=>{
+  if(!p||typeof p.id!=='string')return [];
+  if(p.id==='attendance'&&hasHours)return [];
+  const id=h775Canonical(p.id);if(used.has(id))return [];used.add(id);
+  return [{...p,id,label:id==='hours'&&['my attendance','my volunteer hours','my hours'].includes(String(p.label||'').toLowerCase())?'My Hours & Attendance':p.label}];
+ })})).filter(g=>g.pages.length||!g.standalone);
+ return {...layout,groups,home:h775Canonical(layout.home)};
+}
+function h775Visibility(raw,template){
+ const v={...(raw||{})},ids=template?.h775LegacyPages||template?.groups?.flatMap(g=>g.pages.map(p=>p.id));
+ if(v.attendance===true||v.hours===true)v.hours=true;
+ else if(v.hours===false&&v.attendance===undefined&&(!ids||ids.includes('attendance')))v.hours=true;
+ else if(v.attendance===false&&v.hours===undefined&&ids?.includes('attendance')&&!ids.includes('hours'))v.hours=false;
+ delete v.attendance;return v;
+}
+function h775WriteVisibility(v){return Object.hasOwn(v,'hours')?{...v,attendance:v.hours}:{...v}}
+const h775OldNormalize=h765Normalize;
+h765Normalize=function(t){const norm=h775OldNormalize(h775MergeGroups(t));if(norm&&t)norm.h775LegacyPages=t.groups.flatMap(g=>(g.pages||[]).map(p=>p.id));return norm};
+const h775OldOrder=h773NormalizeOrder;
+h773NormalizeOrder=function(t){return h775OldOrder(h775MergeGroups(t))};
+const h775OldEffective=h772EffectiveLayout;
+h772EffectiveLayout=function(t,p){return h775OldEffective(h775MergeGroups(t),p?{...p,visibility:h775Visibility(p.visibility,t),layout_order:h775MergeGroups(p.layout_order)}:p)};
+const h775OldVisible=h765Visible;
+h765Visible=function(id){return h775OldVisible(h775Canonical(id))};
+const h775OldGo=h73GoOfficial;
+h73GoOfficial=function(id){return h775OldGo(h775Canonical(id))};
+
+/* Every role uses the same safe, declarative presentation fields, never permissions. */
+const H775_ADMIN=[
+ ['overview','Overview','Combined records across all seasons.'],['directory','Students','Browse players and officials across every intramural season, linked by student number.'],
+ ['student-profile','Student record','Linked intramural record, across school years.'],['seasons','Seasons & programs','Manage sports, school years and season lifecycle.'],
+ ['off','Assigned officials','Search individual records and review season membership.'],['teams','Teams',''],['att','Attendance sheets',''],['ros','Rosters',''],
+ ['hrs','Hours register','Enter daily attendance, review totals and award additional hours.'],['reports','Reports','Publish volunteer hours statements and private documents to verified officials.'],
+ ['checkin','Attendance office / Check-in',''],['schedule','Schedule','Add, edit or delete match days. Drag events on the calendar to reschedule.'],['approvals','Approvals','Review submissions before they become recorded hours.'],
+ ['accounts','Accounts & access',''],['roles','Roles & permissions','Define access for executives and check-in agents. Administrators retain exclusive control of accounts, roles and security settings.'],
+ ['announcement','Announcements',''],['signin-notice','Sign-in notice',''],['my-profile','My Profile','Your linked official record.'],
+ ['registrations','Registration forms','Create and manage public sign-up forms.'],['registration-review','Submissions & team builder','Review applications and build season rosters.'],
+ ['registration-settings','Registration settings','Customize the public registration experience.'],...H769_SETTINGS.map(([id,name,icon,note])=>[id,name,note])
+];
+const H775_MEMBER=[
+ ['overview','Overview','Your attendance, service hours and memberships.'],['hours','My Hours & Attendance','Your volunteer hours, attendance and bonus hours, organized by season.'],
+ ['schedule','Schedule','Browse match days for your linked seasons.'],['profile','My Profile','Your linked official record.'],
+ ['checkin','Match-day check-in',''],['ops-programs','Seasons & schedule','Authorized records across all seasons.'],['ops-roster','Officials directory','Authorized records across all seasons.'],
+ ['ops-hours','Hours register','Authorized records across all seasons.'],['ops-teams','Team directory','Authorized records across all seasons.'],
+ ['ops-student_profiles','Students','Browse authorized student profiles. Editing depends on your role.'],['student-profile','Student record','Linked intramural record, across school years.']
+];
+const H775_LAYOUTS=[['','Follow default'],['standard','Standard layout'],['stack','Stacked panels'],['reverse','Swap left and right panels']];
+const H775_DENSITIES=[['','Follow default'],['standard','Standard spacing'],['compact','Compact spacing'],['comfortable','Comfortable spacing']];
+const H775_METRICS=[['','Follow default'],['auto','Automatic columns'],['2','Two columns'],['1','One column']];
+H772_ADMIN_REQUIRED.add('settings-pages');
+let h775MemberStyles={},h775Fetching=false,h775LastFetch=0,h775RoleSelection='*',h775PageSelection='overview';
+function h775PageKey(){
+ if(!ready)return '';
+ if(ciDialog?.open)return 'checkin';
+ if(role==='admin'){
+  if(accountsPage?.open)return 'accounts';if(h755NoticeRoute)return h755NoticeRoute;
+  if(h73Route)return h73Route;if(S.page==='set')return h769SettingsKey;
+  if(masterPage)return 'directory';if(cur())return S.tab==='hrs'&&h70HoursTabs.get(cur().id)===4?'reports':S.tab;
+  return h72Home==='overview'?'overview':'seasons';
+ }
+ if(role==='official'){if(h74OpsRoute===h766ProfileRoute&&h766Key)return 'student-profile';return h74OpsRoute||h775Canonical(officialTab)}
+ return '';
+}
+function h775Styles(map,rid,page){
+ const a=map?.['*']||{},b=map?.[rid]||{};
+ return {...a['*'],...a[page],...b['*'],...b[page]};
+}
+function h775ActiveStyles(page){
+ const rid=role==='admin'?'admin':h74Role().id;
+ // The RPC projects only the authenticated member's own role and public workspace defaults.
+ return role==='admin'?h775Styles(CFG?.h775PageStyles,rid,page):h775Styles(h775MemberStyles,rid,page);
+}
+function h775ApplyPage(){
+ if(!ready)return;const page=h775PageKey();if(!page)return;
+ const root=page==='checkin'&&ciDialog?.open?ciDialog:page==='accounts'&&accountsPage?.open?accountsPage:h755NoticeRoute&&h755NoticePanel?.open?h755NoticePanel:app().querySelector('main');
+ if(!root)return;
+ const settings=role==='admin'&&S.page==='set'&&!h73Route&&!ciDialog?.open&&!accountsPage?.open&&!h755NoticeRoute;
+ const styles=h775ActiveStyles(page);
+ // Keep Settings editing controls usable and let all other screens use their selected layout.
+ root.dataset.h775Layout=settings?'standard':(['standard','stack','reverse'].includes(styles.layout)?styles.layout:'standard');
+ root.dataset.h775Density=settings?'standard':(['standard','compact','comfortable'].includes(styles.density)?styles.density:'standard');
+ root.dataset.h775Metrics=settings?'auto':(['1','2','auto'].includes(styles.metrics)?styles.metrics:'auto');
+ const head=root.querySelector('.h73-header');
+ let note=head?.querySelector(':scope > div > p');
+ if(!note){
+  // Legacy page headers do not all have descriptions. Add one only when explicitly customized.
+  note=root.querySelector('[data-h775-added-tagline]');
+  if(!note&&styles.taglineMode==='custom'){
+   const title=root.querySelector(':scope > h1,:scope > h2,:scope > .ci-head h2,:scope > .hero h1,:scope > header h1,:scope > header h2');
+   note=ciEl('p',null,'h775-added-tagline mut');note.dataset.h775AddedTagline='1';if(title)title.after(note);else root.prepend(note)
+  }
+ }
+ if(!note)return;
+ if(note.dataset.h775Base===undefined||note.textContent!==note.dataset.h775Last)note.dataset.h775Base=note.textContent;
+ const legacy=!settings&&head&&h769CurrentCopy()[head.dataset.h769Copy];
+ const base=legacy&&Object.hasOwn(legacy,'note')?legacy.note:note.dataset.h775Base;
+ const custom=styles.taglineMode==='custom',hide=styles.taglineMode==='hide';
+ const next=custom?String(styles.tagline||''):base;
+ if(note.textContent!==next)note.textContent=next;
+ note.dataset.h775Last=next;note.hidden=hide||!next;
+}
+async function h775PollStyles(force=false){
+ if(!ready||role!=='official'||document.hidden||h775Fetching||(!force&&Date.now()-h775LastFetch<3500))return;
+ h775Fetching=true;h775LastFetch=Date.now();const ep=epoch;
+ try{const {data,error}=await db.rpc('hyacks_v775_page_presentation');if(!error&&data&&ep===epoch&&role==='official'){h775MemberStyles=data;h775ApplyPage()}}
+ catch{}finally{if(ep===epoch)h775Fetching=false}
+}
+const h775OldApply=h769ApplyCopy;
+h769ApplyCopy=function(){h775OldApply();h775ApplyPage()};
+const h775Render=render;
+render=function(...args){h775Render(...args);h775ApplyPage()};
+const h775Official=renderOfficial;
+renderOfficial=function(...args){officialTab=h775Canonical(officialTab);h775Official(...args);h775ApplyPage();void h775PollStyles()};
+const h775Shell=h73Shell;
+h73Shell=function(...args){h775Shell(...args);h775ApplyPage()};
+h72Shell=h73Shell;
+const h775CiDraw=ciDraw;ciDraw=function(...args){h775CiDraw(...args);h775ApplyPage()};
+const h775Clear=clearSession;clearSession=function(){h775MemberStyles={};h775Fetching=false;h775LastFetch=0;h775RoleSelection='*';h775PageSelection='overview';h775Clear()};
+setInterval(h775PollStyles,4000);
+
+/* Settings editor: select any role or shared defaults, choose a page, preview and save. */
+function h775Editor(main){
+ const p=h72Panel('Page presentation'),b=p.body;b.classList.add('h73-panel-pad');main.append(p.panel);
+ const roles=ciSelect([['*','All roles · shared defaults'],['admin','Administrator / Executive Director']]),pages=ciSelect([]),form=ciEl('div'),status=ciEl('p','Loading custom roles…','mut'),preview=ciEl('div',null,'h775-preview'),ep=epoch;
+ roles.value=['*','admin'].includes(h775RoleSelection)?h775RoleSelection:'*';
+ const fields=ciEl('div',null,'h760-fields');fields.append(ciField('Role',roles),ciField('Page',pages));b.append(ciEl('p','Customize the small description under a page title and how its panels are arranged. Shared defaults apply unless a role has its own override. Use Organization & navigation to change the role’s menu sections, visibility and order.','mut'),fields,status,form,preview,ciButton('Open Organization & navigation',()=>h769OpenSettings('settings-navigation'),'g'));
+ const map=CF.h775PageStyles&&typeof CF.h775PageStyles==='object'?CF.h775PageStyles:(CF.h775PageStyles={});
+ const valid=()=>ready&&role==='admin'&&epoch===ep&&p.panel.isConnected;
+ const list=()=>roles.value==='admin'?H775_ADMIN:roles.value==='*'?[...H775_ADMIN,...H775_MEMBER.filter(x=>!H775_ADMIN.some(y=>y[0]===x[0]))]:H775_MEMBER;
+ const defaultNote=()=>{const entry=list().find(x=>x[0]===pages.value),legacy=CF.h769Copy?.['page:'+entry?.[1]];return legacy&&Object.hasOwn(legacy,'note')?legacy.note:entry?.[2]||''};
+ function drawPages(){
+  const available=[['*','All pages · layout defaults'],...list().map(([id,name])=>[id,name])];pages.replaceChildren(...available.map(([id,label])=>new Option(label,id)));
+  pages.value=available.some(([id])=>id===h775PageSelection)?h775PageSelection:'overview';h775PageSelection=pages.value;draw();
+ }
+ function draw(){
+  form.replaceChildren();const rid=roles.value,key=pages.value,base=map[rid]?.[key]||{},draft={...base};
+  const isAll=key==='*',controls=ciEl('div',null,'h760-fields'),mode=ciSelect([['','Follow defaults'],['custom','Custom tagline'],['hide','Hide tagline']],draft.taglineMode||''),tag=ciEl('textarea');tag.rows=3;tag.maxLength=600;tag.value=draft.tagline||'';tag.placeholder=defaultNote()||'Enter the page description';
+  const tagField=ciField('Tagline / description',tag);tagField.hidden=isAll||mode.value!=='custom';
+  function commit(){
+   if(!map[rid])map[rid]={};
+   const val={};for(const [k,v] of Object.entries(draft))if(v!==''&&v!=null)val[k]=v;
+   if(val.taglineMode!=='custom')delete val.tagline;
+   if(Object.keys(val).length)map[rid][key]=val;else delete map[rid][key];
+   if(!Object.keys(map[rid]).length)delete map[rid];paint();
+  }
+  const label=list().find(x=>x[0]===key)?.[1]||'Page layout';
+  function paint(){
+   const effective=h775Styles(map,rid,key),title=ciEl('h3',label),note=ciEl('p',effective.taglineMode==='custom'?effective.tagline||'':effective.taglineMode==='hide'?'':defaultNote(),'mut'),sample=ciEl('div',null,'h775-preview-grid');
+   preview.replaceChildren(ciEl('small','Layout preview','mut'),title);if(note.textContent&&!isAll)preview.append(note);
+   sample.dataset.layout=effective.layout||'standard';sample.append(ciEl('div','Main content'),ciEl('div','Supporting panels'));preview.append(sample);
+  }
+  if(!isAll){controls.append(ciField('Tagline',mode));form.append(controls,tagField);mode.onchange=()=>{draft.taglineMode=mode.value;tagField.hidden=mode.value!=='custom';if(mode.value==='custom'&&!tag.value)tag.value=defaultNote();draft.tagline=tag.value;commit()};tag.oninput=()=>{draft.tagline=tag.value;commit()}}else form.append(controls);
+  for(const [label,k,opts] of [['Panel arrangement','layout',H775_LAYOUTS],['Spacing','density',H775_DENSITIES],['Metric card columns','metrics',H775_METRICS]]){
+   const select=ciSelect(opts,draft[k]||'');select.onchange=()=>{draft[k]=select.value;commit()};controls.append(ciField(label,select))
+  }
+  form.append(ciEl('p','Panel arrangement changes pages with side-by-side panels. On narrow screens panels remain stacked. No record access changes.','mut'));paint()
+ }
+ roles.onchange=()=>{h775RoleSelection=roles.value;drawPages()};pages.onchange=()=>{h775PageSelection=pages.value;draw()};
+ drawPages();
+ void (async()=>{try{const data=await h772NavRPC('read');if(!valid())return;for(const r of data.roles||[])if(r.id!=='admin'&&r.id!=='*')roles.append(new Option(r.name,r.id));roles.value=[...roles.options].some(o=>o.value===h775RoleSelection)?h775RoleSelection:roles.value;status.textContent='Select Save changes below to publish your settings.';drawPages()}catch(e){if(valid())status.textContent='Could not load custom roles. Shared and administrator settings remain available.'}})();
+}
 
 setInterval(ciRefresh,2000);
 
