@@ -910,7 +910,9 @@ body:not([data-h755-nav=top]) .h771-direct-heading{display:none!important}
 @media(max-width:740px){.h776-editor-grid{grid-template-columns:1fr}.h776-item-list{max-height:280px}}
 
 </style>
-</head>
+<style>.h777-page{display:grid;gap:16px}.h777-split{display:grid;grid-template-columns:minmax(320px,1fr) minmax(370px,1.15fr);gap:16px;align-items:start}.h777-page [hidden]{display:none!important}.h777-page .h73-panel-pad{display:grid;gap:12px}.h777-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h777-date-grid>label:first-child{grid-column:1/-1}.h777-day-list{max-height:330px;overflow:auto;border:1px solid var(--line,#ddd);border-radius:9px;margin:8px 0}.h777-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line,#e5e5e5);cursor:pointer}.h777-choice:last-child{border-bottom:0}.h777-choice input{flex:0 0 auto;width:18px;height:18px;accent-color:var(--h74-action,var(--o))}.h777-choice div{display:grid;gap:3px;flex:1}.h777-choice small,.h777-record-top small{display:block}.h777-preview{background:var(--bg,#f4f4f4);padding:12px;border:1px solid var(--line,#ddd);border-radius:9px;display:grid;gap:5px}.h777-actions,.h777-badges{display:flex;gap:8px;flex-wrap:wrap}.h777-list-bar{display:grid;grid-template-columns:1fr auto;gap:8px}.h777-record{padding:14px 0;border-bottom:1px solid var(--line,#ddd);display:grid;gap:8px}.h777-record:last-child{border-bottom:0}.h777-record p{margin:0}.h777-record-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.h777-reason{font-weight:600}.h777-event{display:grid;padding:7px 0;border-bottom:1px solid var(--line,#ddd);gap:3px}.h777-events-detail summary{cursor:pointer;font-weight:600}.h777-empty{padding:14px;color:var(--mut,#666)}.h777-error{color:#b02a20;font-weight:600}.h777-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.h777-pre-excused{opacity:.65;background:#a6a6a61a!important;border-radius:8px}.h777-pre-excused .ci-buttons button{cursor:not-allowed!important}.h777-pre-excused .ci-person-status{font-weight:700}.h777-pre-label{font-weight:700;color:var(--mut,#646464);font-size:.82rem}.h777-pre-excused .ci-selected{opacity:1!important}
+@media(max-width:900px){.h777-split{grid-template-columns:1fr}.h777-stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}@media(max-width:480px){.h777-list-bar,.h777-date-grid{grid-template-columns:1fr}.h777-record-top{flex-wrap:wrap}}
+</style></head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
 <div id="toast" role="status"></div>
@@ -1498,7 +1500,7 @@ function applyRow(row){const curId=S.cur,tab=S.tab;S={...row.data,cur:curId,tab:
 async function reloadCloud(force=false){if(!force&&ready&&role==='admin'&&S.page==='set'&&CF&&JSON.stringify(CF)!==JSON.stringify(S.cfg))return;if((role==='official'||isSpecialist())||!ready||busy||(!force&&(pending||blocked||app().contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))))return;const e=epoch;const {data,error}=await db.from('app_data').select('data,version').eq('id',1).single();if(e!==epoch||!ready)return;if(error)throw error;if(!force&&(busy||pending||blocked))return;if(force||data.version!==version)applyRow(data)}
 function failCloud(message){blocked=true;status('NOT SAVED: '+message);document.getElementById('retrycloud').hidden=false;document.getElementById('draftcloud').hidden=!pending;}
 function queueSave(){if(!ready||role==='official'||isSpecialist())return;const text=snapshot();if(text===baseline&&!busy&&!pending)return;pending=text;if(blocked){document.getElementById('draftcloud').hidden=false;return}flushCloud()}
-async function flushCloud(){if(busy||blocked||!pending||!ready)return;busy=true;const e=epoch;const text=pending;pending=null;status('Saving…');try{const {data,error}=await db.from('app_data').update({data:JSON.parse(text),version:version+1,updated_at:new Date().toISOString()}).eq('id',1).eq('version',version).select('version').maybeSingle();if(e!==epoch)return;if(error)throw error;if(!data)throw Error('Another editor changed the data or access was denied. Export your draft, then reload.');version=data.version;baseline=text;status('Saved to cloud')}catch(err){if(e!==epoch)return;pending=pending||text;failCloud(err.message||'Connection failed')}finally{if(e===epoch){busy=false;if(pending&&!blocked)flushCloud()}}}
+async function flushCloud(){if(busy||blocked||!pending||!ready)return;busy=true;const e=epoch;const text=pending;pending=null;status('Saving…');try{const {data,error}=await db.from('app_data').update({data:JSON.parse(text),version:version+1,updated_at:new Date().toISOString()}).eq('id',1).eq('version',version).select('version,data').maybeSingle();if(e!==epoch)return;if(error)throw error;if(!data)throw Error('Another editor changed the data or access was denied. Export your draft, then reload.');version=data.version;baseline=text;h777MergeCloud(data.data);status('Saved to cloud')}catch(err){if(e!==epoch)return;pending=pending||text;failCloud(err.message||'Connection failed')}finally{if(e===epoch){busy=false;if(pending&&!blocked)flushCloud()}}}
 async function start(session){clearSession();if(!session){loginScreen();return}const e=epoch;user=session.user;app().textContent='Checking account…';try{const lockCheck=await db.rpc('hyacks_official_locked');if(lockCheck.data===true){await db.auth.signOut();clearSession();loginScreen();showAccountLock();return;}const {data:m,error}=await db.from('members').select('role,designation').eq('user_id',user.id).maybeSingle();if(e!==epoch)return;if(error||!m||!['admin','official'].includes(m.role))throw Error('This account is not approved. Contact your executive.');if(m.role!=='admin'){const maintenance=await v61Maintenance();if(e!==epoch)return;if(maintenance.enabled)throw Error('Member sign-in is temporarily unavailable during maintenance.');}role=m.role;designation=m.designation||'';setBar();ready=true;if(isSpecialist()){await refreshNotice();await specialistLoad();channel=db.channel('specialist-notices').on('postgres_changes',{event:'UPDATE',schema:'public',table:'announcements',filter:'id=eq.1'},refreshNotice).subscribe();return;}if(role==='official'){await loadOfficial();await refreshNotice();channel=db.channel('official-notices').on('postgres_changes',{event:'UPDATE',schema:'public',table:'announcements',filter:'id=eq.1'},refreshNotice).subscribe();return;}await refreshNotice();if(e!==epoch)return;await reloadCloud(true);if(e!==epoch)return;channel=db.channel('hyacks-data').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_data',filter:'id=eq.1'},()=>reloadCloud().catch(err=>status('Sync unavailable: '+err.message))).on('postgres_changes',{event:'UPDATE',schema:'public',table:'announcements',filter:'id=eq.1'},()=>refreshNotice()).subscribe(state=>{if(state==='SUBSCRIBED')refreshNotice()})}catch(err){if(e!==epoch)return;await db.auth.signOut();clearSession();loginScreen(err.message)}}
 setInterval(async()=>{if(!ready||role!=='official')return;const e=epoch;try{const {data,error}=await db.rpc('hyacks_v63_member_allowed');if(e!==epoch||!ready)return;if(!error&&data===false){await db.auth.signOut();if(e===epoch){clearSession();loginScreen('Member access is temporarily unavailable.')}}}catch{}},5000);
 window.addEventListener('beforeunload',e=>{if(ready&&(busy||pending||blocked||h753HasDraft())){e.preventDefault();e.returnValue=''}});
@@ -1665,7 +1667,7 @@ function ciDraw(){const root=ciMain();if(!root||!ciDialog.open)return;const prep
  const summary=ciEl('div',null,'ci-metrics');summary.setAttribute('aria-live','polite');for(const [l,n] of [['Here',rows.filter(p=>['P','L','L-E'].includes(marks[p.key])).length],['Absent',rows.filter(p=>['A','A-E'].includes(marks[p.key])).length],['Unmarked',rows.filter(p=>!marks[p.key]).length]]){const x=ciEl('div',null,'ci-card');x.append(ciEl('b',String(n)),ciEl('span',l));summary.append(x)}root.append(summary);
  const editable=admin?['open','locked','review'].includes(s.phase):s.phase==='open'&&!s.submitted;
  const sections=[];
- function person(p){const row=ciEl('div',null,'ci-person ci-fast-person'),label=ciEl('div',null,'ci-person-label'),status=marks[p.key]||'';row.dataset.mark=status;row.dataset.search=[p.name,p.student_number,p.grade,p.team,p.court].filter(Boolean).join(' ').toLowerCase();label.append(ciEl('b',p.name),ciEl('small','Student # '+(p.student_number||'Not available')+' · '+v66GradeLabel(p.grade)));const statuses={P:'Present',L:'Late','L-E':'Late excused',A:'Absent','A-E':'Absent excused'};label.append(ciEl('span',statuses[status]||'Not marked','ci-person-status'));row.append(label);const opts=p.kind==='players'?[['P','✓ Here'],['A','Absent'],['','Clear']]:[['P','P'],['L','L'],['L-E','L-E'],['A','A'],['A-E','A-E'],['','Clear']];const controls=ciEl('div',null,'ci-buttons');for(const [v,l] of opts){const b=ciButton(l,()=>ciCall('mark',{key:p.key,value:v}),v&&status===v?'ci-selected':'g');b.dataset.value=v;b.dataset.focusKey=p.key+'|'+v;b.disabled=!editable;b.setAttribute('aria-label',p.name+': '+(statuses[v]||'Clear attendance'));b.setAttribute('aria-pressed',String(!!v&&status===v));controls.append(b)}row.append(controls);return row}
+ function person(p){const row=ciEl('div',null,'ci-person ci-fast-person'),label=ciEl('div',null,'ci-person-label'),status=marks[p.key]||'';row.dataset.mark=status;row.dataset.search=[p.name,p.student_number,p.grade,p.team,p.court].filter(Boolean).join(' ').toLowerCase();label.append(ciEl('b',p.name),ciEl('small','Student # '+(p.student_number||'Not available')+' · '+v66GradeLabel(p.grade)));const statuses={P:'Present',L:'Late','L-E':'Late excused',A:'Absent','A-E':'Absent excused'};label.append(ciEl('span',statuses[status]||'Not marked','ci-person-status'));row.append(label);const preExcused=Array.isArray(s.pre_excused)&&s.pre_excused.includes(p.key);if(preExcused){row.classList.add('h777-pre-excused');label.querySelector('.ci-person-status').textContent='A-E · Pre-excused';label.append(ciEl('small','Protected advance absence','h777-pre-label'))}const opts=p.kind==='players'?[['P','✓ Here'],['A','Absent'],['','Clear']]:[['P','P'],['L','L'],['L-E','L-E'],['A','A'],['A-E','A-E'],['','Clear']];const controls=ciEl('div',null,'ci-buttons');for(const [v,l] of opts){const b=ciButton(l,()=>ciCall('mark',{key:p.key,value:v}),v&&status===v?'ci-selected':'g');b.dataset.value=v;b.dataset.focusKey=p.key+'|'+v;b.disabled=!editable||preExcused;if(preExcused)b.title='Advance excused absence — locked';b.setAttribute('aria-label',p.name+': '+(statuses[v]||'Clear attendance'));b.setAttribute('aria-pressed',String(!!v&&status===v));controls.append(b)}row.append(controls);return row}
  function heading(block,name,people){const h=ciEl('div',null,'ci-team-heading');h.append(ciEl('h4',name),ciEl('span',people.filter(p=>marks[p.key]).length+' / '+people.length+' marked'));block.append(h);if(!people.length)block.append(h776Text("t_f30fdb4fdc6be1",'p','No players on this roster.','mut'));for(const p of v68Sort(people,v68CheckSort))block.append(person(p))}
  const courtIds=[...new Set(rows.filter(p=>p.kind==='players').map(p=>String(p.court)))];if(admin||['checkin_players','checkin_both'].includes(s.designation)){for(const c of s.schedule||[]){const id=String(c.court);if(admin||courtIds.includes(id)) {if(!courtIds.includes(id))courtIds.push(id)}}}courtIds.sort((a,b)=>Number(a)-Number(b));
  for(const id of courtIds){const people=rows.filter(p=>p.kind==='players'&&String(p.court)===id),schedule=(s.schedule||[]).find(c=>String(c.court)===id),teamNames=schedule?.teams||[...new Set(people.map(p=>p.team))],block=ciEl('section',null,'ci-card ci-court-card');block.id='ci-court-'+id;const head=ciEl('header',null,'ci-court-title');head.append(ciEl('span','COURT '+id,'ci-kicker'),ciEl('h3',teamNames.join(' vs ')),ciEl('small',people.filter(p=>marks[p.key]).length+' / '+people.length+' marked'));block.append(head);for(const name of teamNames)heading(block,name,people.filter(p=>p.team===name));sections.push([block,'Court '+id]);}
@@ -2567,7 +2569,7 @@ function h73Shell(){
  const base=admin?(se||h72Season()):null;
  const items=[];
  if(admin){
-  items.push(['overview','Overview','home',h72ShowOverview],['directory','Students','directory',()=>{h73CloseExternal();h73Route='';masterOpen()}],['seasons','Seasons & programs','layers',h72ShowSeasons],['registrations','Registration forms','file',h760Open],['registration-review','Submissions & team builder','directory',()=>h769OpenReg('registration-review')],['registration-settings','Registration settings','settings',()=>h769OpenSettings('registration-settings')],['checkin','Attendance office / Check-in','att',ciOpen]);
+  items.push(['overview','Overview','home',h72ShowOverview],['directory','Students','directory',()=>{h73CloseExternal();h73Route='';masterOpen()}],['seasons','Seasons & programs','layers',h72ShowSeasons],['registrations','Registration forms','file',h760Open],['registration-review','Submissions & team builder','directory',()=>h769OpenReg('registration-review')],['registration-settings','Registration settings','settings',()=>h769OpenSettings('registration-settings')],['checkin','Attendance office / Check-in','att',ciOpen],['pre-excused','Advance excused absences','calendar',h777Open]);
   for(const id of ['teams','off','att','ros','hrs']){const t=CFG.tabs.find(t=>t.id===id&&t.on);if(!t)continue;const l={teams:'Teams',off:'Assigned officials',att:'Attendance sheets',ros:'Rosters',hrs:'Hours register'}[id];items.push([id,l,id,()=>h75SeasonRoute(id)])}
   items.push(['approvals','Approvals','accounts',()=>h73AdminRoute('approvals')],['schedule','Schedule','calendar',()=>h73AdminRoute('schedule',h75AdminSeason())],['accounts','Accounts & access','accounts',openAccounts],['announcement','Announcements','notice',()=>openNoticeAdmin(true)],['signin-notice','Sign-in notice','notice',()=>v60NoticeAdmin(true)],['reports','Reports','file',()=>h75SeasonRoute('reports')],['my-profile','My Profile','off',()=>h73AdminRoute('my-profile')],['settings','Settings overview','settings',()=>h769OpenSettings('settings')]);for(const [id,label,icon] of H769_SETTINGS.slice(1))items.push([id,label,icon,()=>h769OpenSettings(id)]);
  }else{
@@ -2676,7 +2678,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match operations',['checkin']],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.7.6'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.7.7'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -4980,6 +4982,187 @@ function h776InlineEditor(root,rid,page){
  }
  search.oninput=()=>{h776EditorSearch=search.value;listPaint();detailPaint()};scope.onchange=()=>{h776EditorScope=scope.value;listPaint();detailPaint()};
  listPaint();detailPaint();
+}
+
+/* 7.7.7 — Advance excused absences (administrator controlled). */
+const H777_ATT_IDS=['pre-excused','att','hrs','checkin','approvals'];
+h763PageNames['pre-excused']='Advance excused absences';
+h763DefaultIcons['pre-excused']='calendar';
+H775_ADMIN.push(['pre-excused','Advance excused absences','Plan absences and automatically mark eligible scheduled attendance as A-E.']);
+const h777OrgBefore=h763Org;
+h763Org=function(c){
+ const groups=h777OrgBefore(c);
+ // One-time layout migration. Once saved, preserve the administrator's edits.
+ if(Array.isArray(c?.h763Org)&&c.h763Org.some(g=>g.pages?.some(p=>p.id==='pre-excused')))return groups;
+ const items=new Map(groups.flatMap(g=>g.pages.map(p=>[p.id,p])));
+ const first=groups.findIndex(g=>g.pages.some(p=>H777_ATT_IDS.includes(p.id)));
+ const order=groups.flatMap(g=>g.pages.map(p=>p.id)).filter(id=>H777_ATT_IDS.includes(id)&&id!=='pre-excused');
+ for(const g of groups)g.pages=g.pages.filter(p=>!H777_ATT_IDS.includes(p.id));
+ const page=id=>({...items.get(id),id,label:items.get(id)?.label||h763PageNames[id],icon:items.get(id)?.icon||h763DefaultIcons[id],asSection:false});
+ groups.splice(Math.max(0,first),0,{id:'h777_attendance',name:'Attendance',pages:['pre-excused',...new Set([...order,...H777_ATT_IDS.filter(id=>id!=='pre-excused')])].map(page)});
+ return groups.filter(g=>g.pages.length||!g.standalone&&!/^group[0-3]$/.test(g.id));
+};
+let h777AbsData=null,h777Busy=false,h777Loading=false,h777Error='',h777LastPoll=0,h777Draft=null,h777ReasonText=null,h777ListQ='',h777ListFilter='all';
+function h777NewDraft(){
+ return {id:'',updated_at:null,student_number:'',mode:'events',season_id:'',starts_on:today(),ends_on:today(),events:[],reason:'',other:''};
+}
+function h777Open(){
+ if(!ready||role!=='admin'||!v4CanNavigate())return;
+ h777Draft ||= h777NewDraft();h73AdminRoute('pre-excused');void h777Read(true);
+}
+function h777People(){
+ return masterEntries().filter(r=>r.sn&&!r.conflict&&r.refs.some(x=>!x.se.arch)).sort((a,b)=>String(a.p.l||dn(a.p)).localeCompare(String(b.p.l||dn(b.p)))||dn(a.p).localeCompare(dn(b.p)));
+}
+function h777Days(sn,includeHistorical=false){
+ const out=[];
+ for(const se of S.seasons||[]){
+  if(se.arch&&!includeHistorical)continue;
+  const people=(se.officials||[]).filter(p=>String(p.s||'').trim()===sn);
+  if(people.length!==1)continue;
+  for(const d of se.hr?.days||[])if(includeHistorical||d.status==='Scheduled')out.push({se,d,p:people[0],key:JSON.stringify([se.id,d.id])});
+ }
+ return out.sort((a,b)=>String(a.d.date).localeCompare(String(b.d.date))||String(a.d.name).localeCompare(String(b.d.name)));
+}
+function h777Matches(rule,item){
+ if(rule.mode==='dates')return (!rule.season_id||rule.season_id===item.se.id)&&String(item.d.date)>=rule.starts_on&&String(item.d.date)<=rule.ends_on;
+ return (rule.events||[]).some(e=>e.season===item.se.id&&e.day===item.d.id);
+}
+function h777Conflict(item){
+ const d=item.d,id=item.p.id;
+ const live=typeof ciState!=='undefined'&&ciState.season===item.se.id&&ciState.day===d.id&&['locked','open','review'].includes(ciState.phase)?(ciState.rows||[]).find(p=>p.kind==='officials'&&String(p.student_number||'').trim()===String(item.p.s||'').trim()):null;const liveMark=live?ciState.marks?.[live.key]:'';return !Object.hasOwn(d.h777Excused||{},id)&&((d.att?.[id]&&!['A-E',''].includes(d.att[id]))||Object.hasOwn(d.hourOverrides||{},id)||!!liveMark&&!['A-E',''].includes(liveMark));
+}
+function h777RuleStatus(rule){
+ const hits=h777Days(rule.student_number,true).filter(item=>h777Matches(rule,item));
+ const scheduled=hits.filter(x=>x.d.status==='Scheduled'&&!x.se.arch),locked=scheduled.filter(x=>Object.hasOwn(x.d.h777Excused||{},x.p.id));
+ return {hits,scheduled,locked,conflicts:scheduled.filter(h777Conflict)};
+}
+async function h777RPC(action,payload={}){
+ const {data,error}=await db.rpc('hyacks_v777_absences',{p_action:action,p_payload:payload});if(error)throw Error(error.message);return data;
+}
+function h777Pane(){return ready&&role==='admin'&&h73Route==='pre-excused'?app().querySelector('[data-h777-page]'):null}
+async function h777Read(force=false){
+ if(!ready||role!=='admin'||h73Route!=='pre-excused'||h777Loading||h777Busy||(!force&&(document.hidden||Date.now()-h777LastPoll<4500)))return;
+ h777Loading=true;h777LastPoll=Date.now();const ep=epoch;
+ try{
+  const data=await h777RPC('read');if(ep!==epoch||role!=='admin')return;
+  const first=!h777AbsData,changed=JSON.stringify(h777AbsData)!==JSON.stringify(data)||!!h777Error;
+  h777AbsData=data;h777Error='';
+  if(changed&&h777Pane()){if(first)h777Draw();else h777PaintList(h777Pane())}
+ }catch(e){if(ep===epoch){h777Error=e.message||'Unable to load absences';if(h777Pane())h777PaintList(h777Pane())}}finally{if(ep===epoch)h777Loading=false}
+}
+async function h777Save(action,payload){
+ if(h777Busy||!ready||role!=='admin')return;
+ if(action!=='reasons'&&(busy||pending||blocked)){toast('Save or resolve pending workspace changes first.');return}
+ const ep=epoch;h777Busy=true;const panel=h777Pane();panel?.setAttribute('aria-busy','true');
+ const buttons=[...(panel?.querySelectorAll('button:not(:disabled)')||[])];buttons.forEach(b=>b.disabled=true);
+ try{
+  const data=await h777RPC(action,{...payload,version});
+  if(ep!==epoch||role!=='admin')return;
+  h777AbsData=data;h777Error='';
+  if(action==='save')h777Draft=h777NewDraft();
+  if(action==='remove'&&h777Draft?.id===payload.id)h777Draft=h777NewDraft();
+  if(action==='reasons')h777ReasonText=null;
+  if(action!=='reasons'){await reloadCloud(true);await ciRefresh()}
+  if(h777Pane())h777Draw();
+  toast(action==='remove'?'Advance absence removed':action==='reasons'?'Absence reasons saved':'Advance absence saved');
+ }catch(e){if(ep===epoch){h777Error=e.message||'Unable to save';toast(h777Error);if(h777Pane())h777PaintList(h777Pane())}}
+ finally{if(ep===epoch){h777Busy=false;panel?.removeAttribute('aria-busy');buttons.forEach(b=>b.disabled=false)}}
+}
+function h777Edit(rule){
+ const reasons=h777AbsData?.reasons||[];h777Draft={...rule,season_id:rule.season_id||'',starts_on:rule.starts_on||today(),ends_on:rule.ends_on||today(),events:[...(rule.events||[])],reason:reasons.includes(rule.reason)?rule.reason:'Other',other:reasons.includes(rule.reason)?'':rule.reason};h777Draw();h777Pane()?.querySelector('[data-h777-form]')?.scrollIntoView({block:'start'});
+}
+function h777PaintList(root){
+ const list=root.querySelector('[data-h777-list]'),status=root.querySelector('[data-h777-status]'),stats=root.querySelector('[data-h777-stats]');if(!list||!status||!stats)return;
+ status.replaceChildren();
+ if(h777Error){status.append(ciEl('p',h777Error,'h777-error'),ciButton('Retry',()=>h777Read(true)));}else if(!h777AbsData)status.append(ciEl('p','Loading advance absence records…','mut'));
+ const rules=h777AbsData?.rules||[],people=new Map(h777People().map(r=>[String(r.sn),dn(r.p)]));
+ const rows=rules.map(r=>({r,info:h777RuleStatus(r),name:people.get(r.student_number)||'Official · '+r.student_number}));
+ const active=rows.filter(x=>x.info.scheduled.length||x.r.mode==='dates'&&x.r.ends_on>=today()).length;
+ const locks=new Set(rows.flatMap(x=>x.info.locked.map(y=>JSON.stringify([y.se.id,y.d.id,y.p.id]))));
+ stats.replaceChildren(h72Metric('Planned absences',String(active),'Scheduled or ongoing','calendar'),h72Metric('Pre-excused entries',String(locks.size),'Protected A-E marks','att'),h72Metric('Saved rules',String(rules.length),'Date ranges and selected events','layers'));
+ const q=h777ListQ.trim().toLowerCase();const filtered=rows.filter(x=>(h777ListFilter==='all'||(h777ListFilter==='active'?(x.info.scheduled.length||x.r.mode==='dates'&&x.r.ends_on>=today()):(!x.info.scheduled.length&&!(x.r.mode==='dates'&&x.r.ends_on>=today()))))&&(!q||[x.name,x.r.student_number,x.r.reason].join(' ').toLowerCase().includes(q)));
+ list.replaceChildren();
+ if(!h777AbsData)return;
+ if(!filtered.length){list.append(ciEl('p',rules.length?'No matching absences.':'No advance excuses yet. Create one using the form.','h777-empty'));return}
+ for(const {r,info,name} of filtered){
+  const entry=ciEl('article',null,'h777-record'),top=ciEl('div',null,'h777-record-top'),person=ciEl('div'),actions=ciEl('div',null,'h777-actions');
+  person.append(ciEl('strong',name),ciEl('small','Student # '+r.student_number,'mut'));
+  actions.append(ciButton('Edit',()=>h777Edit(r)),ciButton('Remove',()=>{if(confirm('Remove this advance excuse? Future automatic A-E marks will be restored to their previous state if no other excuse applies. Completed attendance will not change.'))void h777Save('remove',{id:r.id,updated_at:r.updated_at})},'g ci-delete'));
+  top.append(person,actions);entry.append(top,ciEl('p',r.reason,'h777-reason'));
+  if(r.mode==='dates'){const scope=S.seasons.find(s=>s.id===r.season_id);entry.append(ciEl('p',r.starts_on+' – '+r.ends_on+' · '+(scope?h75SeasonLabel(scope):r.season_id?'Unavailable season':'All linked seasons'),'mut'))}
+  else entry.append(ciEl('p',r.events.length+' selected match day'+(r.events.length===1?'':'s'),'mut'));
+  const badges=ciEl('div',null,'h777-badges');badges.append(ciEl('span',info.locked.length+' protected','h72-tag green'),ciEl('span',info.hits.filter(x=>x.d.status==='Completed').length+' completed','h72-tag'));if(info.conflicts.length)badges.append(ciEl('span',info.conflicts.length+' existing marks retained','h72-tag'));entry.append(badges);
+  if(info.hits.length){const detail=ciEl('details',null,'h777-events-detail');detail.append(ciEl('summary','Matched events ('+info.hits.length+')'));for(const x of info.hits){const line=ciEl('div',null,'h777-event');line.append(ciEl('span',x.d.name+' · '+x.d.date),ciEl('small',h75SeasonLabel(x.se)+' · '+(x.d.status==='Completed'?'Completed':Object.hasOwn(x.d.h777Excused||{},x.p.id)?'A-E · Protected':h777Conflict(x)?'Existing record retained':x.d.status),'mut'));detail.append(line)}entry.append(detail)}
+  list.append(entry)
+ }
+}
+function h777Draw(){
+ if(!ready||role!=='admin'||h73Route!=='pre-excused')return;const main=app().querySelector('main');if(!main)return;
+ h777Draft ||= h777NewDraft();const draft=h777Draft;document.body.classList.add('h73-modern-page');
+ const root=ciEl('div',null,'h777-page');root.dataset.h777Page='1';const head=h73Head('Advance excused absences','Plan an official’s absence in advance. Matching scheduled events will be marked A-E and protected in live check-in.',[h73Button('Refresh',()=>h777Read(true))],'');
+ const stats=ciEl('div',null,'h72-metrics h777-stats');stats.dataset.h777Stats='1';const status=ciEl('div');status.dataset.h777Status='1';
+ const split=ciEl('div',null,'h777-split'),form=h72Panel(draft.id?'Edit advance excuse':'New advance excuse'),records=h72Panel('Advance absence records'),reasonPanel=h72Panel('Absence reasons');
+ form.panel.dataset.h777Form='1';form.body.classList.add('h73-panel-pad');records.body.classList.add('h73-panel-pad');reasonPanel.body.classList.add('h73-panel-pad');
+ const official=ciSelect([['','Select official'],...h777People().map(r=>[String(r.sn),dn(r.p)+' · '+r.sn])],draft.student_number);
+ if(draft.student_number&&!official.value){official.add(new Option('Unavailable official · '+draft.student_number,draft.student_number));official.value=draft.student_number}
+ const search=ciEl('input');search.type='search';search.placeholder='Search name or student number…';const allOptions=[...official.options].map(o=>[o.value,o.textContent]);
+ search.oninput=()=>{const current=official.value,q=search.value.trim().toLowerCase();official.replaceChildren(...allOptions.filter(([id,t])=>!id||id===current||t.toLowerCase().includes(q)).map(([id,t])=>new Option(t,id)));official.value=current};
+ const mode=ciSelect([['events','Specific match days / events'],['dates','Date or date range']],draft.mode),scope=ciSelect([['','All linked seasons'],...(S.seasons||[]).filter(se=>!se.arch).map(se=>[se.id,h75SeasonLabel(se)])],draft.season_id);
+ const startDate=ciEl('input');startDate.type='date';startDate.value=draft.starts_on;const endDate=ciEl('input');endDate.type='date';endDate.value=draft.ends_on;
+ const choose=ciEl('div',null,'h777-day-list'),preview=ciEl('div',null,'h777-preview'),dates=ciEl('div',null,'h777-date-grid'),eventBox=ciEl('div'),reason=ciSelect([['','Choose a reason'],...(h777AbsData?.reasons||[]).map(r=>[r,r])],draft.reason),other=ciEl('input');other.type='text';other.maxLength=160;other.placeholder='General reason';other.value=draft.other||'';
+ const otherField=ciField('Other reason',other);
+ function update(){
+  dates.hidden=draft.mode!=='dates';eventBox.hidden=draft.mode!=='events';otherField.hidden=draft.reason!=='Other';
+  const matches=h777Days(draft.student_number).filter(x=>h777Matches(draft,x)),conflicts=matches.filter(h777Conflict).length;
+  preview.replaceChildren(ciEl('strong',matches.length+' matching scheduled event'+(matches.length===1?'':'s')),ciEl('small',conflicts?conflicts+' existing attendance or hour override(s) will be retained.':'A-E will be set automatically; no existing completed records change.','mut'));
+  if(draft.mode==='dates')preview.append(ciEl('small','New match days added within the date range are included automatically.','mut'));
+  for(const x of matches.slice(0,7))preview.append(ciEl('small',x.d.date+' · '+x.d.name+' · '+h75SeasonLabel(x.se),'mut'));
+  if(matches.length>7)preview.append(ciEl('small','And '+(matches.length-7)+' more…','mut'));
+ }
+ function paintDays(){
+  choose.replaceChildren();const days=h777Days(draft.student_number);if(!days.length){choose.append(ciEl('p',draft.student_number?'No scheduled match days for this official.':'Select an official first.','mut'));update();return}
+  for(const item of days){const row=ciEl('label',null,'h777-choice'),check=ciEl('input');check.type='checkbox';check.checked=draft.events.some(e=>e.season===item.se.id&&e.day===item.d.id);check.onchange=()=>{draft.events=draft.events.filter(e=>e.season!==item.se.id||e.day!==item.d.id);if(check.checked)draft.events.push({season:item.se.id,day:item.d.id});update()};const detail=ciEl('div');detail.append(ciEl('strong',item.d.name+' · '+item.d.date),ciEl('small',h75SeasonLabel(item.se),'mut'));row.append(check,detail);if(h777Conflict(item))row.append(ciEl('span','Existing mark','h72-tag'));choose.append(row)}
+  update()
+ }
+ official.onchange=()=>{draft.student_number=official.value;draft.events=[];paintDays()};mode.onchange=()=>{draft.mode=mode.value;update()};scope.onchange=()=>{draft.season_id=scope.value;update()};startDate.oninput=()=>{draft.starts_on=startDate.value;if(draft.ends_on<draft.starts_on){draft.ends_on=draft.starts_on;endDate.value=draft.ends_on}update()};endDate.oninput=()=>{draft.ends_on=endDate.value;update()};reason.onchange=()=>{draft.reason=reason.value;update()};other.oninput=()=>draft.other=other.value;
+ dates.append(ciField('Season scope',scope),ciField('From (inclusive)',startDate),ciField('To (inclusive)',endDate));
+ const selectAll=ciButton('Select all scheduled',()=>{draft.events=h777Days(draft.student_number).map(x=>({season:x.se.id,day:x.d.id}));paintDays()}),clear=ciButton('Clear selection',()=>{draft.events=[];paintDays()});eventBox.append(ciEl('div',null,'h777-actions'),choose);eventBox.firstChild.append(selectAll,clear);
+ const save=ciButton(draft.id?'Save excuse changes':'Save advance excuse',()=>{
+  const reasonValue=draft.reason==='Other'?draft.other.trim():draft.reason;
+  if(!draft.student_number||!reasonValue){toast('Choose an official and enter an absence reason.');return}
+  if(draft.mode==='dates'&&(!draft.starts_on||!draft.ends_on||draft.starts_on>draft.ends_on)){toast('Choose a valid date range.');return}
+  if(draft.mode==='events'&&!draft.events.length){toast('Select at least one scheduled event.');return}
+  void h777Save('save',{...draft,reason:reasonValue,events:draft.mode==='events'?draft.events:[],season_id:draft.mode==='dates'?draft.season_id:''});
+ },'h72-primary');
+ const buttons=ciEl('div',null,'h777-actions');buttons.append(save);if(draft.id)buttons.append(ciButton('Cancel edit',()=>{h777Draft=h777NewDraft();h777Draw()}));
+ save.disabled=!h777AbsData;form.body.append(ciField('Find official',search),ciField('Official',official),ciField('Excuse method',mode),dates,eventBox,ciField('Reason for absence',reason),otherField,ciEl('small','Use a general reason, not medical diagnoses or sensitive personal details. Reasons are restricted to administrators.','mut'),preview,buttons);
+ const listSearch=ciEl('input');listSearch.type='search';listSearch.placeholder='Search absences…';listSearch.value=h777ListQ;const filter=ciSelect([['all','All rules'],['active','Upcoming / ongoing'],['history','Past / inactive']],h777ListFilter);const list=ciEl('div');list.dataset.h777List='1';const listBar=ciEl('div',null,'h777-list-bar');listBar.append(listSearch,filter);records.body.append(listBar,list);listSearch.oninput=()=>{h777ListQ=listSearch.value;h777PaintList(root)};filter.onchange=()=>{h777ListFilter=filter.value;h777PaintList(root)};
+ const reasonInput=ciEl('textarea');reasonInput.rows=8;reasonInput.placeholder='One reason per line';reasonInput.value=h777ReasonText??(h777AbsData?.reasons||[]).filter(r=>r!=='Other').join('\n');reasonInput.oninput=()=>h777ReasonText=reasonInput.value;
+ const saveReasons=ciButton('Save reason options',()=>void h777Save('reasons',{reasons:[...new Set(reasonInput.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)),'Other']}),'h72-primary');saveReasons.disabled=!h777AbsData;reasonPanel.body.append(ciEl('p','Edit the choices for future excuses, one per line. Other is always available. Existing saved reasons remain unchanged.','mut'),reasonInput,saveReasons);
+ split.append(form.panel,records.panel);root.append(head,status,stats,split,reasonPanel.panel);main.replaceChildren(root);paintDays();h777PaintList(root);
+ if(!h777AbsData)void h777Read(true)
+}
+const h777Render=render;render=function(...args){h777Render(...args);if(role==='admin'&&h73Route==='pre-excused'){h777Draw();h73Shell();h775ApplyPage()}};
+const h777SeasonPick=h75SelectAdminSeason;h75SelectAdminSeason=function(id){if(h73Route==='pre-excused'){h72Selected=id;h73Shell();return}return h777SeasonPick(id)};
+const h777Clear=clearSession;clearSession=function(){h777AbsData=null;h777Draft=null;h777Busy=h777Loading=false;h777Error='';h777ReasonText=null;h777LastPoll=0;h777ListQ='';h777ListFilter='all';h777Clear()};
+setInterval(h777Read,5000);
+
+// Reconcile server-generated marks after ordinary schedule or roster saves.
+// Do not replace the whole workspace or lose queued edits.
+function h777MergeCloud(server){
+ if(!server||pending||role!=='admin'||!ready)return;
+ let changed=false;
+ for(const se of S.seasons||[]){
+  const remote=server.seasons?.find(x=>x.id===se.id);if(!remote)continue;
+  for(const d of se.hr?.days||[]){
+   const rd=remote.hr?.days?.find(x=>x.id===d.id);if(!rd)continue;
+   const prev=d.h777Excused||{},next=rd.h777Excused||{};
+   const keys=new Set([...Object.keys(prev),...Object.keys(next)]);if(!keys.size)continue;
+   if(JSON.stringify(prev)!==JSON.stringify(next)){changed=true;if(Object.keys(next).length)d.h777Excused=next;else delete d.h777Excused}
+   for(const k of keys){d.att ||= {};if(d.att[k]===rd.att?.[k])continue;changed=true;if(Object.hasOwn(rd.att||{},k))d.att[k]=rd.att[k];else delete d.att[k]}
+  }
+ }
+ if(changed){baseline=snapshot();const ep=epoch;setTimeout(()=>{if(ready&&epoch===ep&&!pending&&!busy&&!blocked&&!document.activeElement?.matches('input,select,textarea'))render()},150)}
 }
 
 setInterval(ciRefresh,2000);
