@@ -155,7 +155,7 @@ async function h768Poll(){
  if(!h768Ready||h768PollBusy||document.hidden||submitting)return;h768PollBusy=true;
  try{const next=await h768Snapshot();if(submitting)return;const changed=h769RegChanged||JSON.stringify(catalog)!==JSON.stringify(next);catalog=next;if(h768Mode==='form'&&selected)h768UpdateAvailability(catalog.find(f=>f.id===selected.id));else if(h768Mode==='list'&&changed)list();h769RegPaint()}catch{}finally{h768PollBusy=false}
 }
-setInterval(h768Poll,4000);
+setInterval(h768Poll,2000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void h768Poll()});
 
 /* 7.6.9 public appearance: only whitelisted presentation values are returned. */
