@@ -1031,6 +1031,36 @@ body.h72-lab[data-h74-theme] .h766-tabs button[aria-current]{color:var(--h783-ac
  color:var(--h783-notice-fg,#fff)!important;
 }
 </style>
+<style id="h7831-original-login">
+/* 7.8.3.1 — Original sign-in appearance; workspace contrast rules remain intact. */
+#app > .login-shell.h769-login[data-layout="split"]{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ min-height:100dvh;gap:0;padding:0;margin:0;
+}
+.h769-login[data-layout="split"] .login-brand{
+ border-radius:0!important;
+}
+.h769-login[data-layout="split"] .login-brand img{
+ width:min(var(--h769-logo,260px),100%)!important;
+}
+.h769-login[data-layout="split"] .login-brand > p:not(.eyebrow){
+ color:color-mix(in srgb,var(--h769-brand-text) 85%,var(--h769-brand))!important;
+}
+.h769-login[data-layout="split"] .login-panel > p.mut{
+ color:color-mix(in srgb,var(--h769-page-text) 68%,var(--h769-page))!important;
+}
+.h769-login[data-layout="split"] .login-panel form :is(input,textarea,select),
+.h769-login[data-layout="split"] .login-panel form button.g{
+ border-width:1.5px!important;
+}
+.h769-login[data-layout="split"] .login-panel .card{gap:10px;padding:20px}
+.h769-login[data-layout="split"] .login-panel #loginmsg{font-weight:800}
+@media(max-width:750px){
+ #app > .login-shell.h769-login[data-layout="split"]{grid-template-columns:minmax(0,1fr)}
+ .h769-login[data-layout="split"] .login-brand img{width:min(var(--h769-logo,260px),150px,100%)!important}
+}
+.h769-login-preview .login-shell[data-layout="split"] .login-brand{border-radius:0!important}
+</style>
 <style id="h783-bulk-style">
 /* 7.8.3 — compact bulk management tools */
 .h783-dialog{width:min(840px,calc(100vw - 24px));max-height:90dvh;overflow:auto;display:grid;gap:11px}
@@ -2848,7 +2878,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match-day Check-in',['checkin'],true,'h778_checkin'],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.8.3'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.8.3.1'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -4266,13 +4296,16 @@ function h769LoginPaint(root,raw,preview=false){
  const shell=root.querySelector('.login-shell');if(!shell)return;const c={...H769_LOGIN,...raw},brand=shell.querySelector('.login-brand'),panel=shell.querySelector('.login-panel'),form=panel.querySelector('form');
  shell.classList.add('h769-login');shell.dataset.layout=['split','centered','reversed'].includes(c.layout)?c.layout:'split';shell.dataset.alignment=c.alignment==='center'?'center':'left';
  for(const [k,v] of Object.entries({brand:c.brandBackground,page:c.pageBackground,card:c.cardBackground,button:c.buttonColor})){const color=h769Colour(v,({brand:H769_LOGIN.brandBackground,page:H769_LOGIN.pageBackground,card:H769_LOGIN.cardBackground,button:H769_LOGIN.buttonColor})[k]);shell.style.setProperty('--h769-'+k,color);shell.style.setProperty('--h769-'+k+'-text',h763ColorText(color))}
- const card=shell.style.getPropertyValue('--h769-card'),fg=h763ColorText(card),field=h763Mix(card,fg,.035);
+ const card=shell.style.getPropertyValue('--h769-card'),classic=shell.dataset.layout==='split',fg=h763ColorText(card),field=classic?card:h763Mix(card,fg,.035);
+ // Preserve the original warm-black text and white inputs for the standard white login.
+ const classicDefault=classic&&card.toLowerCase()==='#ffffff';
+ if(classic&&shell.style.getPropertyValue('--h769-page').toLowerCase()==='#f5f5f3')shell.style.setProperty('--h769-page-text','#1a1918');
  const fieldForeground=h763ColorText(field),button=shell.style.getPropertyValue('--h769-button');
  if(form){
-  const vars={'--card':card,'--bg':card,'--ink':fg,'--mute':h783Readable(h763Mix(card,fg,.65),card),'--line':h783Readable(h763Mix(card,fg,.35),card,3),'--field':field,'--h783-field-ink':fieldForeground,'--h783-placeholder':h783Readable(h763Mix(field,fieldForeground,.65),field),'--h783-field-line':h783Readable(h763Mix(field,fieldForeground,.4),field,3),'--h783-focus':h783Readable(button,card,3),'--h783-login-error':h783Readable('#b42318',card),'--h783-login-hover':h763Mix(card,fg,.08),'--h783-login-scheme':fg==='#ffffff'?'dark':'light'};
+  const vars={'--card':card,'--bg':card,'--ink':classicDefault?'#1a1918':fg,'--mute':h783Readable(h763Mix(card,fg,.65),card),'--line':h783Readable(h763Mix(card,fg,.35),card,3),'--field':field,'--h783-field-ink':fieldForeground,'--h783-placeholder':h783Readable(h763Mix(field,fieldForeground,.65),field),'--h783-field-line':h783Readable(h763Mix(field,fieldForeground,.4),field,3),'--h783-focus':h783Readable(button,card,3),'--h783-login-error':h783Readable('#b42318',card),'--h783-login-hover':h763Mix(card,fg,.08),'--h783-login-scheme':fg==='#ffffff'?'dark':'light'};
   for(const [k,v] of Object.entries(vars))form.style.setProperty(k,v);
  }
- shell.style.setProperty('--h769-width',Math.min(680,Math.max(280,Number(c.formWidth)||440))+'px');shell.style.setProperty('--h769-logo',Math.min(260,Math.max(50,Number(c.logoSize)||150))+'px');shell.style.setProperty('--h769-radius',Math.min(40,Math.max(0,Number(c.radius)||0))+'px');
+ shell.style.setProperty('--h769-width',Math.min(680,Math.max(280,Number(c.formWidth)||H769_LOGIN.formWidth))+'px');shell.style.setProperty('--h769-logo',Math.min(260,Math.max(50,Number(c.logoSize)||H769_LOGIN.logoSize))+'px');shell.style.setProperty('--h769-radius',Math.min(40,Math.max(0,Number(c.radius)||0))+'px');
  h769SetText(brand.querySelector(':scope > .eyebrow'),c.brandEyebrow);h769SetText(brand.querySelector('h1'),c.brandTitle);h769SetText(brand.querySelector(':scope > p:not(.eyebrow)'),c.brandDescription);const tagline=brand.querySelector('p.eyebrow');h769SetText(tagline,c.brandTagline);if(tagline)tagline.hidden=!c.showBrandTagline;
  const logo=brand.querySelector('img');if(logo){logo.hidden=!c.showLogo;logo.src=h769Logo(c.logoData)||LOGO;}
  h769SetText(panel.querySelector(':scope > .eyebrow'),c.portalEyebrow);h769SetText(panel.querySelector('h2'),c.welcome);const notes=[...panel.querySelectorAll(':scope > p.mut')];h769SetText(notes[0],c.instructions);h769SetText(notes[1],c.help);h769SetText(notes[2],c.footer);if(notes[1])notes[1].hidden=!c.showHelp;if(notes[2])notes[2].hidden=!c.showFooter;
@@ -4289,8 +4322,8 @@ function h769LogoEditor(parent,draft,paint){
 function h769LoginEditor(main){
  const p=h72Panel('Login page editor'),layout=ciEl('div',null,'h769-editor-grid'),left=ciEl('div'),right=ciEl('div',null,'h769-preview-holder');p.body.classList.add('h73-panel-pad');p.body.append(layout);layout.append(left,right);
  const draft=CF.h769Login={...H769_LOGIN,...(CF.h769Login||{})};
- const preview=ciEl('div',null,'h769-login-preview');preview.innerHTML='<div class="login-shell"><section class="login-brand"><img alt="Hyacks Intramurals logo"><div class="eyebrow"></div><h1></h1><p></p><p class="eyebrow"></p></section><main class="login-panel"><div class="eyebrow"></div><h2></h2><p class="mut"></p><form class="card"><label class="lbl">Email<input disabled></label><label class="lbl">Password<input type="password" disabled></label><button type="button" disabled></button><button type="submit" disabled></button></form><p class="mut"></p><p class="mut"></p></main></div>';preview.querySelector('img').src=LOGO;const paint=()=>h769LoginPaint(preview,draft,true);right.append(ciEl('h3','Live preview'),preview);
- for(const [title,fields] of [['Brand panel',[['brandEyebrow','Organization line'],['brandTitle','Main title'],['brandDescription','Brand description','textarea'],['brandTagline','Access tagline'],['showBrandTagline','Show access tagline','checkbox'],['showLogo','Show logo','checkbox'],['logoSize','Logo size','number',[50,260]]]],['Sign-in form',[['portalEyebrow','Portal label'],['welcome','Welcome heading'],['instructions','Instructions','textarea'],['emailLabel','Identifier field label'],['emailPlaceholder','Identifier placeholder'],['passwordLabel','Password field label'],['passwordPlaceholder','Password placeholder'],['signIn','Sign-in button'],['showPassword','Show-password button'],['hidePassword','Hide-password button'],['loading','Signing-in label'],['help','Help message','textarea'],['showHelp','Show help','checkbox'],['footer','Footer'],['showFooter','Show footer','checkbox']]],['Layout & colours',[['layout','Layout','select',[['split','Split screen'],['centered','Centered form'],['reversed','Reversed split']]],['alignment','Text alignment','select',[['left','Left'],['center','Center']]],['brandBackground','Brand background','color'],['pageBackground','Page background','color'],['cardBackground','Form background','color'],['buttonColor','Button colour','color'],['formWidth','Maximum form width','number',[280,680]],['radius','Corner radius','number',[0,40]]]]]){
+ const preview=ciEl('div',null,'h769-login-preview');preview.innerHTML='<div class="login-shell"><section class="login-brand"><img alt="Hyacks Intramurals logo"><div class="eyebrow"></div><h1></h1><p></p><p class="eyebrow"></p></section><main class="login-panel"><div class="eyebrow"></div><h2></h2><p class="mut"></p><form class="card"><label class="lbl">Email<input disabled></label><label class="lbl">Password<input type="password" disabled></label><button type="button" class="g" disabled></button><button type="submit" disabled></button></form><p class="mut"></p><p class="mut"></p></main></div>';preview.querySelector('img').src=LOGO;const paint=()=>h769LoginPaint(preview,draft,true);right.append(ciEl('h3','Live preview'),preview);
+ for(const [title,fields] of [['Brand panel',[['brandEyebrow','Organization line'],['brandTitle','Main title'],['brandDescription','Brand description','textarea'],['brandTagline','Access tagline'],['showBrandTagline','Show access tagline','checkbox'],['showLogo','Show logo','checkbox'],['logoSize','Logo size','number',[50,260]]]],['Sign-in form',[['portalEyebrow','Portal label'],['welcome','Welcome heading'],['instructions','Instructions','textarea'],['emailLabel','Identifier field label'],['emailPlaceholder','Identifier placeholder'],['passwordLabel','Password field label'],['passwordPlaceholder','Password placeholder'],['signIn','Sign-in button'],['showPassword','Show-password button'],['hidePassword','Hide-password button'],['loading','Signing-in label'],['help','Help message','textarea'],['showHelp','Show help','checkbox'],['footer','Footer'],['showFooter','Show footer','checkbox']]],['Layout & colours',[['layout','Layout','select',[['split','Original split screen'],['centered','Centered form'],['reversed','Reversed split']]],['alignment','Text alignment','select',[['left','Left'],['center','Center']]],['brandBackground','Brand background','color'],['pageBackground','Page background','color'],['cardBackground','Form background','color'],['buttonColor','Button colour','color'],['formWidth','Maximum form width','number',[280,680]],['radius','Corner radius','number',[0,40]]]]]){
   const details=ciEl('details',null,'h769-editor-section');details.open=title==='Brand panel';details.append(ciEl('summary',title));const g=ciEl('div',null,'h769-fields');for(const [key,label,kind,opts] of fields)h769Field(g,label,key,draft,kind,opts,paint);details.append(g);left.append(details)
  }
  h769LogoEditor(left,draft,paint);left.append(h760Btn('Restore default login design',()=>{if(confirm('Restore all login page presentation settings?')){delete CF.h769Login;render()}}),ciEl('p','These public display settings do not change authentication, lockouts or access rules. Do not include personal information.','mut'));paint();main.append(p.panel)
