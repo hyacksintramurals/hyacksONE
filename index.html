@@ -1031,6 +1031,30 @@ body.h72-lab[data-h74-theme] .h766-tabs button[aria-current]{color:var(--h783-ac
  color:var(--h783-notice-fg,#fff)!important;
 }
 </style>
+<style id="h783-bulk-style">
+/* 7.8.3 — compact bulk management tools */
+.h783-dialog{width:min(840px,calc(100vw - 24px));max-height:90dvh;overflow:auto;display:grid;gap:11px}
+.h783-dialog:not([open]){display:none}
+.h783-dialog h2,.h783-dialog h3,.h783-dialog p{margin:3px 0}
+.h783-dialog textarea{resize:vertical;width:100%;min-height:85px;font-family:inherit}
+.h783-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.h783-targets,.h783-list{border:1px solid var(--line);border-radius:9px;overflow:auto;max-height:310px}
+.h783-target{display:grid;grid-template-columns:minmax(145px,1fr) minmax(130px,1.15fr);gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:11px}
+.h783-target:last-child,.h783-choice:last-child,.h783-review:last-child{border-bottom:0}
+.h783-check,.h783-choice{display:flex;align-items:center;gap:10px;cursor:pointer}
+.h783-choice,.h783-review{border-bottom:1px solid var(--line);padding:10px 13px;min-width:0}
+.h783-choice input,.h783-check input{width:18px!important;height:18px!important;min-height:0!important;flex:0 0 18px}
+.h783-choice small,.h783-review small,.h783-summary small{display:block;overflow-wrap:anywhere}
+.h783-review{display:grid;gap:8px}.h783-review .h783-actions{justify-content:space-between}
+.h783-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:7px;margin:10px 0}
+.h783-summary>div{border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:10px}
+.h783-summary strong{font-size:21px}.h783-summary small{color:var(--mute);font-size:11px}
+.h783-issues{border:1px solid var(--line);border-radius:8px;padding:10px;max-height:220px;overflow:auto}
+.h783-issues p{font-size:12px;color:var(--mute);margin:5px 0}
+.h783-team-tools{margin-bottom:14px}
+.h783-player-selection .h783-selection-body{display:grid;gap:10px;padding:12px 0 0}
+@media(max-width:580px){.h783-target{grid-template-columns:1fr}.h783-dialog{padding:14px}.h783-actions>button{flex:1 1 auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
@@ -1100,7 +1124,7 @@ function att(se){
  <label class="lbl">Courts<select data-d="n"${D.type=='Finals'?' disabled':''}>${[1,2,3,4,5,6].map(n=>`<option${n==D.courts.length?' selected':''}>${n}</option>`).join('')}</select></label></div>
  ${D.courts.map((c,i)=>`<div class="court"><h3><i>${i+1}</i>${D.type=='Finals'?'Feature Court':esc(cn(i))}</h3><div class="row"><select data-c="${i}.0" aria-label="Court ${i+1} team 1">${opt(c[0])}</select><span class="vs">vs</span><select data-c="${i}.1" aria-label="Court ${i+1} team 2">${opt(c[1])}</select></div></div>`).join('')}
  <button class="go" data-act="gen">Generate attendance PDF</button>
- <p style="color:var(--mute);font-size:14px">Sheets list up to 10 players per team, with each player’s name, grade and student number from the roster.</p>
+ <p style="color:var(--mute);font-size:14px">Sheets list up to 10 selected players per team. Manage PDF selection in All Players.</p>
  <h2>Past Match Days</h2>
  ${se.records.length?`<div class="list">${[...se.records].reverse().map(r=>`<div class="item"><div><b>Match Day ${esc(r.md)} - ${esc(r.type||'Regular Season')}</b><small>${fmt(r.date)}: ${r.courts.map(c=>c.map(id=>(se.teams.find(t=>t.id===id)||{name:'TBD'}).name).join(' vs ')).map(esc).join(' | ')}</small></div><div class="row"><button data-act="redo" data-id="${r.id}">Download PDF</button><button class="g" data-act="delrec" data-id="${r.id}">Delete</button></div></div>`).join('')}</div>`:`<div class="empty">Generated sheets are saved here so you can download them again.</div>`}`;
 }
@@ -1109,7 +1133,7 @@ function offs(se){
  if(!O||O.sid!==se.id)O={sid:se.id,date:today(),md:Math.max(se.records.length,se.orecords.length)+1,lead:'',type:'Regular Season'};
  const id='off';
  return `<h2 style="margin-top:0">Officials</h2>
- <p style="color:var(--mute);font-size:14px;margin:0 0 12px">View season officials and generate attendance sheets. Manage roster membership and sheet selections in the Students directory.</p>
+ <p style="color:var(--mute);font-size:14px;margin:0 0 12px">View season officials and generate attendance sheets. Manage roster membership and sheet selections in All Officials.</p>
  <article class="card official-directory-card">
  <div class="directory-heading"><div><b>Official directory</b><p class="mut" data-h776-copy="t_abf3851d50f69a">Open a profile to view or edit details. Sheet selection is managed in the main directory.</p></div><span>${se.officials.length} officials</span></div>
  <div class="official-directory">${osort(se,se.officials).map((p,i)=>`<div class="official-entry" data-directory-entry><button type="button" class="official-profile-link" data-profile="${esc(p.id)}">${avh(se,p,42)}<span><b>${esc(dn(p)||'New official')}</b><small>Student # ${esc(p.s||'Not assigned')}</small></span><span aria-hidden="true" class="profile-chevron">›</span></button></div>`).join('')}</div>
@@ -1506,7 +1530,7 @@ async function mkpdf(se,r){
  const d=new window.jspdf.jsPDF({unit:'pt',format:'letter'});
  const O=PC(),K=[24,24,24],G=[115,115,115],W=612,M=36,CW=(W-2*M-14)/2,WH=[255,255,255];
  const T=(s,x,y,z,st,c,o)=>{d.setFont('helvetica',st||'normal');d.setFontSize(z);d.setTextColor(...(c||K));d.text(String(s==null?'':s),x,y,o)};
- const tm=id=>se.teams.find(t=>t.id===id);
+ const tm=id=>r.h783Players&&Object.hasOwn(r.h783Players,id)?r.h783Players[id]:se.teams.find(t=>t.id===id);
  const rows=Math.min(10,Math.max(8,...r.courts.flat().map(id=>tm(id)?tm(id).players.length:0)));
  const rh=rows>8?12:14,bh=24+16+13+rows*rh+10,pages=Math.ceil(r.courts.length/3);
  for(let p=0;p<pages;p++){
@@ -1575,14 +1599,14 @@ document.addEventListener('click',async e=>{
  else if(a=='genro'){try{await mkro(se,R)}catch(err){toast('Could not build the PDF')}}
  else if(a=='oredo'){try{await mkoff(se,se.orecords.find(r=>r.id===id))}catch(err){toast('Could not build the PDF')}}
  else if(a=='odelrec'){se.orecords=se.orecords.filter(r=>r.id!==id);save();render()}
- else if(a=='selall'){toast('Manage sheet selection in the Students directory')}
- else if(a=='genoff'){if(!se.officials.some(p=>!p.h))return toast('Select at least one official in the Students directory');const r={id:uid(),date:O.date||today(),md:O.md,lead:O.lead,type:O.type,list:se.officials.filter(p=>!p.h).map(p=>({n:p.n,g:p.g,s:p.s}))};se.orecords.push(r);O.md=Number(O.md)+1;save();render();try{await mkoff(se,r)}catch(err){toast('Could not build the PDF')}}
- else if(a=='addp'){if(id==='off')return toast('Manage officials in the Students directory');P(se,id).push({n:'',f:'',l:'',g:'',s:''});save();render();const ins=[...document.querySelectorAll('[data-f=pf]')].filter(i=>i.dataset.id===id);if(ins.length)ins[ins.length-1].focus();if(id==='off')openOfficialProfile(se.officials.at(-1).id)}
- else if(a=='delp'){if(id==='off')return toast('Manage officials in the Students directory');P(se,id).splice(+b.dataset.i,1);save();render()}
- else if(a=='paste'){if(id==='off')return toast('Manage officials in the Students directory');const ps=$('#pa-'+id).value.split('\n').map(l=>l.split(/\t|,/).map(s=>s.trim())).filter(c=>c[0]).map(c=>/^\d{1,2}$/.test(c[1]||'')?(()=>{const q=spl(c[0]);return{n:c[0],f:q.f,l:q.l,g:c[1]||'',s:c[2]||'',e:c[3]||'',ph:c[4]||''}})():{n:(c[0]+' '+(c[1]||'')).trim(),f:c[0],l:c[1]||'',g:c[2]||'',s:c[3]||'',e:c[4]||'',ph:c[5]||''});if(!ps.length)return toast('Paste at least one player');P(se,id).push(...ps);save();render();toast(ps.length+' players added')}
+ else if(a=='selall'){toast('Manage sheet selection in All Officials')}
+ else if(a=='genoff'){if(!se.officials.some(p=>!p.h))return toast('Select at least one official in All Officials');const r={id:uid(),date:O.date||today(),md:O.md,lead:O.lead,type:O.type,list:se.officials.filter(p=>!p.h).map(p=>({n:p.n,g:p.g,s:p.s}))};se.orecords.push(r);O.md=Number(O.md)+1;save();render();try{await mkoff(se,r)}catch(err){toast('Could not build the PDF')}}
+ else if(a=='addp'){if(id==='off')return toast('Manage officials in All Officials');P(se,id).push({n:'',f:'',l:'',g:'',s:''});save();render();const ins=[...document.querySelectorAll('[data-f=pf]')].filter(i=>i.dataset.id===id);if(ins.length)ins[ins.length-1].focus();if(id==='off')openOfficialProfile(se.officials.at(-1).id)}
+ else if(a=='delp'){if(id==='off')return toast('Manage officials in All Officials');P(se,id).splice(+b.dataset.i,1);save();render()}
+ else if(a=='paste'){if(id==='off')return toast('Manage officials in All Officials');const t=se.teams.find(x=>x.id===id);if(t)h783BulkOpen('player',{season:se.id,team:t.name,raw:$('#pa-'+id)?.value||'',legacy:true})}
  else if(a=='gen'){
   if(!D.courts.some(c=>c[0]||c[1]))return toast('Pick teams for at least one court');
-  const r={id:uid(),date:D.date||today(),md:D.md,lead:D.lead,type:D.type,courts:D.courts.map(c=>[...c])};
+  const r={id:uid(),date:D.date||today(),md:D.md,lead:D.lead,type:D.type,courts:D.courts.map(c=>[...c]),h783Players:h783PdfSnapshot(se,D.courts)};
   se.records.push(r);D.md=Number(D.md)+1;save();render();
   try{await mkpdf(se,r)}catch(err){toast('Could not build the PDF')}
  }
@@ -1888,7 +1912,7 @@ function masterOpen(){if(role!=='admin'||!ready)return;h73Route='';h72Selected='
 let h762StudentRole='all',h762StudentSort='last',h762StudentDialog=null,h762ShowSelection=false;
 function h762StudentName(p){let n=nf(p||{});if(!String(n.f||'').trim()&&!String(n.l||'').trim()&&(p?.n||p?.name))n=spl(String(p.n||p.name));return {f:String(n.f||'').trim(),l:String(n.l||'').trim()}}
 function h762Name(p,lastFirst=false){const {f,l}=h762StudentName(p);return (lastFirst&&l&&f?l+', '+f:[f,l].filter(Boolean).join(' '))||'Unnamed student'}
-function h762StudentEntries(seasons,officials){
+function h762StudentEntries(seasons,officials,storedPlayers={}){
  const map=new Map(),clean=v=>String(v??'').trim();
  function get(sn,fallback){sn=clean(sn);const key=sn?'s:'+sn:'unlinked:'+fallback;if(!map.has(key))map.set(key,{key,sn,refs:[],sources:[],officialEntries:[]});return map.get(key)}
  for(const [i,e] of (officials||[]).entries()){
@@ -1901,11 +1925,15 @@ function h762StudentEntries(seasons,officials){
    if(!p||!((p.s??'')!==''||h762Name(p)!=='Unnamed student'))continue;
    const r=get(p.s,'p:'+si+':'+ti+':'+pi);r.refs.push({kind:'player',se,p,team});r.sources.push({p,se,priority:0});
  }
+ for(const [sn,p] of Object.entries(storedPlayers||{})){
+  if(!h783ValidNumber(h783Num(sn))||!p||typeof p!=='object')continue;
+  const r=get(sn,'stored-player:'+sn);r.storedPlayer=p;r.sources.push({p,se:null,year:Number(p.referenceYear)||-1,priority:2});
+ }
  for(const r of map.values()){
   const year=s=>s.se?(masterYear(s.se)??-1):(s.year??-1);
   r.sources.sort((a,b)=>year(b)-year(a)||b.priority-a.priority);
   r.p=r.sources.find(x=>h762Name(x.p)!=='Unnamed student')?.p||r.sources[0]?.p||{};
-  r.official=r.officialEntries.length>0;r.player=r.refs.some(x=>x.kind==='player');r.type=r.official&&r.player?'both':r.official?'official':'player';
+  r.official=r.officialEntries.length>0;r.player=!!r.storedPlayer||r.refs.some(x=>x.kind==='player');r.type=r.official&&r.player?'both':r.official?'official':'player';
   r.seasons=[...new Map(r.refs.map(x=>[String(x.se.id),x.se])).values()].sort((a,b)=>(masterYear(b)??-1)-(masterYear(a)??-1)||String(a.sport).localeCompare(String(b.sport)));
   r.officialCount=new Set(r.refs.filter(x=>x.kind==='official').map(x=>String(x.se.id))).size;
   r.playerCount=new Set(r.refs.filter(x=>x.kind==='player').map(x=>String(x.se.id))).size;
@@ -1913,7 +1941,7 @@ function h762StudentEntries(seasons,officials){
   for(const {p} of r.sources){const n=h762Name(p),key=n.toLocaleLowerCase().replace(/\s+/g,' ');if(n!=='Unnamed student'&&!names.has(key))names.set(key,n)}
   r.names=[...names.values()];const playerRefs=r.refs.filter(x=>x.kind==='player');
   r.conflict=names.size>1||r.officialEntries.length>1||r.officialEntries.some(e=>e.conflict)||new Set(playerRefs.map(x=>String(x.se.id))).size!==playerRefs.length;
-  r.latestGrade=r.refs.slice().sort((a,b)=>(masterYear(b.se)??-1)-(masterYear(a.se)??-1)).find(x=>String(x.p.g??'').trim())?.p.g||r.officialEntries[0]?.stored?.referenceGrade||'';
+  r.latestGrade=r.refs.slice().sort((a,b)=>(masterYear(b.se)??-1)-(masterYear(a.se)??-1)).find(x=>String(x.p.g??'').trim())?.p.g||r.officialEntries[0]?.stored?.referenceGrade||r.storedPlayer?.referenceGrade||'';
   r.search=[r.sn,...r.names,...r.refs.map(x=>x.team?.name||'')].join(' ').toLocaleLowerCase();
  }
  return [...map.values()];
@@ -1950,10 +1978,10 @@ function masterDraw(main){
  const nav=ciEl('nav',null,'master-nav');nav.setAttribute('aria-label','All seasons navigation');const seasons=ciButton('All seasons',()=>{masterPage=false;render()}),students=ciButton('Students',masterOpen);(masterPage?students:seasons).setAttribute('aria-current','page');nav.append(seasons,students);if(!masterPage){main.prepend(nav);return}
  // Only administrators receive this aggregate; no public endpoint, export or persisted copy.
  main.replaceChildren();if(role!=='admin'||!ready)return;
- const full=h762StudentEntries(S.seasons,masterEntries()),all=full.filter(r=>h781DirectoryMode==='players-directory'?r.player:h781DirectoryMode==='officials-directory'?r.official:true),metrics=ciEl('div',null,'h762-metrics');
+ const full=h762StudentEntries(S.seasons,masterEntries(),S.masterPlayers),all=full.filter(r=>h781DirectoryMode==='players-directory'?r.player:h781DirectoryMode==='officials-directory'?r.official:true),metrics=ciEl('div',null,'h762-metrics');
  metrics.append(h72Metric('All students',all.length,'Directory records','directory'),h72Metric('Players',all.filter(r=>r.player).length,'Includes dual-role students','teams'),h72Metric('Officials',all.filter(r=>r.official).length,'Includes dual-role students','att'),h72Metric('Both roles',all.filter(r=>r.type==='both').length,'Players and officials','layers'));main.append(metrics);
- const tools=h72Panel('Official management'),actions=ciEl('div',null,'h762-row-actions');actions.append(ciButton('Add official',()=>masterEdit(null),'h72-primary'),ciButton('Mass add officials',v66Bulk,'g'),ciButton('Mass assign officials',v67MassAssign,'g'),ciButton('Review duplicate records',h755ReviewDuplicates,'g'),ciButton('Attendance PDF selection',()=>{const box=main.querySelector('.h762-selection');if(box){box.open=true;box.scrollIntoView({block:'start'})}},'g'));tools.body.append(actions);if(h781DirectoryMode!=='players-directory')main.append(tools.panel);
- const panel=h72Panel(h781DirectoryMode==='players-directory'?'Players':h781DirectoryMode==='officials-directory'?'All officials':'Student directory'),controls=ciEl('div',null,'h762-controls'),search=ciEl('input');search.type='search';search.placeholder='Search name, student number or team…';search.value=masterQuery;search.setAttribute('aria-label','Search students');
+ if(h781DirectoryMode==='officials-directory')main.append(h783BulkPanel(main,'official'));
+ const panel=h72Panel(h781DirectoryMode==='players-directory'?'All Players':h781DirectoryMode==='officials-directory'?'All Officials':'Student directory'),controls=ciEl('div',null,'h762-controls'),search=ciEl('input');search.type='search';search.placeholder='Search name, student number or team…';search.value=masterQuery;search.setAttribute('aria-label','Search students');
  const filter=ciSelect([['all','All students'],['official','Officials (including both)'],['player','Players (including both)'],['official-only','Officials only'],['player-only','Players only'],['both','Player & official'],['review','Needs identity review']],h781DirectoryMode==='directory'?h762StudentRole:'all');
  if(h781DirectoryMode!=='directory'){filter.value='all';filter.disabled=true;}
  const sort=ciSelect([['last','Last name A–Z'],['first','First name A–Z'],['number','Student number'],['seasons','Most seasons']],h762StudentSort);
@@ -1968,7 +1996,7 @@ function masterDraw(main){
  search.oninput=draw;filter.onchange=sort.onchange=draw;pick.onchange=()=>{h72Selected=pick.value;const top=bar().querySelector('.h72-season-picker');if(top)top.value=pick.value;draw()};draw();
 }
 
-function masterEdit(entry,preset={}){if(role!=='admin'||!ready)return;if(entry&&(!entry.sn||entry.conflict)){h755RepairDialog(entry);return}if(busy||pending||blocked){toast('Wait for cloud saving to finish before editing.');return}const ver=version,ep=epoch;const dlg=ciEl('dialog',null,'master-dialog');masterDialog=dlg;dlg.setAttribute('aria-labelledby','master-title');const h=ciEl('h2',entry?dn(entry.p):'Add official');h.id='master-title';dlg.append(h,ciEl('p','Keeping an assignment preserves its records. Removing an assignment deletes that official’s records in that season after confirmation.','mut'));const form=ciEl('form'),fields=ciEl('div',null,'master-fields');const p=entry?.p||preset,inputs={};for(const [key,label,type] of [['f','First name','text'],['l','Last name','text'],['s','Student number','text'],['e','Email','email'],['ph','Phone','tel']]){const x=ciEl('input');x.type=type;x.value=key==='s'?(entry?.sn||preset.s||''):(p[key]||'');if(['f','l','s'].includes(key))x.required=true;if(key==='s'&&entry)x.readOnly=true;inputs[key]=x;fields.append(ciField(label,x))}form.append(fields);const current=entry?.refs.find(x=>masterYear(x.se)!=null&&/^(9|10|11|12)$/.test(String(x.p.g||'')));const reference=ciEl('select');const years=[...new Set(S.seasons.map(masterYear).filter(y=>y!=null))].sort((a,b)=>b-a);for(const y of years)reference.append(new Option(y+'–'+(y+1),String(y)));const grade=ciEl('select');grade.append(new Option('Not specified',''));for(let i=9;i<=12;i++)grade.append(new Option('Grade '+i,String(i)));if(current){reference.value=String(masterYear(current.se));grade.value=String(current.p.g)}else if(entry?.stored?.referenceYear){reference.value=String(entry.stored.referenceYear);grade.value=entry.stored.referenceGrade||''}else if(years.includes(2026))reference.value='2026';const row=ciEl('div',null,'master-fields');row.append(ciField('Grade reference school year',reference),ciField('Grade in reference year',grade));form.append(ciEl('h3','Grade by school year'),h776Text("t_dc63ae08b9e05f",'p','Choose a known grade and school year. Earlier years decrease by one grade each year; later years increase. Before Grade 9: Not Applicable. After Grade 12: Graduated. Unrecognized school years remain unspecified.','mut'),row);const recalc=ciEl('input');recalc.type='checkbox';const rl=ciEl('label');rl.style.display='flex';rl.style.gap='8px';recalc.style.width='22px';rl.append(recalc,document.createTextNode('Also update grades in existing assigned seasons'));form.append(rl,ciEl('h3','Season assignments'),ciEl('p','Assign or edit an official’s role independently for each season. This does not change their account access.','mut'));const list=ciEl('div'),checks=[],roleChoices=ciEl('datalist');roleChoices.id='h771-master-role-options';for(const name of [...new Set(['Official','Referee','Scorekeeper','Court assistant','Check-in Agent','Executive Director',...S.seasons.flatMap(se=>se.officials.map(p=>p.role)).filter(Boolean)])].sort()){const option=ciEl('option');option.value=name;roleChoices.append(option)}form.append(roleChoices);for(const se of [...S.seasons].sort((a,b)=>(masterYear(b)??-1)-(masterYear(a)??-1)||String(a.sport).localeCompare(String(b.sport)))){const old=entry?.refs.find(x=>x.se.id===se.id)?.p;const x=ciEl('input');x.type='checkbox';x.checked=!!old;const active=ciState?.season_id===se.id||ciState?.season===se.id;const protectedRow=!!old&&active&&['open','locked','review'].includes(ciState?.phase);x.disabled=protectedRow;const line=ciEl('div',null,'master-assignment h771-master-assignment'),txt=ciEl('label'),membership=ciEl('span',se.sport+' · '+se.name+(se.arch?' (Completed)':''));txt.append(x,membership);if(protectedRow)membership.append(ciEl('small','Finish or discard the active check-in before unassigning.'));const g=ciEl('strong'),assignment=ciEl('input');assignment.type='text';assignment.maxLength=60;assignment.value=old?.role||'';assignment.placeholder='Not assigned';assignment.setAttribute('list',roleChoices.id);assignment.disabled=!x.checked;assignment.setAttribute('aria-label','Assignment for '+se.sport+' '+se.name);x.addEventListener('change',()=>{assignment.disabled=!x.checked});line.append(txt,ciField('Season role / assignment',assignment),g);list.append(line);checks.push({se,old,x,g,assignment})}if(!checks.length)list.append(h776Text("t_d9b435364d2065",'p','Create a season on All Seasons to assign this official.','mut'));form.append(list);const err=ciEl('p');err.setAttribute('role','alert');const foot=ciEl('div',null,'row'),submit=ciEl('button','Save official & assignments');submit.type='submit';foot.append(submit,ciButton('Cancel',()=>dlg.close()));if(entry){const del=ciButton('Delete official',()=>{if(!ready||role!=='admin'||ep!==epoch||version!==ver||busy||pending||blocked){err.textContent='Workspace changed or is saving. Reopen this profile.';return}if(entry.refs.some(({se})=>v65Active(se))){err.textContent='Finish or discard the active check-in first.';return}if(!v65Confirm(dn(entry.p),entry.refs.map(({se})=>se),true))return;for(const {se,p} of entry.refs)v65Remove(se,p);if(S.masterOfficials)delete S.masterOfficials[entry.sn];save();dlg.close();render();toast('Official deletion queued for cloud saving');},'g');del.style.color='#b91c1c';foot.append(del)}form.append(err,foot);dlg.append(form);function showGrades(){for(const {se,old,g} of checks){const computed=masterGrade(grade.value,reference.value?Number(reference.value):null,masterYear(se));g.textContent=old&&!recalc.checked?v66GradeLabel(old.g):(computed?v66GradeLabel(computed):old?.g?v66GradeLabel(old.g)+' (kept)':'Grade not set')}}grade.onchange=reference.onchange=recalc.onchange=showGrades;showGrades();form.onsubmit=e=>{e.preventDefault();if(!ready||role!=='admin'||ep!==epoch||version!==ver||busy||pending||blocked){err.textContent='Workspace changed or is saving. Close and reopen this profile before making changes.';return}const sn=inputs.s.value.trim();if(!sn||!inputs.f.value.trim()||!inputs.l.value.trim()){err.textContent='Full name and student number are required.';return}if(!entry&&masterEntries().some(r=>r.sn===sn)){err.textContent='This student number already exists. Open that official instead.';return}const profile=Object.fromEntries(Object.entries(inputs).map(([k,x])=>[k,x.value.trim()]));fixn(profile);const yr=reference.value?Number(reference.value):null;const photo=entry?.refs.map(x=>x.se.photos?.[x.p.id]).find(Boolean);const removed=checks.filter(({old,x})=>old&&!x.checked);if(removed.length){if(!v65Confirm(dn(entry.p),removed.map(({se})=>se),false))return;}else if(!confirm('Save these profile and season assignment changes?'))return;for(const {se,old,x,assignment} of checks){const live=S.seasons.find(z=>z.id===se.id);if(!live)continue;const computed=masterGrade(grade.value,yr,masterYear(live));if(x.checked){if(old){const target=live.officials.find(z=>z.id===old.id);Object.assign(target,profile,{role:assignment.value.trim()});if(recalc.checked&&computed!=null)target.g=computed}else{const target={...profile,id:nid(),g:computed||'',role:assignment.value.trim()};live.officials.push(target);if(photo)live.photos[target.id]=photo}}else if(old&&!x.disabled){v65Remove(live,old)}}S.masterOfficials=S.masterOfficials||{};S.masterOfficials[sn]={...profile,referenceYear:yr,referenceGrade:grade.value};save();dlg.dataset.h755SavedNumber=sn;dlg.close();render();toast('Official assignments queued for cloud saving')};dlg.addEventListener('close',()=>{dlg.remove();if(masterDialog===dlg)masterDialog=null},{once:true});document.body.append(dlg);dlg.showModal()}
+function masterEdit(entry,preset={}){if(role!=='admin'||!ready)return;if(entry&&(!entry.sn||entry.conflict)){h755RepairDialog(entry);return}if(busy||pending||blocked){toast('Wait for cloud saving to finish before editing.');return}const ver=version,ep=epoch;const dlg=ciEl('dialog',null,'master-dialog');masterDialog=dlg;dlg.setAttribute('aria-labelledby','master-title');const h=ciEl('h2',entry?dn(entry.p):'Add official');h.id='master-title';dlg.append(h,ciEl('p','Keeping an assignment preserves its records. Removing an assignment deletes that official’s records in that season after confirmation.','mut'));const form=ciEl('form'),fields=ciEl('div',null,'master-fields');const linkedPreset=!entry&&preset.s?h783Profiles(h783Data()).get(h783Num(preset.s)):null;const p=entry?.p||(linkedPreset&&!h783Conflicted(linkedPreset)?{...h783Canonical(linkedPreset),...Object.fromEntries(Object.entries(preset).filter(([,v])=>h783Text(v)))}:preset),inputs={};for(const [key,label,type] of [['f','First name','text'],['l','Last name','text'],['s','Student number','text'],['e','Email','email'],['ph','Phone','tel']]){const x=ciEl('input');x.type=type;x.value=key==='s'?(entry?.sn||preset.s||''):(p[key]||'');if(['f','l','s'].includes(key))x.required=true;if(key==='s'&&entry)x.readOnly=true;inputs[key]=x;fields.append(ciField(label,x))}form.append(fields);const current=entry?.refs.find(x=>masterYear(x.se)!=null&&/^(9|10|11|12)$/.test(String(x.p.g||'')));const reference=ciEl('select');const years=[...new Set(S.seasons.map(masterYear).filter(y=>y!=null))].sort((a,b)=>b-a);for(const y of years)reference.append(new Option(y+'–'+(y+1),String(y)));const grade=ciEl('select');grade.append(new Option('Not specified',''));for(let i=9;i<=12;i++)grade.append(new Option('Grade '+i,String(i)));if(current){reference.value=String(masterYear(current.se));grade.value=String(current.p.g)}else if(entry?.stored?.referenceYear){reference.value=String(entry.stored.referenceYear);grade.value=entry.stored.referenceGrade||''}else if(years.includes(2026))reference.value='2026';const row=ciEl('div',null,'master-fields');row.append(ciField('Grade reference school year',reference),ciField('Grade in reference year',grade));form.append(ciEl('h3','Grade by school year'),h776Text("t_dc63ae08b9e05f",'p','Choose a known grade and school year. Earlier years decrease by one grade each year; later years increase. Before Grade 9: Not Applicable. After Grade 12: Graduated. Unrecognized school years remain unspecified.','mut'),row);const recalc=ciEl('input');recalc.type='checkbox';const rl=ciEl('label');rl.style.display='flex';rl.style.gap='8px';recalc.style.width='22px';rl.append(recalc,document.createTextNode('Also update grades in existing assigned seasons'));form.append(rl,ciEl('h3','Season assignments'),ciEl('p','Assign or edit an official’s role independently for each season. This does not change their account access.','mut'));const list=ciEl('div'),checks=[],roleChoices=ciEl('datalist');roleChoices.id='h771-master-role-options';for(const name of [...new Set(['Official','Referee','Scorekeeper','Court assistant','Check-in Agent','Executive Director',...S.seasons.flatMap(se=>se.officials.map(p=>p.role)).filter(Boolean)])].sort()){const option=ciEl('option');option.value=name;roleChoices.append(option)}form.append(roleChoices);for(const se of [...S.seasons].sort((a,b)=>(masterYear(b)??-1)-(masterYear(a)??-1)||String(a.sport).localeCompare(String(b.sport)))){const old=entry?.refs.find(x=>x.se.id===se.id)?.p;const x=ciEl('input');x.type='checkbox';x.checked=!!old;const active=ciState?.season_id===se.id||ciState?.season===se.id;const protectedRow=!!old&&active&&['open','locked','review'].includes(ciState?.phase);x.disabled=protectedRow;const line=ciEl('div',null,'master-assignment h771-master-assignment'),txt=ciEl('label'),membership=ciEl('span',se.sport+' · '+se.name+(se.arch?' (Completed)':''));txt.append(x,membership);if(protectedRow)membership.append(ciEl('small','Finish or discard the active check-in before unassigning.'));const g=ciEl('strong'),assignment=ciEl('input');assignment.type='text';assignment.maxLength=60;assignment.value=old?.role||'';assignment.placeholder='Not assigned';assignment.setAttribute('list',roleChoices.id);assignment.disabled=!x.checked;assignment.setAttribute('aria-label','Assignment for '+se.sport+' '+se.name);x.addEventListener('change',()=>{assignment.disabled=!x.checked});line.append(txt,ciField('Season role / assignment',assignment),g);list.append(line);checks.push({se,old,x,g,assignment})}if(!checks.length)list.append(h776Text("t_d9b435364d2065",'p','Create a season on All Seasons to assign this official.','mut'));form.append(list);const err=ciEl('p');err.setAttribute('role','alert');const foot=ciEl('div',null,'row'),submit=ciEl('button','Save official & assignments');submit.type='submit';foot.append(submit,ciButton('Cancel',()=>dlg.close()));if(entry){const del=ciButton('Delete official',()=>{if(!ready||role!=='admin'||ep!==epoch||version!==ver||busy||pending||blocked){err.textContent='Workspace changed or is saving. Reopen this profile.';return}if(entry.refs.some(({se})=>v65Active(se))){err.textContent='Finish or discard the active check-in first.';return}if(!v65Confirm(dn(entry.p),entry.refs.map(({se})=>se),true))return;for(const {se,p} of entry.refs)v65Remove(se,p);if(S.masterOfficials)delete S.masterOfficials[entry.sn];save();dlg.close();render();toast('Official deletion queued for cloud saving');},'g');del.style.color='#b91c1c';foot.append(del)}form.append(err,foot);dlg.append(form);function showGrades(){for(const {se,old,g} of checks){const computed=masterGrade(grade.value,reference.value?Number(reference.value):null,masterYear(se));g.textContent=old&&!recalc.checked?v66GradeLabel(old.g):(computed?v66GradeLabel(computed):old?.g?v66GradeLabel(old.g)+' (kept)':'Grade not set')}}grade.onchange=reference.onchange=recalc.onchange=showGrades;showGrades();form.onsubmit=e=>{e.preventDefault();if(!ready||role!=='admin'||ep!==epoch||version!==ver||busy||pending||blocked){err.textContent='Workspace changed or is saving. Close and reopen this profile before making changes.';return}const sn=inputs.s.value.trim();if(!sn||!inputs.f.value.trim()||!inputs.l.value.trim()){err.textContent='Full name and student number are required.';return}if(!entry&&masterEntries().some(r=>r.sn===sn)){err.textContent='This student number already exists. Open that official instead.';return}if(!entry){const linked=h783Profiles(h783Data()).get(sn);if(linked&&(h783Conflicted(linked)||['f','l'].some(k=>h783Values(linked,k).some(v=>h783Fold(v)!==h783Fold(inputs[k].value))))){err.textContent='A linked student record has conflicting details. Review it before adding the official.';return}}const profile=Object.fromEntries(Object.entries(inputs).map(([k,x])=>[k,x.value.trim()]));fixn(profile);const yr=reference.value?Number(reference.value):null;const photo=entry?.refs.map(x=>x.se.photos?.[x.p.id]).find(Boolean);const removed=checks.filter(({old,x})=>old&&!x.checked);if(removed.length){if(!v65Confirm(dn(entry.p),removed.map(({se})=>se),false))return;}else if(!confirm('Save these profile and season assignment changes?'))return;for(const {se,old,x,assignment} of checks){const live=S.seasons.find(z=>z.id===se.id);if(!live)continue;const computed=masterGrade(grade.value,yr,masterYear(live));if(x.checked){if(old){const target=live.officials.find(z=>z.id===old.id);Object.assign(target,profile,{role:assignment.value.trim()});if(recalc.checked&&computed!=null)target.g=computed}else{const target={...profile,id:nid(),g:computed||'',role:assignment.value.trim()};live.officials.push(target);if(photo)live.photos[target.id]=photo}}else if(old&&!x.disabled){v65Remove(live,old)}}S.masterOfficials=S.masterOfficials||{};S.masterOfficials[sn]={...profile,referenceYear:yr,referenceGrade:grade.value};save();dlg.dataset.h755SavedNumber=sn;dlg.close();render();toast('Official assignments queued for cloud saving')};dlg.addEventListener('close',()=>{dlg.remove();if(masterDialog===dlg)masterDialog=null},{once:true});document.body.append(dlg);dlg.showModal()}
 /* v6.5 — confirmed official removal */
 function v65Active(se){return (ciState?.season===se.id||ciState?.season_id===se.id)&&['open','locked','review'].includes(ciState?.phase)}
 function v65Confirm(name,seasons,all){return confirm((all?'Delete official permanently?':'Remove season assignments?')+'\n\n'+name+'\n'+seasons.map(se=>se.sport+' · '+se.name).join('\n')+'\n\nThis deletes the official’s attendance, match-day hours, bonus hours, archived official check-in entries and attendance-sheet entries in the listed seasons. Other people and match days remain. '+(all?'The directory profile will also be deleted. ':'The directory profile and other season assignments remain. ')+'This cannot be undone from the directory. Continue?')}
@@ -2007,8 +2035,8 @@ function v64Selection(main){
  const ss=ciSelect(S.seasons.map(s=>[s.id,s.sport+' · '+s.name]),v64Season||S.seasons[0]?.id);section.append(ciField('Season',ss));
  const area=ciEl('div');section.append(area);function draw(){area.replaceChildren();const se=S.seasons.find(s=>s.id===ss.value);if(!se){area.append(h776Text("t_22225899b556c6",'p','No seasons available.','mut'));return}v64Season=se.id;const count=ciEl('p',se.officials.filter(p=>!p.h).length+' of '+se.officials.length+' selected','mut');const row=ciEl('div',null,'row');function change(ids,on){if(role!=='admin'||!ready||blocked)return;for(const p of se.officials)if(ids.includes(p.id))p.h=!on;save();draw()}row.append(ciButton('Select all',()=>change(se.officials.map(p=>p.id),true)),ciButton('Select none',()=>change(se.officials.map(p=>p.id),false)),ciButton('Open attendance sheet',()=>v4Go(se.id,'off')));area.append(count,row);const grid=ciEl('div',null,'official-directory');for(const p of osort(se,se.officials)){const label=ciEl('label',null,'official-entry');const x=ciEl('input');x.type='checkbox';x.checked=!p.h;x.onchange=()=>change([p.id],x.checked);const name=ciEl('span');name.append(ciEl('b',dn(p)||'Unnamed official'),ciEl('small','Student # '+(p.s||'—')));label.append(x,name);grid.append(label)}area.append(grid)}ss.onchange=draw;draw();main.append(section);
 }
-const v64MasterDraw=masterDraw;masterDraw=function(main){v64MasterDraw(main);if(masterPage&&role==='admin'&&ready){v64Selection(main);const section=main.lastElementChild,box=ciEl('details',null,'h762-selection');box.append(ciEl('summary','Attendance sheet selection'));section.before(box);box.append(section);box.open=h762ShowSelection;box.ontoggle=()=>h762ShowSelection=box.open}};
-document.addEventListener('click',e=>{if(e.target.closest('#v64-directory')&&role==='admin'){v64Season=cur()?.id||'';h762ShowSelection=true;masterOpen()}});
+const v64MasterDraw=masterDraw;masterDraw=function(main){v64MasterDraw(main);if(masterPage&&role==='admin'&&ready&&h781DirectoryMode==='officials-directory'){v64Selection(main);const section=main.lastElementChild,box=ciEl('details',null,'h762-selection');box.append(ciEl('summary','Attendance sheet selection'));section.before(box);box.append(section);box.open=h762ShowSelection;box.ontoggle=()=>h762ShowSelection=box.open}};
+document.addEventListener('click',e=>{if(e.target.closest('#v64-directory')&&role==='admin'){v64Season=cur()?.id||'';h762ShowSelection=true;h781OpenDirectory('officials-directory')}});
 const v64Clear=clearSession;clearSession=function(){v64Season='';v64Clear()};
 
 
@@ -2714,7 +2742,7 @@ function h73Shell(){
  const base=admin?(se||h72Season()):null;
  const items=[];
  if(admin){
-  items.push(['overview','Overview','home',h72ShowOverview],['directory','Students','directory',()=>h781OpenDirectory('directory')],['players-directory','Players','teams',()=>h781OpenDirectory('players-directory')],['officials-directory','All officials','off',()=>h781OpenDirectory('officials-directory')],['seasons','Seasons & programs','layers',h72ShowSeasons],['registrations','Registration forms','file',h760Open],['registration-review','Submissions & team builder','directory',()=>h769OpenReg('registration-review')],['registration-settings','Registration settings','settings',()=>h769OpenSettings('registration-settings')],['checkin','Match-day Check-in','att',ciOpen],['pre-excused','Advance excused absences','calendar',h777Open]);
+  items.push(['overview','Overview','home',h72ShowOverview],['directory','Students','directory',()=>h781OpenDirectory('directory')],['players-directory','All Players','teams',()=>h781OpenDirectory('players-directory')],['officials-directory','All Officials','off',()=>h781OpenDirectory('officials-directory')],['seasons','Seasons & programs','layers',h72ShowSeasons],['registrations','Registration forms','file',h760Open],['registration-review','Submissions & team builder','directory',()=>h769OpenReg('registration-review')],['registration-settings','Registration settings','settings',()=>h769OpenSettings('registration-settings')],['checkin','Match-day Check-in','att',ciOpen],['pre-excused','Advance excused absences','calendar',h777Open]);
   for(const id of ['teams','off','att','ros','hrs']){const t=CFG.tabs.find(t=>t.id===id);if(!t)continue;const l={teams:'Teams',off:'Assigned officials',att:'Attendance sheets',ros:'Rosters',hrs:'Hours register'}[id];items.push([id,l,id,()=>h75SeasonRoute(id)])}
   items.push(['approvals','Approvals','accounts',()=>h73AdminRoute('approvals')],['schedule','Schedule','calendar',()=>h73AdminRoute('schedule',h75AdminSeason())],['accounts','Accounts & access','accounts',openAccounts],['announcement','Announcements','notice',()=>openNoticeAdmin(true)],['signin-notice','Sign-in notice','notice',()=>v60NoticeAdmin(true)],['reports','Reports','file',()=>h75SeasonRoute('reports')],['my-profile','My Profile','off',()=>h73AdminRoute('my-profile')],['settings','Settings overview','settings',()=>h769OpenSettings('settings')]);for(const [id,label,icon] of H769_SETTINGS.slice(1))items.push([id,label,icon,()=>h769OpenSettings(id)]);
  }else{
@@ -2820,7 +2848,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match-day Check-in',['checkin'],true,'h778_checkin'],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.8.2.2'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.8.3'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -3870,7 +3898,7 @@ function h766Master(seasons,stored){
  for(const r of map.values()){r.refs.sort((a,b)=>(masterYear(b.se)||0)-(masterYear(a.se)||0));r.p=r.refs[0]?.p||r.stored||{};r.conflict=new Set([...r.refs.map(x=>h762Name(x.p)),...(r.stored?[h762Name(r.stored)]:[])].map(n=>n.toLowerCase())).size>1||new Set(r.refs.map(x=>x.se.id)).size!==r.refs.length}
  return [...map.values()];
 }
-function h766Records(data){return role==='admin'?h762StudentEntries(S.seasons,masterEntries()):h762StudentEntries(data?.seasons||[],h766Master(data?.seasons,data?.masterOfficials))}
+function h766Records(data){return role==='admin'?h762StudentEntries(S.seasons,masterEntries(),S.masterPlayers):h762StudentEntries(data?.seasons||[],h766Master(data?.seasons,data?.masterOfficials))}
 function h766Record(){return h766Records(role==='admin'?null:h766Detail||h74Ops).find(x=>x.key===h766Key)}
 function h766Authorized(){return ready&&(role==='admin'||role==='official'&&h74Can('student_profiles')&&h765Visible(h766ProfileRoute))}
 function h766OnProfile(){return role==='admin'?h73Route==='student-profile':h74OpsRoute===h766ProfileRoute&&!!h766Key}
@@ -3887,7 +3915,7 @@ function h766StudentOpen(r){
  if(!h766Authorized())return;if(role==='official'&&(!r.sn||r.conflict)){toast('Ask an administrator to verify this student number.');return}
  h766Key=r.key;h766Tab='summary';h766Season='all';h766Detail=null;h766Error='';h766Loading=false;
  if(role==='admin'){h73CloseExternal();h73Route='student-profile';masterPage=true;render()}else h766Paint();
- window.scrollTo(0,0);if(r.sn)h766LoadProfile(r.sn);else h766Paint()
+ window.scrollTo(0,0);if(r.sn&&(!r.storedPlayer||r.refs.length||r.official))h766LoadProfile(r.sn);else h766Paint()
 }
 h762StudentProfile=h766StudentOpen;
 function h766Back(){
@@ -3965,7 +3993,7 @@ function h766Paint(main){
  const filter=ciSelect([['all','All seasons'],...r.seasons.map(s=>[String(s.id),h75SeasonLabel(s)])],h766Season);filter.onchange=()=>{h766Season=filter.value;h766Paint()};const controls=ciEl('div',null,'h766-filter');controls.append(ciField('Season filter',filter));if(!['memos','alerts'].includes(h766Tab))main.append(controls);
  const totals=h766Totals(r);if(h766Tab==='alerts')main.append(h781Alerts(r));else if(h766Tab==='memos')main.append(h766Memos(r));else if(h766Tab==='history')main.append(h766History(r,totals));else if(h766Tab==='seasons')main.append(h766Participation(r));else{
  const grid=ciEl('div',null,'h766-metrics');grid.append(h72Metric('Seasons',r.seasons.length,'Across all school years','layers'),h72Metric('Player seasons',r.playerCount,'Team participation','teams'),h72Metric('Official seasons',r.officialCount,'Service participation','accounts'),h72Metric('Recorded hours',h751Hours(totals.reduce((sum,x)=>sum+x.record.total,0)),h766Season==='all'?'All linked seasons':'Selected season','hrs'));main.append(grid);
- const p=h766Panel('Student information'),facts=ciEl('div',null,'h766-facts');facts.append(h766Fact('Full name',h762Name(r.p)),h766Fact('Student number',r.sn||'Not assigned'),h766Fact('Latest recorded grade',v66GradeLabel(r.latestGrade)),h766Fact('Participation',r.type==='both'?'Player & official':r.type==='official'?'Official':'Player'));if(!readOnly){const o=r.officialEntries[0]?.stored||r.officialEntries[0]?.p||r.p;facts.append(h766Fact('Email',o.e||'Not set'),h766Fact('Phone',o.ph||'Not set'))}p.body.append(facts);
+ const p=h766Panel('Student information'),facts=ciEl('div',null,'h766-facts');facts.append(h766Fact('Full name',h762Name(r.p)),h766Fact('Student number',r.sn||'Not assigned'),h766Fact('Latest recorded grade',v66GradeLabel(r.latestGrade)),h766Fact('Participation',r.type==='both'?'Player & official':r.type==='official'?'Official':'Player'));if(!readOnly){const o=r.officialEntries[0]?.stored||r.officialEntries[0]?.p||r.p,linked=h783Profiles(h783Data()).get(r.sn);facts.append(h766Fact('Email',o.e||h783Values(linked,'e')[0]||'Not set'),h766Fact('Phone',o.ph||h783Values(linked,'ph')[0]||'Not set'))}p.body.append(facts);
  const roleNames=(h766RoleMap[r.sn]||[]).filter(x=>x.id!=='official');if(roleNames.length)p.body.append(ciEl('p','Assigned access: '+roleNames.map(x=>x.name).join(' · '),'mut'));
  if(!readOnly){const actions=ciEl('div',null,'h762-row-actions');if(r.officialEntries.length===1)actions.append(ciButton('Manage official profile & assignments',()=>masterEdit(r.officialEntries[0]),'g'));else if(r.officialEntries.length>1)actions.append(ciButton('Review duplicate officials',h755ReviewDuplicates,'g'));else if(r.sn&&!r.conflict)actions.append(ciButton('Create official profile',()=>masterEdit(null,{...h762StudentName(r.p),s:r.sn}),'g'));p.body.append(actions)}
  main.append(p.panel,h766Participation(r));
@@ -4878,7 +4906,7 @@ h73GoOfficial=function(id){return h775OldGo(h775Canonical(id))};
 /* Every role uses the same safe, declarative presentation fields, never permissions. */
 const H775_ADMIN=[
  ['overview','Overview','Combined records across all seasons.'],['directory','Students','Browse players and officials across every intramural season, linked by student number.'],
- ['players-directory','Players','Browse all players across intramural seasons.'],['officials-directory','All officials','Browse all officials across intramural seasons.'],['student-profile','Student record','Linked intramural record, across school years.'],['seasons','Seasons & programs','Manage sports, school years and season lifecycle.'],
+ ['players-directory','All Players','Browse all players across intramural seasons.'],['officials-directory','All Officials','Browse all officials across intramural seasons.'],['student-profile','Student record','Linked intramural record, across school years.'],['seasons','Seasons & programs','Manage sports, school years and season lifecycle.'],
  ['off','Assigned officials','Search individual records and review season membership.'],['teams','Teams',''],['att','Attendance sheets',''],['ros','Rosters',''],
  ['hrs','Hours register','Enter daily attendance, review totals and award additional hours.'],['reports','Reports','Publish volunteer hours statements and private documents to verified officials.'],
  ['checkin','Attendance office / Check-in',''],['schedule','Schedule','Add, edit or delete match days. Drag events on the calendar to reschedule.'],['approvals','Approvals','Review submissions before they become recorded hours.'],
@@ -5515,7 +5543,7 @@ ciDraw=function(...args){
 // Hyacks ONE 7.8.1 — account controls, calendar, people directories and private student alerts.
 let h781AlertSummary=null,h781SummaryBusy=false,h781SummaryRequest=null,h781DirectoryMode='directory',h781MemberCalendar=null,h781CalendarBusy=false,h781CalendarFilter='all',h781CalendarView='calendar';
 const h781Icons=Object.keys(h763Icons);
-h763PageNames['players-directory']='Players';h763PageNames['officials-directory']='All officials';h763DefaultIcons['players-directory']='teams';h763DefaultIcons['officials-directory']='off';
+h763PageNames['players-directory']='All Players';h763PageNames['officials-directory']='All Officials';h763DefaultIcons['players-directory']='teams';h763DefaultIcons['officials-directory']='off';
 h763AdminGroups.find(g=>g[0]==='Records')?.[1].unshift('players-directory','officials-directory');
 const h781PriorOrg=h763Org;
 h763Org=function(cfg){
@@ -5526,11 +5554,12 @@ h763Org=function(cfg){
   for(const g of groups)g.pages=g.pages.filter(x=>x.id!==id);
   const dest=groups.find(g=>g.pages.some(x=>x.id==='teams'))||groups.find(g=>!g.standalone&&g.id!=='h769_settings');if(dest)dest.pages.unshift(p);
  }
+ for(const g of groups)for(const p of g.pages){if(p.id==='players-directory'&&p.label==='Players')p.label='All Players';if(p.id==='officials-directory'&&p.label==='All officials')p.label='All Officials'}
  return groups.filter(g=>!g.standalone||g.pages.length);
 };
 function h781OpenDirectory(id){h73CloseExternal();h781DirectoryMode=id;h73Route='';masterOpen()}
 const h781Master=masterDraw;
-masterDraw=function(main){h781Master(main);if(!masterPage||h73Route==='student-profile')return;const tabs=ciEl('nav',null,'h781-directory-tabs');for(const [id,label] of [['directory','All students'],['players-directory','Players'],['officials-directory','All officials']]){const b=ciButton(label,()=>h781OpenDirectory(id),'g');b.setAttribute('aria-pressed',String(id===h781DirectoryMode));tabs.append(b)}main.prepend(tabs);h781AlertSummary=null;void h781MarkAlerts(main)};
+masterDraw=function(main){h781Master(main);if(!masterPage||h73Route==='student-profile')return;const tabs=ciEl('nav',null,'h781-directory-tabs');for(const [id,label] of [['directory','All students'],['players-directory','All Players'],['officials-directory','All Officials']]){const b=ciButton(label,()=>h781OpenDirectory(id),'g');b.setAttribute('aria-pressed',String(id===h781DirectoryMode));tabs.append(b)}main.prepend(tabs);h781AlertSummary=null;void h781MarkAlerts(main)};
 const h781Teams=h70Teams;
 h70Teams=function(main){h781Teams(main);const fold=(node,label)=>{const d=ciEl('details',null,'h781-team-fold');const summary=ciEl('summary',label);node.before(d);d.append(summary,node);return d};for(const p of main.querySelectorAll('.h70-panel'))if(/team and pool management/i.test(p.dataset.section||p.querySelector('h2')?.textContent||''))fold(p,'Team & pool management');for(const c of main.querySelectorAll('.h70-team-card')){const name=c.querySelector('[data-f=tname]')?.value||'Team',n=c.querySelectorAll('tbody tr input[data-f]').length;fold(c,name+(n?' · roster':''))}};
 // Direct account settings, using existing role and report-request services.
@@ -5715,6 +5744,301 @@ const h782Draw=ciDraw;ciDraw=function(...args){
 };
 let h782QuickOpen=true;
 const h782Clear=clearSession;clearSession=function(){h782Collapsed.clear();h782QuickOpen=true;h782Clear()};
+
+// 7.8.3 — Student-number linking, bulk directories and roster management.
+// All writes use the existing administrator-only, versioned app_data save path.
+const h783Keys=['f','l','e','ph'];
+function h783Num(v){return String(v??'').trim()}
+function h783Text(v){return String(v??'').trim()}
+function h783Fold(v){return h783Text(v).toLocaleLowerCase().replace(/\s+/g,' ')}
+function h783ValidNumber(v){return /^[A-Za-z0-9-]{1,50}$/.test(v)&&!['__proto__','constructor','prototype'].includes(v.toLowerCase())}
+function h783Name(p){return h762StudentName(p)}
+function h783Profiles(data){
+ const map=new Map();
+ const register=(sn,p,kind,se=null,team=null,stored=false)=>{
+  sn=h783Num(sn);if(!sn)return;
+  if(!map.has(sn))map.set(sn,{sn,sources:[],official:false,player:false});
+  const x=map.get(sn);x[kind]=true;x.sources.push({p,kind,se,team,stored});
+ };
+ for(const kind of ['official','player']){
+  const dict=data[kind==='official'?'masterOfficials':'masterPlayers']||{};
+  for(const [sn,p] of Object.entries(dict))if(p&&typeof p==='object')register(sn,p,kind,null,null,true);
+ }
+ for(const se of data.seasons||[]){
+  for(const p of se.officials||[])register(p.s,p,'official',se);
+  for(const t of se.teams||[])for(const p of t.players||[])register(p.s,p,'player',se,t);
+ }
+ return map;
+}
+function h783Values(entry,k){
+ const vals=entry?.sources.map(({p})=>h783Text(k==='f'||k==='l'?h783Name(p)[k]:p[k]))||[];
+ return [...new Map(vals.filter(Boolean).map(v=>[h783Fold(v),v])).values()];
+}
+function h783Conflicted(entry){
+ if(!entry)return false;
+ if(['f','l'].some(k=>h783Values(entry,k).length>1))return true;
+ const seen=new Set();for(const s of entry.sources)if(s.se){const k=s.kind+':'+s.se.id;if(seen.has(k))return true;seen.add(k)}
+ return false;
+}
+function h783Canonical(entry,row={}){
+ const p={s:h783Num(row.s||entry?.sn)};
+ for(const k of h783Keys){const vals=h783Values(entry,k);p[k]=vals[0]||h783Text(row[k]);}
+ fixn(p);return p;
+}
+function h783GradeRef(entry,row,yr){
+ const refs=(entry?.sources||[]).map(({p,se,stored})=>({year:stored?Number(p.referenceYear):masterYear(se),grade:h783Text(stored?p.referenceGrade:p.g)})).filter(x=>x.year&&/^(9|10|11|12)$/.test(x.grade)).sort((a,b)=>b.year-a.year);
+ // The pasted grade describes the chosen reference year, but existing recorded
+ // values for that year take precedence. Other years are inferred only for blanks.
+ const same=refs.find(x=>x.year===yr);
+ if(same)return same;
+ if(/^(9|10|11|12)$/.test(row.g||''))return {year:yr,grade:row.g};
+ return refs[0]||{year:null,grade:''};
+}
+function h783GradeAt(ref,se){return ref.year&&ref.grade?masterGrade(ref.grade,ref.year,masterYear(se))||'':''}
+function h783Fill(record,profile,ref,se){
+ let changed=false;const n=h783Name(record);
+ for(const k of h783Keys){const existing=k==='f'||k==='l'?n[k]:h783Text(record[k]);if(!existing&&profile[k]){record[k]=profile[k];changed=true}else if((k==='f'||k==='l')&&existing&&record[k]==null){record[k]=existing;changed=true}}
+ if(!h783Num(record.s)&&profile.s){record.s=profile.s;changed=true}
+ if(se&&!h783Text(record.g)){const g=h783GradeAt(ref,se);if(g){record.g=g;changed=true}}
+ if(!se&&!h783Text(record.referenceGrade)&&ref.year&&ref.grade){record.referenceYear=ref.year;record.referenceGrade=ref.grade;changed=true}
+ if(changed)fixn(record);return changed;
+}
+function h783EnsureRegistry(d,kind,entry,profile,ref){
+ const key=kind==='official'?'masterOfficials':'masterPlayers';d[key] ||= {};
+ let stored=Object.hasOwn(d[key],profile.s)?d[key][profile.s]:null;
+ if(!stored){stored={...profile};if(ref.year&&ref.grade)Object.assign(stored,{referenceYear:ref.year,referenceGrade:ref.grade});Object.defineProperty(d[key],profile.s,{value:stored,enumerable:true,writable:true,configurable:true});return true}
+ return h783Fill(stored,profile,ref,null);
+}
+// CSV/TSV with quoted columns and header aliases. Student numbers are strings.
+function h783CSV(raw){
+ raw=String(raw||'').replace(/^\uFEFF/,'').trim();if(!raw)return [];
+ if(raw.length>1500000)throw Error('Import file is too large.');
+ const delimiter=raw.split(/\r?\n/,1)[0].includes('\t')?'\t':',',rows=[];let values=[],v='',quote=false;
+ const cell=()=>{values.push(v.trim());v=''};
+ const line=()=>{cell();if(values.some(Boolean))rows.push(values);values=[]};
+ for(let i=0;i<raw.length;i++){
+  const c=raw[i];if(c==='"'){if(quote&&raw[i+1]==='"'){v+='"';i++}else quote=!quote}
+  else if(c===delimiter&&!quote)cell();else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&raw[i+1]==='\n')i++;line()}else v+=c;
+ }
+ if(quote)throw Error('Unclosed quoted field.');line();
+ if(rows.length>1501)throw Error('Maximum 1,500 rows per import.');return rows;
+}
+const h783Aliases={firstname:'f',first:'f',givenname:'f',lastname:'l',last:'l',surname:'l',familyname:'l',fullname:'name',name:'name',studentname:'name',studentnumber:'s',studentno:'s',studentid:'s',student:'s',number:'s',id:'s',grade:'g',email:'e',emailaddress:'e',phone:'ph',phonenumber:'ph',team:'team',teamname:'team',pool:'pool',poolname:'pool',assignment:'role',role:'role'};
+function h783Parse(raw,kind,legacy=false){
+ const lines=h783CSV(raw),issues=[],rows=[];if(!lines.length)return {rows,issues};
+ const key=v=>h783Aliases[v.toLowerCase().replace(/[^a-z0-9]/g,'')];
+ const head=lines[0].map(key),hasHead=head.includes('s')&&(head.includes('f')||head.includes('name')||head.includes('l'));
+ const cols=hasHead?head:legacy?['f','l','g','s','e','ph']:['f','l','s','g','e','ph',...(kind==='player'?['team','pool']:['role'])];
+ for(let k=hasHead?1:0;k<lines.length;k++){
+  const a=lines[k],i=k+1,p={i,f:'',l:'',s:'',g:'',e:'',ph:'',team:'',pool:'',role:''};
+  if(legacy&&!hasHead&&/^\d{1,2}$/.test(a[1]||'')){Object.assign(p,h783Name({n:a[0]}),{g:a[1],s:a[2]||'',e:a[3]||'',ph:a[4]||''});}
+  else cols.forEach((c,j)=>{if(c&&a[j]!=null)p[c]=a[j]});
+  if(p.name&&!p.f&&!p.l)Object.assign(p,h783Name({n:p.name}));
+  p.s=h783Num(p.s);p.g=p.g.replace(/^grade\s*/i,'');
+  if(!h783ValidNumber(p.s)||p.g&&!/^(9|10|11|12)$/.test(p.g)||p.e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.e)||h783Keys.some(k=>p[k].length>250)||['team','pool','role'].some(k=>p[k].length>100)){
+   issues.push('Row '+i+': invalid student number, grade, email or field length.');continue;
+  }rows.push(p);
+ }
+ const groups=new Map(),bad=new Set();
+ for(const p of rows){if(!groups.has(p.s)){groups.set(p.s,p);continue}const a=groups.get(p.s);if(['f','l','team','pool','role','g','e','ph'].some(k=>a[k]&&p[k]&&h783Fold(a[k])!==h783Fold(p[k]))){bad.add(p.s);issues.push('Row '+p.i+': conflicting duplicate student number '+p.s+' — both rows excluded.');continue}for(const k of Object.keys(p))if(k!=='i'&&!a[k])a[k]=p[k];issues.push('Row '+p.i+': repeated matching student number combined.')}
+ return {rows:[...groups.values()].filter(p=>!bad.has(p.s)),issues};
+}
+function h783Team(se,name,pool,create=true){
+ const matches=se.teams.filter(t=>h783Fold(t.name)===h783Fold(name));if(matches.length>1)throw Error('More than one team named '+name+' in '+h75SeasonLabel(se)+'.');
+ let t=matches[0],created=false;
+ if(!t&&create){
+  const cleanPool=h783Text(pool),actual=se.pools.find(p=>h783Fold(p)===h783Fold(cleanPool))||cleanPool;
+  if(actual&&!se.pools.includes(actual))se.pools.push(actual);
+  t={id:nid(),name:h783Text(name),pool:actual,players:[]};se.teams.push(t);created=true;
+ }
+ return {team:t,created};
+}
+function h783Data(){return {seasons:S.seasons,masterOfficials:S.masterOfficials||{},masterPlayers:S.masterPlayers||{}}}
+function h783Plan(data,kind,parsed,targets,yr){
+ const d=structuredClone(data),index=h783Profiles(d),issues=[...parsed.issues],counts={new:0,linked:0,filled:0,assigned:0,already:0,teams:0,skipped:0},accepted=[];
+ const desired=targets.map(t=>({...t,se:d.seasons.find(s=>String(s.id)===String(t.id))}));
+ if(desired.some(t=>!t.se))throw Error('A selected season no longer exists.');
+ for(const row of parsed.rows){
+  const entry=index.get(row.s);
+  if(h783Conflicted(entry)||['f','l'].some(k=>row[k]&&h783Values(entry,k).some(v=>h783Fold(v)!==h783Fold(row[k])))){
+   issues.push('Student '+row.s+': conflicting identity or duplicate season roster — review before importing.');counts.skipped++;continue;
+  }
+  const profile=h783Canonical(entry,row);if(!profile.f||!profile.l){issues.push('Student '+row.s+': first and last name required for a new or incomplete profile.');counts.skipped++;continue}
+  const ref=h783GradeRef(entry,row,yr);
+  for(const k of ['e','ph'])if(row[k]&&h783Values(entry,k).some(v=>h783Fold(v)!==h783Fold(row[k])))issues.push('Student '+row.s+': existing '+(k==='e'?'email':'phone')+' retained.');
+  if(row.g&&ref.year===yr&&ref.grade!==row.g)issues.push('Student '+row.s+': existing grade for reference year retained.');
+  // Validate team resolution before touching this student's records.
+  const destinations=[];
+  for(const t of desired){
+   const existing=(entry?.sources||[]).filter(x=>x.kind===kind&&String(x.se?.id)===String(t.se.id));
+   if(existing.length){destinations.push({t,existing});continue}
+   const name=kind==='player'?h783Text(t.team||row.team):'';
+   if(kind==='player'&&!name){issues.push('Student '+row.s+': no team chosen for '+h75SeasonLabel(t.se)+'; directory record only for this season.');continue}
+   if(kind==='player'&&t.se.teams.filter(x=>h783Fold(x.name)===h783Fold(name)).length>1){issues.push('Student '+row.s+': ambiguous team '+name+'; assignment skipped.');continue}
+   destinations.push({t,name});
+  }
+  if(entry)counts.linked++;else counts.new++;
+  for(const source of entry?.sources||[])if(h783Fill(source.p,profile,ref,source.se))counts.filled++;
+  if(h783EnsureRegistry(d,kind,entry,profile,ref))counts.filled++;
+  for(const {t,name,existing} of destinations){
+   if(existing?.length){counts.already++;if(kind==='player'&&h783Text(t.team||row.team)&&h783Fold(existing[0].team?.name)!==h783Fold(t.team||row.team))issues.push('Student '+row.s+': already on '+existing[0].team?.name+' in '+h75SeasonLabel(t.se)+' — no move made.');continue}
+   const p={...profile,id:nid(),g:h783GradeAt(ref,t.se)};
+   if(kind==='official'){p.role=h783Text(t.role||row.role);t.se.officials.push(p)}
+   else {const q=h783Team(t.se,name,row.pool||t.pool);if(q.created)counts.teams++;q.team.players.push(p)}
+   counts.assigned++;
+  }
+  accepted.push(row.s);
+ }
+ return {data:d,counts,issues,accepted};
+}
+function h783Guard(ep,ver){return ready&&role==='admin'&&epoch===ep&&version===ver&&!busy&&!pending&&!blocked&&!h753HasDraft()&&!S.seasons.some(v65Active)}
+function h783CanOpen(){if(!h783Guard(epoch,version)){toast('Wait for saving to finish and close any active check-in or attendance draft first.');return false}return true}
+function h783Commit(result,ep,ver,status,dlg){
+ if(!h783Guard(ep,ver)){status.textContent='Workspace changed, is saving, or has an active check-in. Close and reopen this window.';return false}
+ S.seasons=result.data.seasons;S.masterOfficials=result.data.masterOfficials;S.masterPlayers=result.data.masterPlayers;
+ save();dlg.close();render();toast('Changes queued for cloud saving');return true;
+}
+function h783Dialog(title,description){
+ const d=ciEl('dialog',null,'master-dialog h783-dialog');d.append(ciEl('h2',title),ciEl('p',description,'mut'));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});return d;
+}
+function h783Year(){
+ const now=new Date(),yr=now.getFullYear()-(now.getMonth()<8?1:0),years=[...new Set([yr,...S.seasons.map(masterYear).filter(Boolean)])].sort((a,b)=>b-a);
+ return ciSelect(years.map(y=>[String(y),y+'–'+(y+1)]),String(yr));
+}
+function h783TargetPicker(kind,opts={}){
+ const wrap=ciEl('div',null,'h783-targets'),rows=[];
+ for(const se of S.seasons){
+  const x=ciEl('input');x.type='checkbox';x.checked=String(se.id)===String(opts.season||'');const label=ciEl('label',null,'h783-check');label.append(x,ciEl('strong',h75SeasonLabel(se)+(se.arch?' · Completed':'')));
+  const line=ciEl('div',null,'h783-target');line.append(label);let field=null;
+  if(kind==='player'){field=ciEl('input');field.type='text';field.maxLength=100;field.placeholder='Use CSV team or leave unassigned';field.value=x.checked?opts.team||'':'';const list=ciEl('datalist');list.id='h783-teams-'+nid();for(const t of se.teams)list.append(new Option(t.name));field.setAttribute('list',list.id);line.append(ciField('Team (existing or new)',field),list)}
+  else if(kind==='official'){field=ciEl('input');field.maxLength=60;field.placeholder='Use CSV assignment or leave blank';line.append(ciField('Role / assignment',field))}
+  if(field){field.disabled=!x.checked;x.onchange=()=>{field.disabled=!x.checked}}
+  rows.push({se,x,field});wrap.append(line);
+ }
+ if(!rows.length)wrap.append(ciEl('p','No seasons yet. Import into the directory, then assign later.','mut'));
+ return {wrap,values:()=>rows.filter(r=>r.x.checked).map(r=>({id:r.se.id,...(kind==='player'?{team:r.field.value.trim()}:kind==='official'?{role:r.field.value.trim()}:{} )}))};
+}
+function h783PreviewBox(result,host){
+ host.replaceChildren();const c=result.counts;
+ const metrics=ciEl('div',null,'h783-summary');for(const [label,n] of [['New students',c.new],['Linked existing',c.linked],['Profiles filled / created',c.filled],['New season assignments',c.assigned],['Already assigned',c.already],['New teams',c.teams],['Needs review',c.skipped]]){const item=ciEl('div');item.append(ciEl('strong',String(n)),ciEl('small',label));metrics.append(item)}host.append(metrics);
+ if(result.issues.length){const d=ciEl('details',null,'h783-issues');d.open=true;d.append(ciEl('summary',result.issues.length+' notes and skipped rows'));for(const s of result.issues.slice(0,150))d.append(ciEl('p',s));if(result.issues.length>150)d.append(ciEl('p','Additional notes: '+(result.issues.length-150)));host.append(d)}
+}
+function h783BulkOpen(kind,opts={}){
+ if(!h783CanOpen())return;
+ const ep=epoch,ver=version,isPlayer=kind==='player',plural=isPlayer?'players':'officials',dlg=h783Dialog('Mass add '+plural,'Import CSV or spreadsheet rows. Matching student numbers are linked across both directories. Existing values are kept; only missing details are filled. No sign-in accounts or passwords are created.');
+ const input=ciEl('textarea');input.rows=8;input.placeholder='FirstName,LastName,StudentNumber,Grade,Email,Phone'+(isPlayer?',Team,Pool':',Role');input.value=opts.raw||'';
+ const file=ciEl('input');file.type='file';file.accept='.csv,.tsv,.txt';const ref=h783Year(),target=h783TargetPicker(kind,opts),status=ciEl('p','','mut'),results=ciEl('section'),previewButton=ciButton('Preview import',preview,'h72-primary'),commit=ciButton('Import & save',apply,'h72-primary');commit.disabled=true;let result=null;
+ const note=ciEl('p','Header columns may be in any order. Without headers use the order shown above. Keep student numbers as text in your spreadsheet. Grade and contact information are optional.','mut');
+ dlg.append(ciField('Upload CSV or TSV',file),ciField('Paste '+plural,input),note,ciField('Grade reference school year',ref),ciEl('h3','Assign to seasons (optional)'),ciEl('p',isPlayer?'Enter a team for a whole season or use the Team column. New team names are created automatically. If no team is given, the student stays in All Players for later assignment.':'Choose one or several seasons or leave all unchecked to add directory profiles only.','mut'),target.wrap,status,results);
+ const actions=ciEl('div',null,'h783-actions');actions.append(previewButton,commit,ciButton('Cancel',()=>dlg.close(),'g'));dlg.append(actions);status.setAttribute('role','status');
+ function invalidate(){commit.disabled=true;result=null;status.textContent='Preview your updated selection before saving.'}
+ input.oninput=invalidate;ref.onchange=invalidate;target.wrap.addEventListener('input',invalidate);target.wrap.addEventListener('change',invalidate);
+ file.onchange=async()=>{const f=file.files?.[0];if(!f)return;if(f.size>1500000){status.textContent='File is too large.';return}try{input.value=await f.text();invalidate();preview()}catch(e){status.textContent=e.message}};
+ function preview(){results.replaceChildren();try{const parsed=h783Parse(input.value,kind,opts.legacy);result=h783Plan(h783Data(),kind,parsed,target.values(),Number(ref.value));h783PreviewBox(result,results);status.textContent=result.accepted.length+' student numbers ready.';commit.disabled=!result.accepted.length}catch(e){result=null;commit.disabled=true;status.textContent=e.message}}
+ function apply(){if(!result||!result.accepted.length)return;if(!confirm('Save this import? Existing nonblank info, team membership and attendance remain unchanged.'))return;h783Commit(result,ep,ver,status,dlg)}
+ dlg.showModal();if(input.value)preview();
+}
+function h783AssignOpen(kind){
+ if(!h783CanOpen())return;const ep=epoch,ver=version,isPlayer=kind==='player',plural=isPlayer?'players':'officials',dlg=h783Dialog('Mass assign '+plural,'Select students by name or paste student numbers, then pick one or more seasons. Existing assignments are retained. You may select students from either directory.');
+ const search=ciEl('input');search.type='search';search.placeholder='Search student number or name';const filter=ciSelect([['all','All students'],['player','Players'],['official','Officials']],kind),paste=ciEl('textarea');paste.rows=3;paste.placeholder='Student numbers separated by commas, spaces or new lines';
+ const ref=h783Year(),target=h783TargetPicker(kind,{season:h72Selected!=='all'?h72Selected:v64Season}),picked=new Set(),list=ciEl('div',null,'h783-list'),status=ciEl('p','','mut'),results=ciEl('div'),count=ciEl('p','','mut');let result=null;
+ const entries=[...h783Profiles(h783Data()).values()].filter(x=>h783ValidNumber(x.sn)).sort((a,b)=>h783Canonical(a).l.localeCompare(h783Canonical(b).l)||a.sn.localeCompare(b.sn));
+ function visible(){const q=h783Fold(search.value);return entries.filter(x=>(filter.value==='all'||x[filter.value])&&q.split(' ').every(w=>h783Fold(h783Canonical(x).n+' '+x.sn).includes(w)))}
+ function invalidate(){result=null;commit.disabled=true;count.textContent=picked.size+' selected';results.replaceChildren()}
+ function draw(){list.replaceChildren();for(const x of visible()){const bad=h783Conflicted(x),p=h783Canonical(x),c=ciEl('input');c.type='checkbox';c.checked=picked.has(x.sn);c.disabled=bad;const label=ciEl('label',null,'h783-choice'),who=ciEl('div');who.append(ciEl('strong',p.n||'Unnamed student'),ciEl('small',x.sn+' · '+(bad?'Needs identity review':x.player&&x.official?'Player & official':x.player?'Player':'Official'),'mut'));label.append(c,who);c.onchange=()=>{c.checked?picked.add(x.sn):picked.delete(x.sn);invalidate()};list.append(label)}if(!list.children.length)list.append(ciEl('p','No matching students.','mut'));count.textContent=picked.size+' selected'}
+ const commit=ciButton('Assign & save',()=>{if(result&&confirm('Save '+result.counts.assigned+' new season assignments? No existing assignments will be moved.'))h783Commit(result,ep,ver,status,dlg)},'h72-primary');commit.disabled=true;
+ const tools=ciEl('div',null,'h783-actions');tools.append(ciButton('Select all matching',()=>{for(const x of visible())if(!h783Conflicted(x))picked.add(x.sn);invalidate();draw()},'g'),ciButton('Clear',()=>{picked.clear();invalidate();draw()},'g'),ciButton('Match pasted numbers',()=>{const ids=new Set(paste.value.split(/[\s,;]+/).filter(Boolean));let n=0;for(const x of entries)if(ids.has(x.sn)&&!h783Conflicted(x)){picked.add(x.sn);n++}status.textContent=n+' matched · '+(ids.size-n)+' unavailable / conflicting';invalidate();draw()},'g'));
+ dlg.append(ciField('Directory',filter),ciField('Search',search),ciField('Paste student numbers',paste),tools,count,list,ciEl('h3','Target seasons'),target.wrap,ciField('Grade reference school year (if provided)',ref),ciEl('p',isPlayer?'Choose a team name for each selected season. The team will be created if it does not exist.':'Optionally specify a season-specific assignment.','mut'),status,results);
+ const footer=ciEl('div',null,'h783-actions');footer.append(ciButton('Preview assignments',()=>{try{const targets=target.values();if(!targets.length)throw Error('Select at least one season.');if(isPlayer&&targets.some(t=>!t.team))throw Error('Select a team name for every target season.');const rows=entries.filter(x=>picked.has(x.sn)).map(x=>({s:x.sn,f:'',l:'',g:'',e:'',ph:'',team:'',pool:'',role:''}));if(!rows.length)throw Error('Select at least one student.');result=h783Plan(h783Data(),kind,{rows,issues:[]},targets,Number(ref.value));h783PreviewBox(result,results);status.textContent=result.accepted.length+' linked students ready';commit.disabled=!result.accepted.length}catch(e){result=null;commit.disabled=true;status.textContent=e.message}},'h72-primary'),commit,ciButton('Cancel',()=>dlg.close(),'g'));dlg.append(footer);
+ search.oninput=draw;filter.onchange=draw;target.wrap.addEventListener('input',invalidate);target.wrap.addEventListener('change',invalidate);ref.onchange=invalidate;draw();dlg.showModal();
+}
+function h783TeamsOpen(seasonId){
+ if(!h783CanOpen())return;const ep=epoch,ver=version,dlg=h783Dialog('Mass add teams','Paste one team per line, optionally with a pool. Existing teams and rosters are never replaced. Apply the same team list to one or more seasons.');
+ const input=ciEl('textarea');input.rows=8;input.placeholder='Team,Pool\nTeam A,Pool 1\nTeam B,Pool 2';const file=ciEl('input');file.type='file';file.accept='.csv,.tsv,.txt';const target=h783TargetPicker('team',{season:seasonId}),status=ciEl('p','','mut'),result=ciEl('div');let plan=null;
+ const saveBtn=ciButton('Create teams',()=>{if(plan&&confirm('Create '+plan.n+' new teams?'))h783Commit({data:plan.d},ep,ver,status,dlg)},'h72-primary');saveBtn.disabled=true;
+ function invalidate(){plan=null;saveBtn.disabled=true;result.replaceChildren()}
+ function preview(){invalidate();try{const targets=target.values();if(!targets.length)throw Error('Select at least one season.');let rows=h783CSV(input.value);if(['team','teamname','name'].includes(h783Fold(rows[0]?.[0]).replace(/\s/g,'')))rows=rows.slice(1);if(!rows.length)throw Error('Enter team names.');const d=structuredClone(h783Data()),notes=[];let n=0;for(const t of targets){const se=d.seasons.find(x=>String(x.id)===String(t.id));if(!se)throw Error('Season unavailable.');for(const [name,pool=''] of rows){if(!name||name.length>100||pool.length>100){notes.push('Invalid team name or pool skipped.');continue}try{const q=h783Team(se,name,pool);if(q.created)n++;else notes.push(h75SeasonLabel(se)+': '+name+' already exists (kept).')}catch(e){notes.push(e.message)}}}plan={d,n};status.textContent=n+' teams ready to create · '+notes.length+' skipped';for(const s of notes.slice(0,100))result.append(ciEl('p',s,'mut'));saveBtn.disabled=!n}catch(e){status.textContent=e.message}}
+ file.onchange=async()=>{const f=file.files?.[0];if(f&&f.size<=1500000){input.value=await f.text();preview()}else status.textContent='Choose a file under 1.5 MB.'};input.oninput=invalidate;target.wrap.addEventListener('change',invalidate);dlg.append(ciField('Upload CSV / TSV',file),ciField('Team names and optional pools',input),ciEl('h3','Target seasons'),target.wrap,status,result);const actions=ciEl('div',null,'h783-actions');actions.append(ciButton('Preview teams',preview,'h72-primary'),saveBtn,ciButton('Cancel',()=>dlg.close(),'g'));dlg.append(actions);dlg.showModal();
+}
+function h783Review(kind){
+ if(role!=='admin'||!ready)return;const dlg=h783Dialog('Review duplicate '+(kind==='player'?'players':'records'),'Student numbers link records across seasons. Matching names with different numbers are only suggestions, never automatic merges. Existing historical attendance is not deleted.');
+ const all=h766Records(),rows=all.filter(r=>kind==='player'?r.player:r.official),groups=new Map(),host=ciEl('div',null,'h783-list');let flagged=0;
+ for(const r of rows){
+  const key=h783Fold(h762Name(r.p));if(key!=='unnamed student'){if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+  if(r.sn&&!r.conflict)continue;flagged++;const item=ciEl('article',null,'h783-review'),title=ciEl('div');title.append(ciEl('strong',h762Name(r.p,true)),ciEl('small',(r.sn||'Missing number')+(r.conflict?' · Conflicting details / repeat season record':''),'mut'));item.append(title);
+  for(const ref of r.refs){const line=ciEl('div',null,'h783-actions');line.append(ciEl('span',h75SeasonLabel(ref.se)+' · '+(ref.kind==='player'?ref.team?.name||'Player':'Official')+' · '+h762Name(ref.p)));line.append(ciButton('Open '+(ref.kind==='player'?'team roster':'officials'),()=>{dlg.close();v4Go(ref.se.id,ref.kind==='player'?'teams':'off')},'g'));item.append(line)}
+  if(r.officialEntries.length)item.append(ciButton('Review official record',()=>{dlg.close();h755RepairDialog(r.officialEntries[0])},'g'));
+  if(kind==='player'&&r.refs.some(x=>x.kind==='player'))item.append(ciButton('Verify player identity',()=>{dlg.close();h783RepairPlayer(r)},'g'));
+  if(r.sn)item.append(ciButton('Open student profile',()=>{dlg.close();h766StudentOpen(r)},'g'));host.append(item);
+ }
+ if(!flagged)host.append(ciEl('p','No missing student numbers or conflicting linked records.','mut'));
+ for(const group of groups.values())if(group.length>1){const item=ciEl('article',null,'h783-review');item.append(ciEl('strong','Possible duplicate name — verify numbers separately'));for(const r of group){const line=ciEl('div',null,'h783-actions');line.append(ciEl('span',h762Name(r.p)+' · '+(r.sn||'Missing number')),ciButton('View profile',()=>{dlg.close();h766StudentOpen(r)},'g'));item.append(line)}host.append(item)}
+ dlg.append(host,ciButton('Close',()=>dlg.close(),'g'));dlg.showModal();
+}
+function h783RepairPlayer(record){
+ if(!h783CanOpen())return;const ep=epoch,ver=version,dlg=h783Dialog('Verify player identity','Correct a verified student number or name. A person already appearing twice in a season needs manual roster review; this tool never removes player entries or rewrites past check-ins.');
+ const f=ciEl('input'),l=ciEl('input'),s=ciEl('input'),status=ciEl('p','','mut'),n=h783Name(record.p);f.value=n.f;l.value=n.l;s.value=record.sn||'';s.readOnly=!!record.sn;
+ const refs=record.refs.filter(x=>x.kind==='player').map(x=>({sid:x.se.id,tid:x.team.id,i:x.team.players.indexOf(x.p),original:x.p}));
+ dlg.append(ciField('Verified first name',f),ciField('Verified last name',l),ciField('Verified student number',s),status,ciButton('Save verified identity',()=>{
+  if(!h783Guard(ep,ver)){status.textContent='Workspace changed; reopen the review.';return}
+  const sn=h783Num(s.value),first=f.value.trim(),last=l.value.trim();if(!h783ValidNumber(sn)||!first||!last){status.textContent='Enter a valid number and full name.';return}
+  const d=structuredClone(h783Data()),index=h783Profiles(d),existing=index.get(sn);if(!record.sn&&existing?.sources.some(x=>refs.some(y=>x.kind==='player'&&x.se?.id===y.sid))){status.textContent='The number already appears in this season. Review the existing team rosters first.';return}
+  // New links must not silently change an existing numbered identity.
+  if(!record.sn&&['f','l'].some(k=>h783Values(existing,k).some(v=>h783Fold(v)!==h783Fold(k==='f'?first:last)))){status.textContent='The number belongs to a differently named record. Verify it before linking.';return}
+  if(!confirm('Confirm this verified identity. No attendance or team membership will be removed.'))return;
+  const p={s:sn,f:first,l:last};fixn(p);
+  for(const ref of refs){const team=d.seasons.find(x=>x.id===ref.sid)?.teams.find(x=>x.id===ref.tid),row=team?.players[ref.i];if(!row||JSON.stringify(row)!==JSON.stringify(ref.original)){status.textContent='Roster changed; reopen the review.';return}Object.assign(row,p)}
+  if(record.sn&&d.masterPlayers[sn])Object.assign(d.masterPlayers[sn],p);
+  else if(!Object.hasOwn(d.masterPlayers,sn))Object.defineProperty(d.masterPlayers,sn,{value:{...p},writable:true,configurable:true,enumerable:true});
+  h783Commit({data:d},ep,ver,status,dlg);
+ },'h72-primary'),ciButton('Cancel',()=>dlg.close(),'g'));dlg.showModal();
+}
+function h783PlayerSelection(main){
+ const d=ciEl('details',null,'h762-selection h783-player-selection'),body=ciEl('div',null,'h783-selection-body');d.append(ciEl('summary','Attendance PDF selection'),body);main.append(d);
+ const ss=ciSelect(S.seasons.map(se=>[String(se.id),h75SeasonLabel(se)]),String(S.seasons.find(se=>String(se.id)===String(h72Selected))?.id||S.seasons[0]?.id||'')),team=ciSelect([]),q=ciEl('input'),area=ciEl('div',null,'h783-list'),status=ciEl('p','','mut');q.type='search';q.placeholder='Search name or student number';
+ body.append(ciEl('p','Choose players to include in new player attendance PDFs. This does not change the roster or live check-in. Existing PDF snapshots are retained.','mut'),ciField('Season',ss),ciField('Team',team),ciField('Search',q),status);
+ let checked=new Map(),initial=new Map(),ep=epoch,ver=version;const selectedSeason=()=>S.seasons.find(x=>String(x.id)===ss.value);
+ function records(){return (selectedSeason()?.teams||[]).flatMap((t)=>t.players.map((p,i)=>({p,t,key:JSON.stringify([t.id,i])})).filter(x=>h762Name(x.p)!=='Unnamed student'||h783Num(x.p.s)))}
+ function visible(){return records().filter(x=>(team.value==='all'||String(x.t.id)===team.value)&&h783Fold(h762Name(x.p)+' '+x.p.s).includes(h783Fold(q.value)))}
+ function changed(){return [...checked].some(([k,v])=>initial.get(k)!==v)}
+ function draw(){area.replaceChildren();const rows=visible();for(const {p,t,key} of rows){const label=ciEl('label',null,'h783-choice'),x=ciEl('input'),info=ciEl('div');x.type='checkbox';x.checked=checked.get(key)!==false;info.append(ciEl('strong',h762Name(p)),ciEl('small',(p.s||'No student number')+' · '+t.name,'mut'));label.append(x,info);x.onchange=()=>{checked.set(key,x.checked);update()};area.append(label)}if(!rows.length)area.append(ciEl('p','No matching roster records.','mut'));update()}
+ function update(){status.textContent=[...checked.values()].filter(Boolean).length+' of '+checked.size+' players selected'+(changed()?' · Unsaved selection':'');saveBtn.disabled=!changed()}
+ function load(){const se=selectedSeason();team.replaceChildren(new Option('All teams','all'),...(se?.teams||[]).map(t=>new Option(t.name,String(t.id))));checked=new Map(records().map(x=>[x.key,!x.p.h783PdfExcluded]));initial=new Map(checked);ep=epoch;ver=version;draw()}
+ const saveBtn=ciButton('Save PDF selection',()=>{if(!h783Guard(ep,ver)){status.textContent='Workspace changed or is saving. Reload this page first.';return}for(const {p,key} of records())p.h783PdfExcluded=checked.get(key)===false;initial=new Map(checked);save();update();toast('PDF selection queued for cloud saving')},'h72-primary');
+ const tools=ciEl('div',null,'h783-actions');tools.append(ciButton('Select visible',()=>{for(const {key} of visible())checked.set(key,true);draw()},'g'),ciButton('Deselect visible',()=>{for(const {key} of visible())checked.set(key,false);draw()},'g'),saveBtn,ciButton('Open player attendance sheets',()=>{if(changed()&&!confirm('Discard unsaved PDF selection?'))return;const se=selectedSeason();if(se)v4Go(se.id,'att')},'g'));body.append(tools,area);
+ ss.onchange=()=>{load()};team.onchange=q.oninput=draw;load();
+}
+function h783OpenSelection(main){const box=main.querySelector('.h762-selection');if(box){box.open=true;box.scrollIntoView({block:'start'})}}
+function h783BulkPanel(main,kind){
+ const players=kind==='player',p=h72Panel(players?'Player management':'Official management'),buttons=ciEl('div',null,'h783-actions');
+ if(!players)buttons.append(ciButton('Add official',()=>masterEdit(null),'h72-primary'));
+ buttons.append(ciButton('Mass add '+(players?'players':'officials'),()=>h783BulkOpen(kind),'h72-primary'),ciButton('Mass assign '+(players?'players':'officials'),()=>h783AssignOpen(kind),'g'));
+ if(players)buttons.append(ciButton('Mass add teams',()=>h783TeamsOpen(h72Selected),'g'));
+ buttons.append(ciButton('Review duplicate records',()=>h783Review(kind),'g'),ciButton('Attendance PDF selection',()=>h783OpenSelection(main),'g'));p.body.append(buttons);return p.panel;
+}
+// Replace legacy management UI only; leave the combined student profile and its
+// role/permission controls in place.
+v66Bulk=function(){h783BulkOpen('official')};
+v67MassAssign=function(){h783AssignOpen('official')};
+const h783DrawBase=masterDraw;
+masterDraw=function(main){
+ h783DrawBase(main);if(!masterPage||h73Route==='student-profile'||role!=='admin'||!ready)return;
+ if(h781DirectoryMode!=='officials-directory')main.querySelector('.h762-selection')?.remove();
+ if(h781DirectoryMode==='players-directory'){main.insertBefore(h783BulkPanel(main,'player'),main.querySelector('.h762-metrics')?.nextSibling||null);h783PlayerSelection(main)}
+};
+const h783TeamsBase=h70Teams;
+h70Teams=function(main){
+ h783TeamsBase(main);
+ const se=cur();if(role!=='admin'||!se||main.querySelector('.h783-team-tools'))return;
+ const controls=ciEl('div',null,'h783-actions h783-team-tools');controls.append(ciButton('Mass add teams',()=>h783TeamsOpen(se.id),'h72-primary'),ciButton('Mass add players across teams',()=>h783BulkOpen('player',{season:se.id}),'g'),ciButton('Mass assign players',()=>h783AssignOpen('player'),'g'));
+ const fold=main.querySelector('.h781-team-fold');if(fold)fold.before(controls);else main.prepend(controls);
+};
+// New attendance sheet snapshots preserve the chosen subset even after later
+// roster changes. The historical sheets lacking snapshots keep their old path.
+function h783PdfSnapshot(se,courts){
+ const ids=new Set(courts.flat().filter(Boolean));return Object.fromEntries(se.teams.filter(t=>ids.has(t.id)).map(t=>[t.id,{id:t.id,name:t.name,players:t.players.filter(p=>!p.h783PdfExcluded).map(p=>({f:p.f,l:p.l,n:p.n,g:p.g,s:p.s}))}]));
+}
+
 
 setInterval(ciRefresh,2000);
 
