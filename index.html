@@ -829,7 +829,7 @@ body.h72-lab:not([data-h755-nav=top]) #h69-overlay.h69-open{z-index:144!importan
 </style>
 
 <style id="h767-styles">
-.h69-nav button.h767-nav-heading,.h765-preview-link.h767-nav-heading{font-size:.79rem!important;text-transform:uppercase;letter-spacing:.055em;font-weight:800!important;min-height:38px;padding-left:12px!important;border-radius:7px}
+.h69-nav button.h767-nav-heading,.h765-preview-link.h767-nav-heading{text-transform:none;letter-spacing:normal;font-weight:650!important;min-height:35px;padding-left:12px!important;border-radius:7px}
 .h69-nav button.h767-nav-heading span{font-weight:inherit}
 .h767-drag-grip{display:flex;align-items:center;justify-content:center;width:28px;height:38px;cursor:grab;color:var(--mut);border-radius:6px}
 .h767-drag-grip:active{cursor:grabbing}.h767-dragging{opacity:.55}.h767-drop{outline:2px dashed var(--h74-action,#b93f11);outline-offset:-2px}
@@ -1137,6 +1137,35 @@ body.h69-live #cloudbar .portal-role{color:inherit;opacity:.8}
 </style>
 <style>
 .h788-defer{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-weight:650}.h788-defer input{width:auto!important;margin:0}.h788-manual-list{display:grid;gap:12px;margin:12px 0}.h788-manual-game{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);display:grid;gap:10px}.h788-manual-game .h787-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.h788-manual-game button{justify-self:start}.h787-editor [hidden]{display:none!important}
+</style>
+<style id="h789-styles">
+.h69-nav button.h767-nav-heading,.h765-preview-link.h767-nav-heading{letter-spacing:normal!important;text-transform:none!important;font-size:inherit!important}
+body.h72-lab[data-h74-theme] .h69-nav button.h767-nav-heading{font-size:12.5px!important;letter-spacing:normal!important;text-transform:none!important}
+.h789-default-check{display:flex;align-items:center;gap:7px;font-size:.78rem;line-height:1.3;grid-column:2/-1;margin:0;padding:2px 0;color:var(--mut);white-space:normal}
+.h789-default-check input{width:16px!important;height:16px!important;flex:none;margin:0!important;accent-color:var(--h763-action,#1e65a0)}
+.h74-nav-section.h789-default-heading{text-transform:none;letter-spacing:normal;cursor:pointer;font-size:12.5px;line-height:1.3;font-weight:650}
+.h74-nav-section.h789-default-heading:hover{text-decoration:underline}
+.h765-page-row>.h789-default-check{grid-column:2/-1}.h773-role-page>.h789-default-check{grid-column:1/-1}
+@media(max-width:760px){.h789-default-check{grid-column:1/-1}}
+</style>
+<style id="h789-playoff-style">
+.h74-nav-section,.h767-nav-heading{letter-spacing:normal!important;text-transform:none!important}
+dialog.h789-playoff-dialog{width:min(1100px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:92dvh}
+.h789-playoff-days{display:grid;gap:14px;margin:14px 0}
+.h789-playoff-day{border:1px solid var(--line,#d6d6d6);border-radius:12px;padding:14px;min-width:0}
+.h789-playoff-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.h789-playoff-head>p{flex:1 1 280px;margin:0}
+.h789-playoff-commands{display:flex;flex-wrap:wrap;gap:6px}
+.h789-playoff-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.h789-playoff-fields .lbl{min-width:0}
+.h789-playoff-fields input,.h789-playoff-fields select,.h789-playoff-slot select{width:100%;min-width:0;max-width:100%}
+.h789-playoff-courts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.h789-playoff-slot{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line,#bbb);border-radius:9px;padding:10px;min-width:0;min-height:110px;justify-content:space-between}
+.h789-playoff-slot.occupied{border-style:solid}
+.h789-playoff-slot.h789-drop{outline:3px solid var(--accent,#2b71a1);outline-offset:2px}
+.h789-playoff-game{display:grid;gap:5px;overflow-wrap:anywhere;padding:8px 4px}
+.h789-playoff-game[draggable=true]{cursor:grab}
+.h789-playoff-game[draggable=true]:active{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -2874,9 +2903,9 @@ function h73Shell(){
  if(admin){
   items.push(['overview','Overview','home',h72ShowOverview],['directory','Students','directory',()=>h781OpenDirectory('directory')],['players-directory','All Players','teams',()=>h781OpenDirectory('players-directory')],['officials-directory','All Officials','off',()=>h781OpenDirectory('officials-directory')],['seasons','Seasons & programs','layers',h72ShowSeasons],['registrations','Registration forms','file',h760Open],['registration-review','Submissions & team builder','directory',()=>h769OpenReg('registration-review')],['registration-settings','Registration settings','settings',()=>h769OpenSettings('registration-settings')],['checkin','Match-day Check-in','att',ciOpen],['pre-excused','Advance excused absences','calendar',h777Open]);
   for(const id of ['teams','off','att','ros','hrs']){const t=CFG.tabs.find(t=>t.id===id);if(!t)continue;const l={teams:'Teams',off:'Assigned officials',att:'Attendance sheets',ros:'Rosters',hrs:'Hours register'}[id];items.push([id,l,id,()=>h75SeasonRoute(id)])}
-  items.push(['approvals','Approvals','accounts',()=>h73AdminRoute('approvals')],['schedule','Schedule','calendar',()=>h73AdminRoute('schedule',h75AdminSeason())],['accounts','Accounts & access','accounts',openAccounts],['announcement','Announcements','notice',()=>openNoticeAdmin(true)],['signin-notice','Sign-in notice','notice',()=>v60NoticeAdmin(true)],['reports','Reports','file',()=>h75SeasonRoute('reports')],['my-profile','My Profile','off',()=>h73AdminRoute('my-profile')],['settings','Settings overview','settings',()=>h769OpenSettings('settings')]);for(const [id,label,icon] of H769_SETTINGS.slice(1))items.push([id,label,icon,()=>h769OpenSettings(id)]);
+  items.push(['approvals','Approvals','accounts',()=>h73AdminRoute('approvals')],['schedule','Calendar','calendar',()=>h789GoSchedule('calendar')],['schedule-scores','Scores / Standings','chart-no-axes-column',()=>h789GoSchedule('scores')],['schedule-playoffs','Playoffs','trophy',()=>h789GoSchedule('playoffs')],['schedule-generator','Matchday Generator','calendar-plus',()=>h789GoSchedule('generator')],['accounts','Accounts & access','accounts',openAccounts],['announcement','Announcements','notice',()=>openNoticeAdmin(true)],['signin-notice','Sign-in notice','notice',()=>v60NoticeAdmin(true)],['reports','Reports','file',()=>h75SeasonRoute('reports')],['my-profile','My Profile','off',()=>h73AdminRoute('my-profile')],['settings','Settings overview','settings',()=>h769OpenSettings('settings')]);for(const [id,label,icon] of H769_SETTINGS.slice(1))items.push([id,label,icon,()=>h769OpenSettings(id)]);
  }else{
-  for(const [id,l,icon] of [['overview','Overview','home'],['hours','My Hours & Attendance','hrs'],['schedule','Schedule','calendar'],['profile','My Profile','directory']])items.push([id,l,icon,()=>h73GoOfficial(id)]);
+  for(const [id,l,icon] of [['overview','Overview','home'],['hours','My Hours & Attendance','hrs'],['schedule','Calendar','calendar'],['schedule-scores','Scores / Standings','chart-no-axes-column'],['schedule-playoffs','Playoffs','trophy'],['profile','My Profile','directory']])items.push([id,l,icon,()=>id==='schedule'||id.startsWith('schedule-')?h789GoSchedule(id==='schedule'?'calendar':id.slice(9)):h73GoOfficial(id)]);
   if(h782NavAccess())items.push(['checkin',h765MemberLabel('checkin'),'att',ciOpen]);
  }
  const sig=JSON.stringify([role,designation,active,items.map(x=>x.slice(0,3)),base?.id]);if(nav.dataset.h73Sig!==sig){nav.dataset.h73Sig=sig;nav.replaceChildren(ciEl('div',admin?'Executive workspace':'Officials workspace','h69-group'));for(const [id,label,icon,fn] of items){const b=ciButton(label,()=>{if(!ready||!v4CanNavigate())return;h69SetDrawer(false);if(id!=='checkin'&&id!=='accounts')h73CloseExternal();fn()},'');b.dataset.h73Nav=id;b.replaceChildren();b.insertAdjacentHTML('afterbegin',h72Icon(icon));b.append(ciEl('span',label));if(active===id)b.setAttribute('aria-current','page');nav.append(b)}}
@@ -2978,7 +3007,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match-day Check-in',['checkin'],true,'h778_checkin'],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.8.8'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.8.9'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -3743,7 +3772,7 @@ function h763Settings(main){
    group.setAttribute('aria-label','Move '+h763PageNames[page.id]);if(h772DirectAdmin(page.id)){group.disabled=true;pageName.disabled=true}group.onchange=()=>{if(group.value==='__standalone'){if(h771Standalone(groups,g,page))commit();return}if(group.value!==g.id&&h767MovePage(groups,page.id,group.value))commit()};
    const ico=h764IconButton(Object.entries(h763Icons),page.icon,'navigation',id=>{page.icon=id;commit()}),mode=ciSelect([['page','Page with icon'],['section','Icon-free heading']],page.asSection?'section':'page');mode.onchange=()=>{page.asSection=mode.value==='section';commit()};
    const prev=h760Btn('↑',()=>{[g.pages[j-1],g.pages[j]]=[g.pages[j],g.pages[j-1]];commit()}),next=h760Btn('↓',()=>{[g.pages[j+1],g.pages[j]]=[g.pages[j],g.pages[j+1]];commit()});prev.disabled=j===0;next.disabled=j===g.pages.length-1;prev.setAttribute('aria-label','Move '+page.label+' up');next.setAttribute('aria-label','Move '+page.label+' down');
-   r.append(h772DirectAdmin(page.id)?ciEl('span','↗','mut'):h767Grip(r,page,g,groups,commit),label,ciField('Move to',group));if(!g.standalone){r.append(ciField('Display as',mode));if(!page.asSection)r.append(ico);r.append(prev,next)}box.append(r)
+   r.append(h772DirectAdmin(page.id)?ciEl('span','↗','mut'):h767Grip(r,page,g,groups,commit),label,ciField('Move to',group));if(!g.standalone){r.append(ciField('Display as',mode));if(!page.asSection)r.append(ico);r.append(prev,next,h789DefaultCheck(g,page,commit))}box.append(r)
   }
   if(!g.pages.length)box.append(h776Text("t_052967c1db4b05",'p','Drop pages here or choose this section from a page’s Move to menu.','mut'));
   if(!g.standalone)h767Drop(box,g.id,groups,commit);area.append(box)
@@ -3935,7 +3964,7 @@ function h765TemplateEditor(record=null,preset='personal',copy=false){
     up.setAttribute('aria-label','Move '+p.label+' up');down.setAttribute('aria-label','Move '+p.label+' down');hide.setAttribute('aria-label','Hide '+p.label);actions.append(up,down,hide);
     const title=ciEl('div',null,'h765-page-name');title.append(ciEl('small',h765Pages[p.id][0],'mut'),ciField('Page name',label));
     const req=h765Pages[p.id][2];if(req)title.append(ciEl('small',req==='checkin'?'Requires check-in permission':'Requires '+h765Pages[p.id][0]+' permission','mut'));
-    item.append(h767Grip(item,p,g,groups,draw),title,ciField('Move to section',move),h767ModeField(p,draw),...(p.asSection?[]:[icon]),actions);box.append(item)
+    item.append(h767Grip(item,p,g,groups,draw),title,ciField('Move to section',move),h767ModeField(p,draw),...(p.asSection?[]:[icon]),actions,h789DefaultCheck(g,p,draw));box.append(item)
    }h767Drop(box,g.id,groups,draw);left.append(box)
   }
   preview();
@@ -4784,7 +4813,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)h77Poll()}
 /* 7.7.3: role navigation policies, direct Schedule/Profile tabs, request decisions. */
 let h772MemberPolicy=null,h772AdminPolicy={},h772AdminNavBusy=false,h772AdminNavWhen=0,h772RequestFilter='pending',h772EditorRole='admin';
 const H772_ADMIN_REQUIRED=new Set(['overview','my-profile','settings','settings-navigation','accounts','roles']);
-function h772DirectAdmin(id){return id==='schedule'||id==='my-profile'}
+function h772DirectAdmin(id){return id==='my-profile'}
 function h772AdminHidden(id){return !H772_ADMIN_REQUIRED.has(id)&&h772AdminPolicy?.[id]===false}
 function h772DirectGroups(groups,required,labels){
  const out=groups.map(g=>({...g,pages:g.pages.map(p=>({...p}))}));
@@ -4845,7 +4874,7 @@ function h772RoleNavEditor(root,org){
   const template=r.layout,listed=new Set(template?.groups?.flatMap(g=>(g.pages||[]).map(p=>p.id))||[]),list=ciEl('div',null,'h772-nav-list');
   const required=id=>isAdmin()?H772_ADMIN_REQUIRED.has(id):id==='profile';
   const permitted=id=>isAdmin()||h765RoleAllowed(id,r);
-  const inherited=id=>isAdmin()||id==='profile'||id==='schedule'||!template||listed.has(id);
+  const inherited=id=>isAdmin()||id==='profile'||id==='schedule'||id.startsWith('schedule-')&&(!template||listed.has('schedule'))||!template||listed.has(id);
   const shown=id=>permitted(id)&&(required(id)||local[id]===true||(local[id]!==false&&inherited(id)));
   const visPicker=(id,label)=>{const select=ciSelect(id==='checkin'&&!isAdmin()?[['default','When assigned'],['show','Always show'],['hide','Assigned only']]:[['default','Follow default'],['show','Show'],['hide','Hide']],required(id)?'show':local[id]===true?'show':local[id]===false?'hide':'default');select.disabled=required(id)||!permitted(id)||busy;select.setAttribute('aria-label',label+' visibility');select.onchange=()=>{if(select.value==='default')delete local[id];else local[id]=select.value==='show';change();draw()};return select};
   for(const [id,label] of raw){const row=ciEl('div',null,'h772-nav-row'),words=ciEl('div');words.append(ciEl('strong',label),ciEl('small',required(id)?'Always available':!permitted(id)?'Role permission required':shown(id)?'Shown':'Hidden','mut'));row.append(words,visPicker(id,label));list.append(row)}
@@ -4856,9 +4885,9 @@ function h772RoleNavEditor(root,org){
   nav.onchange=()=>{draft.navigation=nav.value;touch()};
   heading.append(ciEl('h3','Sections & pages'),ciField('Navigation location',nav));
   const expand=ciButton('Expand all',()=>{collapsed.clear();draw()},'g'),collapse=ciButton('Collapse all',()=>{ordered.forEach(g=>collapsed.add(g.id));draw()},'g'),add=ciButton('Add section',()=>{if(ordered.length>=32)return toast('Maximum 32 sections.');ordered.push({id:'section_'+crypto.randomUUID().replaceAll('-',''),name:'New section',standalone:false,pages:[]});touch()},'g');
-  const tools=ciEl('div',null,'h760-actions');tools.append(expand,collapse,add);arrangement.append(heading,tools,h776Text("t_1ec261f3075cee",'p','Use the arrows to reorder sections or pages. Move pages between sections or make them standalone; Schedule and My Profile remain standalone.','mut'));
+  const tools=ciEl('div',null,'h760-actions');tools.append(expand,collapse,add);arrangement.append(heading,tools,h776Text("t_1ec261f3075cee",'p','Use the arrows to reorder sections or pages. Choose a default page to open when its section is clicked. My Profile remains standalone.','mut'));
   const move=(a,i,j)=>{if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];touch()};
-  const fixed=id=>['schedule','profile','checkin'].includes(id);
+  const fixed=id=>['profile','checkin'].includes(id);
   const removeEmpty=g=>{if(g.standalone&&!g.pages.length){ordered.splice(ordered.indexOf(g),1);collapsed.delete(g.id)}};
   const button=(label,fn,disabled=false)=>{const b=ciButton(label,fn,'g');b.disabled=disabled||busy;return b};
   for(const [i,g] of ordered.entries()){
@@ -4879,7 +4908,7 @@ function h772RoleNavEditor(root,org){
      dest.onchange=()=>{if(dest.value===g.id)return;if(dest.value==='__solo'){if(ordered.length>=32)return toast('Maximum 32 sections.');g.pages.splice(j,1);ordered.splice(i+1,0,{id:'solo_'+p.id+'_'+crypto.randomUUID().replaceAll('-',''),name:p.label,standalone:true,pages:[p]});removeEmpty(g);touch();return}const to=ordered.find(x=>x.id===dest.value&&!x.standalone);if(!to)return;g.pages.splice(j,1);to.pages.push(p);removeEmpty(g);touch()};
      const icon=ciEl('div',null,'h760-actions');if(!g.standalone){const mode=ciSelect([['page','Page with icon'],['section','Icon-free heading']],p.asSection?'section':'page');mode.onchange=()=>{p.asSection=mode.value==='section';touch()};icon.append(mode);if(!p.asSection)icon.append(h764IconButton(Object.entries(h763Icons),p.icon,'navigation',id=>{p.icon=id;touch()}))}
      const arrows=ciEl('div',null,'h760-actions');if(!g.standalone)arrows.append(button('↑',()=>move(g.pages,j,j-1),j===0),button('↓',()=>move(g.pages,j,j+1),j===g.pages.length-1));
-     row.append(words,ciField('Visibility',visPicker(p.id,p.label)),ciField('Move to',dest),icon,arrows);pages.append(row)
+     row.append(words,ciField('Visibility',visPicker(p.id,p.label)),ciField('Move to',dest),icon,arrows);if(!g.standalone)row.append(h789DefaultCheck(g,p,touch));pages.append(row)
     }box.append(pages)
    }arrangement.append(box)
   }
@@ -5572,7 +5601,7 @@ async function h779AdminMutation(action,payload={}){
   return data;
  }finally{ciBusy=false}
 }
-function h779Identity(a){const el=ciEl('div',null,'h779-agent-name');el.append(ciEl('strong',a.username||'Unnamed account'),ciEl('small',a.role_name||'Official','mut'));return el}
+function h779Identity(a){const el=ciEl('div',null,'h779-agent-name');el.append(ciEl('strong',a.displayName||a.username||'Unnamed account'),ciEl('small',(a.role_name||'Official')+(a.displayName?'':' - Name not linked'),'mut'));return el}
 function h779Search(placeholder){const el=ciEl('input');el.type='search';el.placeholder=placeholder;el.setAttribute('aria-label',placeholder);return el}
 function h779Dialog(title,subtitle){
  const d=ciEl('dialog',null,'h779-dialog'),header=ciEl('div',null,'h779-dialog-head'),copy=ciEl('div');copy.append(ciEl('h2',title),ciEl('p',subtitle,'mut'));header.append(copy,ciButton('Close',()=>d.close()));d.append(header);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();return d;
@@ -5585,21 +5614,27 @@ function h779DutyButtons(value,action,label){
  return wrap;
 }
 function h779DrawDutyList(container,accounts,draft,query,filter,action){
- container.replaceChildren();const q=query.trim().toLowerCase();
- const ordered=[...accounts].sort((a,b)=>Number(!!draft[b.id])-Number(!!draft[a.id])||String(a.username||'').localeCompare(String(b.username||'')));
- for(const a of ordered){const val=draft[a.id]||'none';if(q&&![a.username,a.role_name].join(' ').toLowerCase().includes(q))continue;if(filter==='assigned'&&val==='none'||filter==='available'&&val!=='none')continue;const row=ciEl('div',null,'h779-duty-row');row.append(h779Identity(a),h779DutyButtons(val,v=>action(a,v),a.username||'account'));container.append(row)}
- if(!container.children.length)container.append(ciEl('p',accounts.length?'No matching agents.':'No member accounts available.','mut'));
+ const drawToken=(container.h789DrawToken||0)+1;container.h789DrawToken=drawToken;const scroll=container.scrollTop,focused=document.activeElement?.closest?.('[data-h789-agent]')?.dataset.h789Agent,scope=document.activeElement?.dataset.scope;
+ container.replaceChildren();if(!accounts.length){container.append(ciEl('p','No member accounts available.','mut'));return}
+ if(h789CheckinLinks===null&&!h789CheckinError){container.append(ciEl('p','Loading linked names…','mut'));void h789LoadCheckinLinks().then(()=>{if(container.isConnected&&container.h789DrawToken===drawToken&&ready&&role==='admin')h779DrawDutyList(container,accounts,draft,query,filter,action)});return}
+ const q=query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean),names=h789CheckinNames(accounts);
+ if(h789CheckinError){const message=ciEl('p','Names unavailable. Showing account usernames until you reconnect.','mut');message.append(ciButton('Retry names',()=>{h789CheckinError='';h789CheckinLinks=null;h779DrawDutyList(container,accounts,draft,query,filter,action)},'g'));container.append(message)}
+ const ordered=h789OrderAgents(names,draft,filter);
+ let count=0;
+ for(const a of ordered){const val=draft[a.id]||'none';if(!q.every(part=>[a.displayName,a.username,a.role_name].join(' ').toLocaleLowerCase().includes(part)))continue;const row=ciEl('div',null,'h779-duty-row');row.dataset.h789Agent=String(a.id);row.append(h779Identity(a),h779DutyButtons(val,v=>action(a,v),a.displayName||a.username||'account'));container.append(row);count++}
+ if(!count)container.append(ciEl('p','No matching agents.','mut'));container.scrollTop=scroll;
+ if(focused&&scope){const row=[...container.querySelectorAll('[data-h789-agent]')].find(x=>x.dataset.h789Agent===focused);row?.querySelector('[data-scope="'+scope+'"]')?.focus({preventScroll:true})}
 }
 function h779PlanModal(){
  if(!ready||role!=='admin'||h779PlanDialog?.open)return;
  const d=h779PlanDialog=h779Dialog('Plan match-day check-in','Save agent duties for a future match day without opening check-in.');
- const seasonOptions=(S.seasons||[]).filter(s=>!s.arch).map(s=>[s.id,s.sport+' - '+s.name]),season=ciSelect(seasonOptions,seasonOptions.some(x=>x[0]===S.cur)?S.cur:seasonOptions[0]?.[0]),day=ciSelect([]),filters=ciEl('div',null,'h779-toolbar'),search=h779Search('Search member accounts'),list=ciEl('div',null,'h779-agent-list'),status=ciEl('p','','mut'),foot=ciEl('div',null,'h779-dialog-foot'),counter=ciEl('strong','');
+ const seasonOptions=(S.seasons||[]).filter(s=>!s.arch).map(s=>[s.id,s.sport+' - '+s.name]),season=ciSelect(seasonOptions,seasonOptions.some(x=>x[0]===S.cur)?S.cur:seasonOptions[0]?.[0]),day=ciSelect([]),filters=ciEl('div',null,'h779-toolbar'),search=h779Search('Search name or account'),filter=ciSelect(h789AgentFilters(),'all'),list=ciEl('div',null,'h779-agent-list'),status=ciEl('p','','mut'),foot=ciEl('div',null,'h779-dialog-foot'),counter=ciEl('strong','');
  let draft={},saving=false;
  const save=ciButton('Save match-day plan',async()=>{if(saving||!day.value)return;saving=true;save.disabled=true;status.textContent='Saving plan…';try{await h779AdminMutation('save_plan',{season:season.value,day:day.value,staff:h779List(draft)});h779Drafts.delete(h779Key(season.value,day.value));if(ciDialog?.open)ciDraw();status.textContent='Match-day plan saved.';toast('Match-day plan saved')}catch(err){status.textContent=err.message;status.className='ci-error'}finally{saving=false;save.disabled=!day.value}},'ci-green');
- function draw(){h779DrawDutyList(list,h779Accounts(ciState),draft,search.value,'all',(a,v)=>{if(v==='none')delete draft[a.id];else draft[a.id]=v;draw()});counter.textContent=Object.keys(draft).length+' assigned';save.disabled=saving||!day.value||ciState.assignment_ready!==true}
+ function draw(){h779DrawDutyList(list,h779Accounts(ciState),draft,search.value,filter.value,(a,v)=>{if(v==='none')delete draft[a.id];else draft[a.id]=v;draw()});counter.textContent=Object.keys(draft).length+' assigned';save.disabled=saving||!day.value||ciState.assignment_ready!==true}
  function load(){draft=h779CopyDraft(ciState,season.value,day.value);status.textContent=day.value?'':'No future scheduled match days available.';draw()}
  function days(){const se=(S.seasons||[]).find(x=>String(x.id)===season.value);day.replaceChildren();for(const x of se?.hr?.days||[])if(x.status==='Scheduled'&&!(h778Active()&&String(ciState.season)===season.value&&String(ciState.day)===String(x.id)))day.add(new Option(x.name+' - '+x.date,x.id));load()}
- season.onchange=days;day.onchange=load;search.oninput=draw;filters.append(ciField('Season',season),ciField('Match day',day));foot.append(counter,save);d.append(filters,search,list,status,foot);days();if(ciState.assignment_ready!==true)h779AdminMutation('read').then(()=>{if(d.open)days()}).catch(err=>{if(d.open)status.textContent=err.message});
+ season.onchange=days;day.onchange=load;search.oninput=filter.onchange=draw;filters.append(ciField('Season',season),ciField('Match day',day));foot.append(counter,save);const peopleTools=ciEl('div',null,'h779-toolbar');peopleTools.append(search,filter);d.append(filters,peopleTools,list,status,foot);days();if(ciState.assignment_ready!==true)h779AdminMutation('read').then(()=>{if(d.open)days()}).catch(err=>{if(d.open)status.textContent=err.message});
 }
 h778StaffEditor=function(s,preparing,seasonSelect,daySelect){
  const box=ciEl('section',null,'ci-card h778-duty-card h779-team'),head=ciEl('div',null,'h778-duty-head'),title=ciEl('div'),tools=ciEl('div',null,'h779-toolbar');
@@ -5607,14 +5642,14 @@ h778StaffEditor=function(s,preparing,seasonSelect,daySelect){
  const count=ciEl('span','','h778-duty-count');head.append(title,count);box.append(head);
  if(!preparing){tools.append(ciButton('Plan a future match day',h779PlanModal));box.append(tools)}
  if(s.assignment_ready!==true){const msg=ciEl('p',h780CheckinError||(Array.isArray(s.accounts)?'Check-in assignment service needs the 7.8.1 SQL update. Install it, then retry.':'Loading check-in assignments…'),'ci-error');box.append(msg,ciButton('Retry',async()=>{msg.textContent='Connecting…';try{await h779AdminMutation('read');h780CheckinError=''}catch(err){h780CheckinError=err.message;msg.textContent=err.message}}));return box}
- const search=h779Search('Search member accounts'),filter=ciSelect([['all','All accounts'],['assigned','Assigned'],['available','Unassigned']],'all'),controls=ciEl('div',null,'h779-toolbar'),list=ciEl('div',null,'h779-agent-list'),status=ciEl('p','','mut');search.value=h780StaffSearch;filter.value=h780StaffFilter;controls.append(search,filter);box.append(controls,list,status);
+ const search=h779Search('Search name or account'),filter=ciSelect(h789AgentFilters(),'all'),controls=ciEl('div',null,'h779-toolbar'),list=ciEl('div',null,'h779-agent-list'),status=ciEl('p','','mut');search.value=h780StaffSearch;filter.value=h780StaffFilter;controls.append(search,filter);box.append(controls,list,status);
  const key=()=>h779Key(seasonSelect?.value,daySelect?.value);
  const getDraft=()=>preparing?h779CopyDraft(ciState,seasonSelect?.value,daySelect?.value):{...(ciState.staff||{})};
  let draft=getDraft(),saving=false;
  const draw=()=>{count.textContent=Object.keys(draft).length+' assigned - '+h779Accounts(ciState).length+' accounts';h779DrawDutyList(list,h779Accounts(ciState),draft,search.value,filter.value,async(a,v)=>{
   if(preparing){if(!daySelect?.value){status.textContent='Choose a match day first.';return}if(v==='none')delete draft[a.id];else draft[a.id]=v;h779SetDraft(seasonSelect.value,daySelect.value,draft);draw();return}
   if(saving||ciBusy){status.textContent='Another assignment is saving…';return}
-  saving=true;status.textContent='Updating '+(a.username||'agent')+'…';try{await h779AdminMutation('assign_staff',{session:ciState.session,user:a.id,scope:v});toast('Check-in duty updated')}catch(err){status.textContent=err.message;status.className='ci-error'}finally{saving=false}
+  saving=true;status.textContent='Updating '+(a.displayName||a.username||'agent')+'…';try{await h779AdminMutation('assign_staff',{session:ciState.session,user:a.id,scope:v});toast('Check-in duty updated')}catch(err){status.textContent=err.message;status.className='ci-error'}finally{saving=false}
  });};
  if(preparing){
   const choose=()=>{h779PrepareKey=key();draft=getDraft();draw()};seasonSelect?.addEventListener('change',choose);daySelect?.addEventListener('change',choose);choose();
@@ -6393,7 +6428,7 @@ function h787SyncBracket(se){const nodes=se.h787Playoffs?.nodes||[],winners=new 
 function h787PlayoffGenerator(se){if(se.arch||h784Hidden(se))return toast('Choose an active or not scheduled season.');if(se.h787Playoffs?.nodes?.length)return toast('A bracket already exists for this season.');const d=h787Open('Create playoff bracket','Seed teams from standings and preview all fixtures before publishing.'),name=h787Input('text','Season Playoffs'),qual=h787Input('number',4,2,32),mode=ciSelect([['overall','Overall standings'],['pools','Two pools - championship in centre']]),standings=h787Standings(se),poolNames=[...new Set(standings.map(x=>x.pool))],poolBox=ciEl('div',null,'h787-checks'),pools=poolNames.map((label,i)=>{const x=h787Input('checkbox');x.checked=i<2;const l=ciEl('label');l.append(x,ciEl('span',label));poolBox.append(l);return {label,x}}),grid=ciEl('div',null,'h787-grid');grid.append(ciField('Bracket name',name),ciField('Seeding',mode),ciField('Qualifiers (per selected pool or overall)',qual));d.append(grid,ciField('Pools (select two for pool bracket)',poolBox));const f=h788PlanOptions(se,d);h787Preview(d,[name,qual,mode,...pools.map(p=>p.x),...f.controls],preview=>{const count=+qual.value;if(!Number.isInteger(count)||count<2||count>32)throw Error('Select between 2 and 32 qualifiers.');const selected=pools.filter(p=>p.x.checked);if(mode.value==='pools'&&selected.length!==2)throw Error('Choose exactly two pools.');const groups=mode.value==='pools'?selected.map(p=>({label:p.label,teams:standings.filter(x=>x.pool===p.label).slice(0,count)})):[{label:'Overall',teams:standings.slice(0,count)}];if(groups.some(g=>g.teams.length<count))throw Error('Not enough teams for the selected qualifier count.');const nodes=h787BuildBracket(groups),cfg=f.get(),plan=h788PlanNodes(nodes,cfg);for(const g of groups)preview.append(ciEl('p',g.label+': '+g.teams.map((t,i)=>(i+1)+'. '+t.name).join(' · ')));preview.append(ciEl('strong',nodes.length+' games - '+plan.length+' match days'));for(const row of plan)preview.append(ciEl('p',h788DateLabel(row)+' - '+row.nodes.map(n=>n.label+' ('+n.id.replace('game-','Game ')+')').join(' | ')));return {name:name.value.trim()||'Season Playoffs',groups:groups.map(g=>g.label),nodes,plan,cfg}},(p,ep,ver,err)=>h787Update(d,ep,ver,se,err,()=>h788InstallBracket(se,p)));d.showModal()}
 function h787BracketPanel(se,admin){const panel=h72Panel(se.h787Playoffs?.name||'Playoffs'),br=se.h787Playoffs;if(!br?.nodes?.length){panel.body.append(ciEl('p','No playoff bracket has been created for this season.','mut'));if(admin)panel.body.append(ciButton('Generate playoff bracket',()=>h787PlayoffGenerator(se),'h72-primary'),ciButton('Manually add playoffs',()=>h788ManualBuilder(se),'g'));return panel.panel}const strip=ciEl('div',null,'h787-bracket-scroll'),board=ciEl('div',null,'h787-bracket');function card(n){const d=se.hr.days.find(x=>String(x.id)===n.dayId),p=d&&h787Courts(se,d).find(x=>x.court===n.court),r=p&&h787Result(d,p),z=h787Totals(r),el=ciEl('div',null,'h787-node');el.append(ciEl('small',n.id.replace('game-','Game ')+' - '+n.label,'h787-secondary'));for(const side of ['a','b']){const row=ciEl('div',null,'h787-team'+(z.winner===side?' won':''));row.append(ciEl('span',p?.[side==='a'?'home':'away']||'TBD'),ciEl('strong',r?String(h787League(se).scoreMode==='sets'?(side==='a'?z.wa:z.wb):(side==='a'?z.pa:z.pb)):'—'));el.append(row)}if(d){el.append(ciEl('small',h788DateLabel(d)+' - '+h782CourtLabel(n.court,h787Courts(se,d).length),'mut'));if(admin)el.append(ciButton(d.date?'Edit schedule':'Set date',()=>h788ScheduleDay(se,d),'g'))}if(admin&&p?.a&&p?.b&&!h782Cancelled(d.status)&&d.status!=='Postponed')el.append(ciButton(r?'Edit result':'Enter result',()=>h787ScoreDialog(se,d,p),'g'));return el}
  function side(s,reverse=false){const nodes=br.nodes.filter(n=>n.side===s),rounds=[...new Set(nodes.map(n=>n.round))].sort((a,b)=>reverse?b-a:a-b);for(const round of rounds){const col=ciEl('div',null,'h787-round'+(s==='champ'?' h787-champ':'')+(reverse?' h787-reversed':'')),matches=nodes.filter(n=>n.round===round);col.append(ciEl('h4',s==='champ'?'Championship':matches[0].label));for(const n of matches)col.append(card(n));board.append(col)}}
- if(br.groups.length===2){side('left');side('champ');side('right',true)}else side('single');strip.append(board);panel.body.append(ciEl('p',br.groups.join(' / ')+' - Single elimination','mut'),strip);if(admin&&br.h788Manual)panel.body.append(ciButton('Add manual playoff games',()=>h788ManualBuilder(se,true),'h72-primary'));if(admin)panel.body.append(ciButton('Remove unplayed bracket',()=>{const ids=new Set(br.nodes.map(n=>n.dayId)),matches=se.hr.days.filter(d=>ids.has(String(d.id)));if(matches.some(d=>Object.keys(d.h787Scores||{}).length||Object.keys(d.att||{}).length||d.checkin_records?.some(r=>!r.deleted_at)||d.status==='Completed'))return toast('The bracket has results or attendance. It cannot be removed automatically.');if(!h787Guard(epoch,version,se)||!confirm('Remove this unplayed bracket and its generated match days?'))return;se.hr.days=se.hr.days.filter(d=>!ids.has(String(d.id)));delete se.h787Playoffs;save();render()},'g h752-danger'));return panel.panel}
+ if(br.groups.length===2){side('left');side('champ');side('right',true)}else side('single');strip.append(board);panel.body.append(ciEl('p',br.groups.join(' / ')+' - Single elimination','mut'));if(admin)panel.body.append(ciButton('Plan playoff days & courts',()=>h789PlayoffPlanner(se),'h72-primary'));panel.body.append(strip);if(admin&&br.h788Manual)panel.body.append(ciButton('Add manual playoff games',()=>h788ManualBuilder(se,true),'h72-primary'));if(admin)panel.body.append(ciButton('Remove unplayed bracket',()=>{const ids=new Set(br.nodes.map(n=>n.dayId)),matches=se.hr.days.filter(d=>ids.has(String(d.id)));if(matches.some(d=>Object.keys(d.h787Scores||{}).length||Object.keys(d.att||{}).length||d.checkin_records?.some(r=>!r.deleted_at)||d.status==='Completed'))return toast('The bracket has results or attendance. It cannot be removed automatically.');if(!h787Guard(epoch,version,se)||!confirm('Remove this unplayed bracket and its generated match days?'))return;se.hr.days=se.hr.days.filter(d=>!ids.has(String(d.id)));delete se.h787Playoffs;save();render()},'g h752-danger'));return panel.panel}
 function h787BulkCreate(seasons){const d=h787Open('Mass add match days & events','Enter multiple dates or make a repeating series. Existing records are not overwritten.'),kind=ciSelect([['match','Match days'],['event','Calendar events']]),season=ciSelect([...h787SeasonOptions((S.seasons||[]).filter(s=>!s.arch&&!h784Hidden(s))),['all','All seasons (events only)']],seasons.length===1?String(seasons[0].id):undefined),base=h787Input('text','Match Day'),method=ciSelect([['list','List of dates'],['repeat','Repeating dates']]),list=ciEl('textarea'),start=h787Input('date',today()),end=h787Input('date',today()),from=h787Input('time',CFG.defaultStart||''),to=h787Input('time',CFG.defaultEnd||''),location=h787Input('text'),notes=ciEl('textarea'),courts=h787Input('number',3,1,6),type=ciSelect(CFG.types.map(t=>[t.n,t.n])),eventType=ciSelect(H781_EVENT_TYPES.map(x=>[x[0],x[1]]),'other'),week=ciEl('div',null,'h787-checks'),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=>{const x=h787Input('checkbox'),l=ciEl('label');x.checked=i>0&&i<6;l.append(x,ciEl('span',n));week.append(l);return x}),grid=ciEl('div',null,'h787-grid'),repeat=ciEl('div',null,'h787-grid');list.rows=6;list.placeholder='2027-01-05\n2027-01-07, Optional custom title';grid.append(ciField('Create',kind),ciField('Season / scope',season),ciField('Name or name prefix',base),ciField('Dates',method),ciField('Match type',type),ciField('Court count',courts),ciField('Event type',eventType),ciField('Start time',from),ciField('End time',to),ciField('Location',location));repeat.append(ciField('From',start),ciField('Until',end),ciField('Weekdays',week));const listField=ciField('One date per line (YYYY-MM-DD, optional title)',list);d.append(grid,listField,repeat,ciField('Shared notes / instructions',notes));function paint(){type.parentElement.hidden=courts.parentElement.hidden=kind.value!=='match';eventType.parentElement.hidden=kind.value!=='event';listField.hidden=method.value!=='list';repeat.hidden=method.value!=='repeat'}kind.onchange=()=>{base.value=kind.value==='match'?'Match Day':'Event';paint()};method.onchange=paint;paint();
  h787Preview(d,[kind,season,base,method,list,start,end,from,to,location,notes,courts,type,eventType,...days],preview=>{const match=kind.value==='match',se=S.seasons.find(s=>String(s.id)===season.value),prefix=base.value.trim();if(!prefix||match&&(!se||se.arch||h784Hidden(se)))throw Error('Enter a title and choose a specific season for match days.');if(!!from.value!==!!to.value||from.value&&from.value>=to.value)throw Error('Enter both valid times or leave both blank.');if(match&&(!Number.isInteger(+courts.value)||+courts.value<1||+courts.value>6))throw Error('Choose 1–6 courts.');const data=method.value==='repeat'?h787Dates(start.value,end.value,days.flatMap((x,i)=>x.checked?[i]:[])).map(date=>[date,'']):list.value.split(/\r?\n/).filter(s=>s.trim()).map(x=>{const [date,...title]=x.split(',');return [date.trim(),title.join(',').trim()]});if(!data.length||data.length>366)throw Error('Enter between 1 and 366 dates.');let n=match?Math.max(0,...se.hr.days.map(x=>Number(/#(\d+)/.exec(x.name)?.[1])||0)):0;const seen=new Set(),created=[],conflicts=[];for(const [date,custom] of data){if(!h787ValidDate(date))throw Error('Invalid date: '+date);const title=custom||(match?prefix+' #'+(++n):prefix);const key=match?date:date+'|'+title.toLowerCase();if(seen.has(key)||match&&!h787AvailableDates(se,[date]).length||!match&&(S.cfg.h781Events||[]).some(e=>e.date===date&&e.name.toLowerCase()===title.toLowerCase()&&(e.season===season.value||e.season==='all'||season.value==='all'))){conflicts.push(date+' - '+title);continue}seen.add(key);created.push({date,title})}preview.append(ciEl('strong',created.length+' new '+(match?'match days':'events')));created.forEach(x=>preview.append(ciEl('p',fmt(x.date)+' - '+x.title)));if(conflicts.length)preview.append(ciEl('p','Skipped '+conflicts.length+' duplicates or scheduling conflicts: '+conflicts.join('; '),'h787-error'));return created.length?{match,season:season.value,created,opts:{start:from.value,end:to.value,location:location.value,notes:notes.value,courts:+courts.value,type:type.value},eventType:eventType.value}:null},(p,ep,ver,err)=>{const se=S.seasons.find(s=>String(s.id)===p.season);h787Update(d,ep,ver,se,err,()=>{if(p.match){se.hr.days.push(...p.created.map(x=>h787NewDay(se,x.date,x.title,p.opts)))}else{const t=H781_EVENT_TYPES.find(x=>x[0]===p.eventType);S.cfg.h781Events=(S.cfg.h781Events||[]).concat(p.created.map(x=>({id:nid(),name:x.title,date:x.date,endDate:x.date,startTime:p.opts.start,endTime:p.opts.end,location:p.opts.location,notes:p.opts.notes,type:t[0],status:'Scheduled',customType:'',season:p.season,color:t[3],icon:t[2]})))}})});d.showModal()}
 h73Schedule=function(seasons,admin=false){const root=ciEl('div',null,'h787-board');if(!H788_PAGES.some(x=>x[0]===h787Tab)||!admin&&h787Tab==='generator')h787Tab='calendar';if(h787Tab==='calendar'){if(admin)root.append(ciButton('Mass add match days & events',()=>h787BulkCreate(seasons),'h72-primary'));if(admin){const undated=h788UnscheduledPanel(seasons,true);if(undated)root.append(undated)}root.append(h787BaseSchedule(seasons,admin));return root}if(!admin&&!h787MemberLoaded){root.append(ciEl('p','Competition records are loading. If this persists, install the 7.8.7 SQL update.','mut'),ciButton('Refresh',()=>h787MemberFetch(true),'g'));void h787MemberFetch();return root}const source=(admin?seasons:h787MemberData.filter(s=>seasons.some(x=>String(s.id)===String(x.id)))).filter(s=>!h784Hidden(s)),pick=ciSelect(h787SeasonOptions(source),source.some(s=>String(s.id)===h787Season)?h787Season:String(source[0]?.id||''));if(!source.length){root.append(ciEl('p','No available seasons.','mut'));return root}const se=source.find(s=>String(s.id)===pick.value);pick.onchange=()=>{h787Season=pick.value;h787Render(admin)};root.append(ciField('Season',pick));if(h787Tab==='scores')root.append(h787ScoresPanel(se,admin));else if(h787Tab==='playoffs')root.append(h787BracketPanel(se,admin));else {const p=h72Panel('Matchday generator');p.body.append(ciEl('p','Create a balanced round-robin schedule from the teams and pools in this season. Preview all games first.','mut'),ciButton('Generate match days',()=>h787Generator(se),'h72-primary'),ciButton('Mass add dates / events',()=>h787BulkCreate([se]),'g'));root.append(p.panel)}return root};
@@ -6401,47 +6436,6 @@ async function h787MemberFetch(force=false){if(!ready||role!=='official'||offici
 // 7.8.8 — Schedule section, manual playoff builder and date-optional fixtures.
 const H788_PAGES=[['calendar','Calendar','calendar'],['scores','Scores / Standings','chart-no-axes-column'],['playoffs','Playoffs','trophy'],['generator','Matchday Generator','calendar-plus']];
 function h788ScheduleActive(){return ready&&!ciDialog?.open&&!accountsPage?.open&&!h755NoticeRoute&&(role==='admin'?h73Route==='schedule':role==='official'&&officialTab==='schedule'&&!h74OpsRoute)}
-function h788NavClean(nav){for(const b of nav.querySelectorAll('[data-h788-schedule-page]'))b.remove()}
-const h788GroupBase=h74GroupNav;
-h74GroupNav=function(nav,...args){h788NavClean(nav);return h788GroupBase(nav,...args)};
-const h788NavigationBase=h755ApplyNavigation;
-h755ApplyNavigation=function(side,nav,choice){
- h788NavClean(nav);
- const calendar=nav.querySelector('button[data-h73-nav="schedule"]');
- let key='';
- if(calendar){
-  let heading=calendar.previousElementSibling;
-  while(heading&&!heading.classList.contains('h74-nav-section'))heading=heading.previousElementSibling;
-  if(heading){
-   // Schedule was a standalone section in earlier releases. Its existing visibility
-   // policy governs all competition subpages; no extra permissions are granted.
-   heading.textContent='Schedule';heading.classList.remove('h771-direct-heading');delete heading.dataset.h771Direct;
-   key=heading.dataset.h771Group||'Schedule';if(!heading.dataset.h771Group)heading.dataset.h771Group=key;
-   const caption=calendar.querySelector('span');if(caption)caption.textContent='Calendar';
-   if(h788ScheduleActive()){
-    for(const b of nav.querySelectorAll('button[aria-current]'))b.removeAttribute('aria-current');
-    if(h787Tab==='calendar')calendar.setAttribute('aria-current','page');
-   }
-   let after=calendar;
-   for(const [id,label,icon] of H788_PAGES.slice(1)){
-    if(id==='generator'&&role!=='admin')continue;
-    const b=ciButton(label,()=>{if(!ready||!v4CanNavigate())return;
-     if(!h788ScheduleActive())calendar.click();
-     if(!h788ScheduleActive())return;
-     h787Tab=id;h69SetDrawer(false);h787Render(role==='admin');h73Shell();window.scrollTo(0,0);
-    },'');
-    b.dataset.h73Nav='schedule-'+id;b.dataset.h788SchedulePage=id;b.innerHTML=h72Icon(icon);b.append(ciEl('span',label));
-    if(h788ScheduleActive()&&h787Tab===id)b.setAttribute('aria-current','page');
-    after.after(b);after=b;
-   }
-  }
- }
- h788NavigationBase(side,nav,choice);
- if(key&&choice==='top'){
-  const top=[...side.querySelectorAll('.h755-group-tabs button')].find(x=>x.dataset.group===key);
-  if(top)top.onclick=()=>{if(ready&&v4CanNavigate())calendar.click()};
- }
-};
 // Preserve the open subpage when changing the season from the workspace selector.
 const h788AdminSeasonBase=h75SelectAdminSeason;
 h75SelectAdminSeason=function(id){const keep=h788ScheduleActive()?h787Tab:'calendar';const result=h788AdminSeasonBase(id);if(h788ScheduleActive()&&keep!=='calendar'){h787Tab=keep;h787Render(true);h73Shell()}return result};
@@ -6509,6 +6503,265 @@ function h788ManualBuilder(se,append=false){
 }
 
 const h787BaseClear=clearSession;clearSession=function(){h787MemberLoaded=false;h787MemberData=[];h787MemberAt=0;h787Tab='calendar';h787Season='';h787GradeSelection.clear();h787BaseClear()};setInterval(()=>void h787MemberFetch(),10000);
+
+// 7.8.9 — real configurable schedule navigation and stable check-in identities.
+const H789_SCHEDULE=[['schedule','Calendar','calendar'],['schedule-scores','Scores / Standings','chart-no-axes-column'],['schedule-playoffs','Playoffs','trophy'],['schedule-generator','Matchday Generator','calendar-plus']];
+const H789_MEMBER_SCHEDULE=H789_SCHEDULE.slice(0,3);
+for(const [id,label,icon] of H789_SCHEDULE){h763PageNames[id]=label;h763DefaultIcons[id]=Object.hasOwn(h763Icons,icon)?icon:'calendar'}
+for(const [id,label,icon] of H789_MEMBER_SCHEDULE)h765Pages[id]=[label,h763DefaultIcons[id]];
+function h789Page(id){return {id,label:h763PageNames[id]||h765Pages[id]?.[0]||id,icon:h763DefaultIcons[id]||h765Pages[id]?.[1]||'calendar',asSection:false,openOnSection:false}}
+function h789NormalizeDefaults(groups,raw){
+ const byId=new Map((raw||[]).flatMap(g=>(g.pages||[]).map(p=>[p.id,p])));
+ for(const g of groups){let set=false;for(const p of g.pages){const prior=byId.get(p.id);const on=prior&&Object.hasOwn(prior,'openOnSection')?prior.openOnSection===true:p.openOnSection===true;p.openOnSection=on&&!set;if(p.openOnSection)set=true}}
+ return groups;
+}
+function h789HasSchedulePages(groups){return (groups||[]).some(g=>(g.pages||[]).some(p=>p.id.startsWith('schedule-')))}
+function h789ScheduleMigration(groups,admin){
+ const ids=(admin?H789_SCHEDULE:H789_MEMBER_SCHEDULE).map(x=>x[0]),calendar=groups.flatMap(g=>g.pages).find(p=>p.id==='schedule');
+ if(!calendar)return groups;
+ const old=groups.find(g=>g.pages.includes(calendar)),at=groups.indexOf(old),records=new Map(groups.flatMap(g=>g.pages).filter(p=>ids.includes(p.id)).map(p=>[p.id,p]));
+ const reuse=old.standalone||old.pages.every(p=>ids.includes(p.id))||old.name.toLowerCase()==='schedule';
+ for(const g of groups)g.pages=g.pages.filter(p=>!ids.includes(p.id));
+ const pages=ids.map(id=>({...h789Page(id),...records.get(id),openOnSection:id==='schedule'}));
+ const p=pages[0];if(!p.label||p.label==='Schedule')p.label='Calendar';p.asSection=false;
+ if(reuse){old.standalone=false;old.pages.push(...pages);if(!old.name||old.name==='Calendar')old.name='Schedule'}
+ else {let key='h789_schedule';while(groups.some(g=>g.id===key))key+='x';groups.splice(at+1,0,{id:key,name:'Schedule',standalone:false,pages})}
+ return groups.filter(g=>g.pages.length||!g.standalone);
+}
+function h789LegacySchedule(groups){return !h789HasSchedulePages(groups)&&!(groups||[]).some(g=>(g.pages||[]).some(p=>p.id==='schedule'&&Object.hasOwn(p,'openOnSection')))}
+const h789DirectBase=h772DirectGroups;
+h772DirectGroups=function(groups,required,labels){
+ let result=h789DirectBase(groups,required.filter(id=>id!=='schedule'),labels);
+ if(required.includes('schedule')&&!result.some(g=>g.pages.some(p=>p.id==='schedule'))){
+  let key='h789_schedule';while(result.some(g=>g.id===key))key+='x';result.push({id:key,name:'Schedule',standalone:false,pages:[{...h789Page('schedule'),openOnSection:true},...H789_MEMBER_SCHEDULE.slice(1).map(x=>h789Page(x[0]))]})
+ }
+ return result;
+};
+const h789OrgBase=h763Org;
+h763Org=function(cfg){
+ const raw=Array.isArray(cfg?.h763Org)?cfg.h763Org:[],groups=h789OrgBase(cfg);
+ return h789NormalizeDefaults(h789LegacySchedule(raw)?h789ScheduleMigration(groups,true):groups,raw);
+};
+const h789PresetBase=h765Preset;
+h765Preset=function(key){return h789ScheduleMigration(h789PresetBase(key),false)};
+const h789NormalizeBase=h765Normalize;
+h765Normalize=function(raw){
+ const norm=h789NormalizeBase(raw);if(!norm)return norm;
+ norm.groups=h789NormalizeDefaults(h789LegacySchedule(raw?.groups)?h789ScheduleMigration(norm.groups,false):norm.groups,raw?.groups);return norm;
+};
+const h789OrderBase=h773NormalizeOrder;
+h773NormalizeOrder=function(raw){
+ let groups=structuredClone(raw?.groups||[]);
+ if(h789LegacySchedule(groups))groups=h789ScheduleMigration(groups,false);
+ const norm=h789OrderBase({...raw,groups});
+ norm.groups=h789NormalizeDefaults(norm.groups,groups);
+ return norm;
+};
+const h789EffectiveBase=h772EffectiveLayout;
+h772EffectiveLayout=function(template,policy){
+ const result=h789EffectiveBase(template,policy),vis=policy?.visibility||{},raw=policy?.layout_order?.groups||template?.groups||[];
+ // Keep the existing parent Schedule access rule, then apply optional page visibility.
+ if(vis.schedule===false)result.groups=result.groups.map(g=>({...g,pages:g.pages.filter(p=>!H789_MEMBER_SCHEDULE.some(x=>x[0]===p.id))})).filter(g=>g.pages.length);
+ else result.groups=result.groups.map(g=>({...g,pages:g.pages.filter(p=>!p.id.startsWith('schedule-')||vis[p.id]!==false)})).filter(g=>g.pages.length);
+ result.groups=h789NormalizeDefaults(result.groups,raw);return result;
+};
+function h789DefaultCheck(g,p,commit){
+ const label=ciEl('label',null,'h789-default-check'),box=ciEl('input');box.type='checkbox';box.checked=p.openOnSection===true;
+ box.setAttribute('aria-label','Open '+p.label+' when '+g.name+' is clicked');
+ box.onchange=()=>{for(const other of g.pages)other.openOnSection=other===p&&box.checked;commit()};label.append(box,ciEl('span','Open this page when this section is clicked'));return label;
+}
+function h789GoSchedule(tab){
+ if(!ready||!v4CanNavigate()||!H788_PAGES.some(x=>x[0]===tab))return;
+ const id=tab==='calendar'?'schedule':'schedule-'+tab;
+ if(role==='admin'){if(h772AdminHidden('schedule')||h772AdminHidden(id))return}
+ else if(role==='official'){if(tab==='generator'||!h765Visible('schedule')||!h765Visible(id))return}else return;
+ h69SetDrawer(false);
+ if(h788ScheduleActive()){h787Tab=tab;h787Render(role==='admin');h73Shell();window.scrollTo(0,0);return}
+ h787Tab=tab;
+ if(role==='admin')h787BaseGo('schedule',h75AdminSeason());else h787BaseOfficialGo('schedule');
+ window.scrollTo(0,0);
+}
+const h789GroupBase=h74GroupNav;
+h74GroupNav=function(nav,groups){
+ if(role==='admin'&&h772AdminHidden('schedule'))for(const b of nav.querySelectorAll('[data-h73-nav^="schedule-"]'))b.remove();
+ if(role==='official'&&!h765Visible('schedule'))for(const b of nav.querySelectorAll('[data-h73-nav^="schedule-"]'))b.remove();
+ // While member settings are loading, present the same default group used by the normalizer.
+ if(role==='official'&&!h765Member)groups=groups.map(g=>g[1].includes('schedule')?[g[0],H789_MEMBER_SCHEDULE.map(x=>x[0]),false,g[3]]:g);
+ return h789GroupBase(nav,groups);
+};
+const h789NavBase=h755ApplyNavigation;
+h755ApplyNavigation=function(side,nav,choice){
+ if(h788ScheduleActive()){
+  const id=h787Tab==='calendar'?'schedule':'schedule-'+h787Tab;
+  const buttons=[...nav.querySelectorAll('button[data-h73-nav]')],selected=buttons.find(b=>b.dataset.h73Nav===id);
+  if(selected){for(const b of buttons)b.removeAttribute('aria-current');selected.setAttribute('aria-current','page')}
+  else if(h787Tab!=='calendar'&&buttons.some(b=>b.dataset.h73Nav==='schedule')){queueMicrotask(()=>{if(h788ScheduleActive()&&h787Tab!=='calendar'&&!nav.querySelector('[data-h73-nav="schedule-'+h787Tab+'"]'))h789GoSchedule('calendar')})}
+ }
+ h789NavBase(side,nav,choice);
+ const groups=role==='admin'?h763Org(h754AdminConfig()):h765Member?.groups||[{id:'h772_schedule',pages:[{id:'schedule',openOnSection:true}]}];
+ const heads=[...nav.querySelectorAll('.h74-nav-section')],tabs=side.querySelector('.h755-group-tabs');
+ for(const heading of heads){
+  const g=groups.find(x=>x.id===heading.dataset.h771Group),page=g?.pages.find(p=>p.openOnSection),direct=heading.dataset.h771Direct;
+  let buttons=[];for(let b=heading.nextElementSibling;b&&!b.classList.contains('h74-nav-section');b=b.nextElementSibling)if(b.matches('button[data-h73-nav]'))buttons.push(b);
+  const target=page?buttons.find(b=>b.dataset.h73Nav===page.id)||buttons[0]:null;
+  const top=[...(tabs?.children||[])].find(b=>b.dataset.group===(heading.dataset.h771Group||heading.textContent));
+  if(top&&!direct){
+   top.onclick=()=>{if(!ready||!v4CanNavigate())return;if(target){target.click();return}side.h755Group=top.dataset.group;h755ApplyNavigation(side,nav,'top')};
+  }
+  heading.classList.toggle('h789-default-heading',choice==='side'&&!!target&&!direct);
+  if(choice==='side'&&target&&!direct){heading.setAttribute('role','button');heading.tabIndex=0;heading.onclick=()=>{if(ready&&v4CanNavigate())target.click()};heading.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();heading.click()}}}
+  else {heading.removeAttribute('role');heading.removeAttribute('tabindex');heading.onclick=null;heading.onkeydown=null}
+ }
+};
+
+// Name lookup returns only approved account IDs and their student-number links to admins.
+let h789CheckinLinks=null,h789CheckinError='',h789CheckinPending=null,h789CheckinGeneration=0;
+function h789ResetCheckinNames(){h789CheckinGeneration++;h789CheckinLinks=null;h789CheckinError='';h789CheckinPending=null}
+function h789LoadCheckinLinks(){
+ if(h789CheckinPending)return h789CheckinPending;
+ if(!ready||role!=='admin')return Promise.resolve();
+ const ep=epoch,gen=h789CheckinGeneration;
+ h789CheckinPending=(async()=>{try{
+  const {data,error}=await db.rpc('hyacks_v789_checkin_links');if(error)throw Error(error.message);
+  if(!ready||role!=='admin'||ep!==epoch||gen!==h789CheckinGeneration)return;
+  if(!Array.isArray(data))throw Error('Invalid linked account response');
+  h789CheckinLinks=new Map(data.map(a=>[String(a.id),String(a.student_number||'').trim()]));h789CheckinError='';
+ }catch(e){if(ep===epoch&&gen===h789CheckinGeneration)h789CheckinError=e.message||'Could not load names'}finally{if(ep===epoch&&gen===h789CheckinGeneration)h789CheckinPending=null}})();
+ return h789CheckinPending;
+}
+function h789CheckinNames(accounts){
+ const linked=new Map(masterEntries().filter(r=>r.sn&&!r.conflict).map(r=>[String(r.sn).trim(),h762Name(r.p)]));
+ return accounts.map(a=>{const sn=h789CheckinLinks?.get(String(a.id))||String(a.student_number||'').trim(),name=linked.get(sn);return {...a,displayName:name&&name!=='Unnamed student'?name:''}})
+}
+function h789AgentFilters(){return [['all','All accounts · Name A–Z'],['assigned-first','Assigned first'],['assigned','Assigned only'],['available','Unassigned only']]}
+function h789OrderAgents(accounts,draft,filter){
+ const assigned=a=>['players','officials','both'].includes(draft[a.id]);
+ return accounts.filter(a=>filter==='assigned'?assigned(a):filter==='available'?!assigned(a):true).slice().sort((a,b)=>(filter==='assigned-first'?Number(assigned(b))-Number(assigned(a)):0)||String(a.displayName||a.username||'').localeCompare(String(b.displayName||b.username||''),undefined,{sensitivity:'base'})||String(a.username||'').localeCompare(String(b.username||''))||String(a.id).localeCompare(String(b.id)));
+}
+const h789OpenBase=ciOpen;ciOpen=function(...args){if(!ciDialog?.open&&role==='admin')h789ResetCheckinNames();return h789OpenBase(...args)};
+const h789DrawBase=ciDraw;
+ciDraw=function(...args){
+ const prior=ciMain()?.querySelector('.h779-team .h779-agent-list'),scroll=prior?.scrollTop||0,active=document.activeElement,agent=active?.closest?.('[data-h789-agent]')?.dataset.h789Agent,scope=active?.dataset.scope;
+ const result=h789DrawBase(...args),next=ciMain()?.querySelector('.h779-team .h779-agent-list');
+ if(prior&&next&&prior!==next){next.scrollTop=scroll;if(agent&&scope){const row=[...next.querySelectorAll('[data-h789-agent]')].find(x=>x.dataset.h789Agent===agent);row?.querySelector('[data-scope="'+scope+'"]')?.focus({preventScroll:true})}}
+ return result;
+};
+const h789ClearBase=clearSession;clearSession=function(){h789ResetCheckinNames();h789ClearBase()};
+
+
+// 7.8.9 — playoff day and court planner. All edits are staged until Save.
+function h789PlayoffProtected(se,d){
+ return !!(h788DayRecorded(d)||Object.keys(d.h787Scores||{}).length||d.checkin_records?.length||
+ Object.keys(d.h777Excused||{}).length||h782Cancelled(d.status)||d.status==='Postponed'||
+ (ciState?.staff_plans||[]).some(p=>String(p.season)===String(se.id)&&String(p.day)===String(d.id)));
+}
+function h789PlayoffPlan(se){
+ const nodes=se.h787Playoffs.nodes,ids=[...new Set(nodes.map(n=>String(n.dayId)))];
+ return ids.map(id=>{
+  const d=se.hr.days.find(x=>String(x.id)===id);
+  if(!d)throw Error('A playoff match day is missing. Restore it before planning.');
+  const assigned=nodes.filter(n=>String(n.dayId)===id),count=Math.max(1,Number(d.h781Meta?.courtCount)||0,...assigned.map(n=>Number(n.court)||1));
+  const slots=Array.from({length:count},()=>null);
+  for(const n of assigned){const i=Number(n.court)-1;if(!Number.isInteger(i)||i<0||slots[i])throw Error('A playoff court assignment is invalid.');slots[i]=n.id}
+  return {id,name:d.name,date:d.date||'',startTime:d.startTime||'',endTime:d.endTime||'',location:d.location||'',slots,locked:h789PlayoffProtected(se,d),existing:true};
+ }).sort((a,b)=>a.date&&b.date?a.date.localeCompare(b.date)||a.startTime.localeCompare(b.startTime):a.date?-1:b.date?1:0);
+}
+function h789PlayoffMove(rows,id,dest,court){
+ const src=rows.find(x=>x.slots.includes(id)),target=rows.find(x=>x.id===dest);
+ if(!src||!target||!Number.isInteger(court)||court<0||court>=target.slots.length)throw Error('Choose a valid game and court.');
+ if(src.locked||target.locked)throw Error('This match day is protected because it has records or a check-in plan.');
+ const i=src.slots.indexOf(id);if(src===target&&i===court)return;
+ const old=target.slots[court];target.slots[court]=id;src.slots[i]=old||null;
+}
+function h789PlayoffResize(row,n){
+ if(row.locked)throw Error('This match day is protected.');
+ if(!Number.isInteger(n)||n<1||n>6)throw Error('Choose between 1 and 6 courts.');
+ if(row.slots.slice(n).some(Boolean))throw Error('Move games out of the courts you want to remove first.');
+ row.slots=Array.from({length:n},(_,i)=>row.slots[i]||null);
+}
+function h789PlayoffBuild(se,rows,workspace=S){
+ const original=h789PlayoffPlan(se),oldMap=new Map(original.map(x=>[x.id,x])),rowMap=new Map(rows.map(x=>[x.id,x]));
+ if(rowMap.size!==rows.length)throw Error('Duplicate playoff match day.');
+ const nodes=se.h787Playoffs.nodes,byId=new Map(nodes.map(n=>[n.id,n])),placed=new Map();
+ for(const row of original)if(row.locked){
+  const changed=rowMap.get(row.id);if(!changed||JSON.stringify(changed)!==JSON.stringify(row))throw Error(row.name+' has existing records or check-in duties. It cannot be moved.');
+ }
+ for(const r of rows){
+  if(!r.name.trim()||r.name.length>120)throw Error('Enter a match day name (up to 120 characters).');
+  if(!r.slots.length||r.slots.length>6)throw Error('Use 1–6 courts per playoff day.');
+  if(!r.slots.some(Boolean))throw Error('Remove the empty day "'+r.name+'" or assign a game.');
+  if(r.date&&!h787ValidDate(r.date))throw Error('Choose a valid date for '+r.name+'.');
+  if(!!r.startTime!==!!r.endTime||r.startTime&&r.startTime>=r.endTime)throw Error('Enter both valid times or leave both blank for '+r.name+'.');
+  r.slots.forEach((id,i)=>{if(!id)return;if(!byId.has(id)||placed.has(id))throw Error('A playoff game must appear once.');placed.set(id,{row:r,court:String(i+1)})});
+ }
+ if(placed.size!==nodes.length)throw Error('Assign every playoff game to a day and court.');
+ for(const n of nodes)for(const ref of [n.a,n.b])if(ref?.winner){
+  const a=placed.get(ref.winner)?.row,b=placed.get(n.id)?.row;
+  if(!a||!b||a===b||!h788Before(a,b)||(!a.date&&!b.date&&rows.indexOf(a)>=rows.indexOf(b)))throw Error('Game '+ref.winner.replace('game-','')+' must finish before '+n.id.replace('game-','Game ')+'. Use separate match days in order.');
+ }
+ const draft=structuredClone(se),existing=new Map(draft.hr.days.map(d=>[String(d.id),d]));
+ draft.hr.days=draft.hr.days.filter(d=>!oldMap.has(String(d.id))||rowMap.has(String(d.id)));
+ const changed=[];
+ for(const r of rows){
+  const prev=oldMap.get(r.id);if(prev&&JSON.stringify(prev)===JSON.stringify(r))continue;
+  const nlist=r.slots.filter(Boolean).map(id=>byId.get(id)),final=nlist.some(n=>/^(championship|finals?)$/i.test(n.label));
+  const type=CFG.types.find(t=>final?/^finals?$/i.test(t.n):/playoff/i.test(t.n))?.n||CFG.types[0]?.n;
+  const d=existing.get(r.id)||h787NewDay(draft,r.date,r.name,{courts:r.slots.length,type});
+  if(!existing.has(r.id)){d.id=r.id;draft.hr.days.push(d)}
+  const before=d.h781Meta?.courts||[];
+  const oldGame=prev?.slots||[];
+  const courts=r.slots.map((id,i)=>id&&oldGame[i]===id&&before.find(c=>String(c.court)===String(i+1))?
+    structuredClone(before.find(c=>String(c.court)===String(i+1))):{court:String(i+1),homeId:'',awayId:'',home:'',away:''});
+  Object.assign(d,{name:r.name.trim(),date:r.date,startTime:r.startTime,endTime:r.endTime,location:r.location.trim(),status:r.date?'Scheduled':'Not scheduled',h781Meta:{...d.h781Meta,courtCount:courts.length,courts}});
+  changed.push(d);
+ }
+ for(const n of draft.h787Playoffs.nodes){const a=placed.get(n.id);n.dayId=a.row.id;n.court=a.court}
+ const all={...workspace,seasons:workspace.seasons.map(s=>String(s.id)===String(se.id)?draft:s)};
+ for(const d of changed){const error=h788ScheduleIssue(draft,d,{},all);if(error)throw Error(d.name+': '+error)}
+ h787SyncBracket(draft);
+ return draft;
+}
+function h789PlayoffPlanner(se){
+ if(!h787Guard(epoch,version,se))return toast('Wait for saving or check-in to finish.');
+ const ep=epoch,ver=version,dialog=h787Open('Plan playoff days',h75SeasonLabel(se)),err=ciEl('p','','ci-error'),list=ciEl('div',null,'h789-playoff-days');
+ dialog.classList.add('h789-playoff-dialog');
+ let rows;try{rows=h789PlayoffPlan(se)}catch(e){dialog.remove();return toast(e.message)}
+ const nodes=se.h787Playoffs.nodes,byId=new Map(nodes.map(n=>[n.id,n])),mime='application/x-hyacks-playoff-game';
+ const names=id=>{const n=byId.get(id);const d=se.hr.days.find(x=>String(x.id)===n.dayId),p=d&&h787Courts(se,d).find(x=>x.court===n.court);return [p?.home||'TBD',p?.away||'TBD']};
+ const label=id=>{const n=byId.get(id);return id.replace('game-','Game ')+' - '+names(id).join(' vs ')};
+ const setError=message=>{err.textContent=message||''};
+ const act=fn=>{try{fn();setError('');draw()}catch(e){setError(e.message)}};
+ function draw(){
+  list.replaceChildren();
+  const available=rows.filter(r=>!r.locked).flatMap(r=>r.slots.filter(Boolean));
+  for(const r of rows){
+   const card=ciEl('section',null,'h789-playoff-day'),header=ciEl('div',null,'h789-playoff-head');
+   const title=ciEl('strong',r.name||'Playoff day'),detail=ciEl('small',r.locked?'Protected · records or check-in duties':(r.date?fmt(r.date):'Date TBD')+' · '+r.slots.filter(Boolean).length+'/'+r.slots.length+' courts used','mut');
+   header.append(title,detail);const tools=ciEl('div',null,'h789-playoff-commands');
+   if(!r.locked){const up=ciButton('Earlier',()=>act(()=>{const i=rows.indexOf(r);if(i>0)[rows[i-1],rows[i]]=[rows[i],rows[i-1]]}),'g'),down=ciButton('Later',()=>act(()=>{const i=rows.indexOf(r);if(i<rows.length-1)[rows[i],rows[i+1]]=[rows[i+1],rows[i]]}),'g');up.disabled=rows.indexOf(r)===0;down.disabled=rows.indexOf(r)===rows.length-1;tools.append(up,down);
+    if(!r.slots.some(Boolean))tools.append(ciButton('Remove empty day',()=>{if(r.existing&&!confirm('Remove this empty playoff match day when you save?'))return;act(()=>{rows=rows.filter(x=>x!==r)})},'g h752-danger'))}
+   header.append(tools);card.append(header);
+   const grid=ciEl('div',null,'h789-playoff-fields');
+   for(const [key,caption,type] of [['name','Name','text'],['date','Date (optional)','date'],['startTime','Starts','time'],['endTime','Ends','time'],['location','Location','text']]){
+    const x=h787Input(type,r[key]);x.disabled=r.locked;if(type==='text')x.maxLength=120;x.oninput=()=>{r[key]=x.value;title.textContent=r.name||'Playoff day';detail.textContent=(r.date?fmt(r.date):'Date TBD')+' · '+r.slots.filter(Boolean).length+'/'+r.slots.length+' courts used'};grid.append(ciField(caption,x));
+   }
+   const count=ciSelect(Array.from({length:6},(_,i)=>[String(i+1),String(i+1)]),String(r.slots.length));count.disabled=r.locked;count.onchange=()=>{const n=+count.value;act(()=>h789PlayoffResize(r,n));count.value=String(r.slots.length)};grid.append(ciField('Courts',count));card.append(grid);
+   const courts=ciEl('div',null,'h789-playoff-courts');
+   r.slots.forEach((id,i)=>{
+    const slot=ciEl('div',null,'h789-playoff-slot'+(id?' occupied':''));slot.append(ciEl('small',h782CourtLabel(i+1,r.slots.length),'mut'));
+    if(id){const info=ciEl('div',null,'h789-playoff-game');info.append(ciEl('strong',id.replace('game-','Game ')+' - '+byId.get(id).label));names(id).forEach(name=>info.append(ciEl('span',name)));slot.append(info);
+     if(!r.locked){info.draggable=true;info.title='Drag to another court or playoff day';info.ondragstart=e=>{e.dataTransfer.setData(mime,id);e.dataTransfer.effectAllowed='move'}}}
+    else slot.append(ciEl('p','Available court','mut'));
+    if(!r.locked){slot.ondragover=e=>{if(e.dataTransfer.types.includes(mime)){e.preventDefault();e.dataTransfer.dropEffect='move';slot.classList.add('h789-drop')}};slot.ondragleave=()=>slot.classList.remove('h789-drop');slot.ondrop=e=>{e.preventDefault();slot.classList.remove('h789-drop');const game=e.dataTransfer.getData(mime);if(game)act(()=>h789PlayoffMove(rows,game,r.id,i))};
+     const pick=ciSelect([['',id?'Move / swap game…':'Assign a game…'],...available.filter(x=>x!==id).map(x=>[x,label(x)])],'');pick.setAttribute('aria-label','Move a game to '+h782CourtLabel(i+1,r.slots.length)+' on '+r.name);pick.onchange=()=>{if(pick.value)act(()=>h789PlayoffMove(rows,pick.value,r.id,i))};slot.append(pick)}
+    courts.append(slot);
+   });card.append(courts);list.append(card);
+  }
+ }
+ const add=ciButton('Add playoff day',()=>act(()=>rows.push({id:String(nid()),name:'Playoff Day #'+(rows.length+1),date:'',startTime:'',endTime:'',location:'',slots:[null],locked:false,existing:false})),'g');
+ const toolbar=ciEl('div',null,'h789-playoff-head');toolbar.append(ciEl('p','Drag a game onto another court to move or swap it. On mobile, use the court’s selector. Dates can be added later. Earlier/Later controls the order of undated days.','mut'),add);
+ dialog.append(toolbar,list);h787DialogActions(dialog,err,()=>{h787Update(dialog,ep,ver,se,err,()=>{const draft=h789PlayoffBuild(se,rows);se.hr.days=draft.hr.days;se.h787Playoffs=draft.h787Playoffs})},'Save playoff schedule');draw();dialog.showModal();
+}
 
 setInterval(ciRefresh,2000);
 
