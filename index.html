@@ -2916,7 +2916,7 @@ function h73Personal(){
  if(officialTab==='reports')officialTab='profile';if(officialTab==='attendance')officialTab='hours';if(!h765Visible(officialTab))officialTab=h765Home();
  h70Mode='modern';h70Classic=false;h72Lab=true;const {all,rows,latest}=h73OfficialSelection(),p=latest?.p||{},isSchedule=officialTab==='schedule',scheduleSeasons=isSchedule?h7911VisibleSeasons():[],scheduleSelection=isSchedule?h7911ScheduleSelection(scheduleSeasons):[],year=isSchedule?(h7911ScheduleYear==='all'?(h7911ScheduleSeason==='all'?'All seasons':h75SeasonLabel(scheduleSelection[0])):h7911ScheduleYear):officialYear==='all'?(officialSeason==='all'?'All years':latest?.se.name):officialYear,title=officialTab==='schedule'?H788_PAGES.find(p=>p[0]===h787Tab)?.[1]||'Calendar':h765MemberLabel(officialTab);
  const main=ciEl('main',null,'wrap official-main h73-page');main.id='maincontent';main.tabIndex=-1;const filters=ciEl('div',null,'h73-controls');filters.style.padding='0 0 12px';const filterSeasons=isSchedule?scheduleSeasons:all.map(r=>r.se),filterYear=isSchedule?h7911ScheduleYear:officialYear,filterSeason=isSchedule?h7911ScheduleSeason:officialSeason,years=ciSelect([['all','All school years'],...[...new Set(filterSeasons.map(yearOf))].map(y=>[y,y])],filterYear),eligible=filterSeasons.filter(se=>filterYear==='all'||yearOf(se)===filterYear),season=ciSelect([['all','All seasons'],...eligible.map(se=>[String(se.id),h75SeasonLabel(se)])],filterSeason);years.setAttribute('aria-label','School year');season.setAttribute('aria-label','Season or sport');years.onchange=()=>{if(isSchedule){h7911SetScheduleFilter(years.value,'all')}else{officialYear=years.value;officialSeason='all';h73OfficialMonth='';renderOfficial()}};season.onchange=()=>{if(isSchedule){h7911SetScheduleFilter(years.value,season.value)}else{officialSeason=season.value;h73OfficialMonth='';renderOfficial()}};filters.append(ciField('School year',years),ciField('Season / sport',season),h73Button(isSchedule?'Refresh schedule':'Refresh records',isSchedule?h7911RefreshSchedule:loadOfficial));
- const actions=[];main.append(h73Head(title,({overview:'Your attendance, service hours and memberships.',hours:'Your volunteer hours, attendance and bonus hours, organized by season.',schedule:'Browse schedules, scores and playoffs across all available seasons.',profile:'Your linked official record.'})[officialTab]||'',actions,year),filters);
+ const actions=[];if(filterSeason!=='all'||filterYear!=='all')actions.push(h73Button('‹ Back to all seasons',()=>{if(isSchedule){h7911SetScheduleFilter('all','all')}else{officialYear='all';officialSeason='all';h795SelectedSeason='';h73OfficialMonth='';renderOfficial()}}));main.append(h73Head(title,({overview:'Your attendance, service hours and memberships.',hours:'Your volunteer hours, attendance and bonus hours, organized by season.',schedule:'Browse schedules, scores and playoffs across all available seasons.',profile:'Your linked official record.'})[officialTab]||'',actions,year),filters);
  if(h73Pref('officialDashboardNotice')&&officialTab==='overview')main.append(h72NoticeNode());
  if(isSchedule){if(!h781MemberCalendar){main.append(ciEl('p',h7911CalendarError||'Loading schedules…','mut'));if(!h7911CalendarError)void h781CalendarPoll()}else main.append(h73Schedule(scheduleSelection))}
  else if(!all.length){const empty=h72Panel('No linked records');h72Empty(empty.body,'Ask an Executive to verify your student number and season membership.');main.append(empty.panel)}
@@ -8120,6 +8120,24 @@ const h7916Clear=clearSession;clearSession=function(){h7916Reset();h7916Roots=ne
 const h7916Shell=h73Shell;h73Shell=function(...args){const result=h7916Shell(...args);if(ready&&!h7914CanAlerts())h7916RefreshVisible();return result};h72Shell=h73Shell;
 setInterval(h7916RefreshVisible,10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)h7916RefreshVisible()});
+
+// Shared season navigation: use the existing role-aware season selector.
+function hBackAllSeasons(){
+ const picker=document.querySelector('.h72-season-picker');
+ if(!picker||picker.disabled||!v4CanNavigate())return;
+ if(!Array.from(picker.options).some(o=>o.value==='all'))return;
+ picker.value='all';picker.dispatchEvent(new Event('change',{bubbles:true}));
+}
+const hBackAllShell=h73Shell;
+h73Shell=function(...args){
+ const result=hBackAllShell(...args);
+ const picker=document.querySelector('.h72-season-picker');
+ let button=document.getElementById('h-back-all-seasons');
+ const visible=ready&&picker&&!picker.disabled&&picker.value!=='all'&&Array.from(picker.options).some(o=>o.value==='all');
+ if(!visible){button?.remove();return result;}
+ if(!button){button=ciButton('‹ All seasons',hBackAllSeasons,'g');button.id='h-back-all-seasons';button.style.whiteSpace='nowrap';picker.before(button);}
+ return result;
+};h72Shell=h73Shell;
 
 setInterval(ciRefresh,2000);
 
