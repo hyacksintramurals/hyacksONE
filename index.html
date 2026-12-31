@@ -1217,12 +1217,12 @@ dialog.h764-picker .h764-icon-option>span{max-width:100%;white-space:normal!impo
 <style id="h794-scoreboard-style">
 .h794-scoreboard{display:grid;gap:5px;width:100%;min-width:0;box-sizing:border-box}.h794-scoreline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:100%}
 .h794-team{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-width:0;padding:8px 10px;border:1px solid transparent;border-radius:7px;font-size:13px;line-height:1.25;flex-wrap:wrap}
-.h794-team strong{overflow-wrap:anywhere;min-width:0;white-space:normal!important}.h794-team-b{justify-content:flex-end;text-align:right}.h794-winner{border-color:color-mix(in srgb,currentColor 12%,transparent);font-weight:700}.h790-team.won{border-radius:5px;padding:5px 7px!important}.h794-winner-label{font-size:10px;font-weight:700;white-space:nowrap;opacity:.82}.h794-center{display:grid;grid-template-columns:minmax(26px,auto) 12px minmax(26px,auto);gap:5px;align-items:center;text-align:center;justify-content:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.h794-team strong{overflow-wrap:anywhere;min-width:0;white-space:normal!important}.h794-team-b{justify-content:flex-end;text-align:right}.h794-winner{border-color:color-mix(in srgb,currentColor 12%,transparent);font-weight:700}.h790-team.won{border-radius:5px;padding:5px 7px!important}.h794-center{display:grid;grid-template-columns:minmax(26px,auto) 12px minmax(26px,auto);gap:5px;align-items:center;text-align:center;justify-content:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 .h794-number{font-size:21px;line-height:1;font-weight:850;letter-spacing:-.025em}.h794-score-separator{opacity:.65;font-weight:600}.h794-vs{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.65;padding:6px}.h794-score-meta{display:flex;justify-content:center;align-items:center;gap:7px 12px;flex-wrap:wrap;font-size:11px;color:var(--mut,#667085);text-align:center}.h794-recap{font-size:11px!important;padding:4px 8px!important;min-height:0!important}
 .h794-results-table td:nth-child(2){min-width:350px;width:46%;white-space:normal}.h794-results-table th:nth-child(2){text-align:center}.h794-results-table td:first-child{white-space:normal}.h794-results-table td:nth-child(3){white-space:normal}.h794-results-table .h787-inline{flex-wrap:wrap}
 dialog.h794-match-detail{width:min(780px,calc(100vw - 24px));max-width:780px}.h794-calendar-matches{display:grid;gap:10px;margin:10px 0}.h794-court-card{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px}.h794-court-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.h794-court-heading small{font-size:11px}
 .h794-settings{display:grid;gap:10px;padding:8px 0}.h794-settings input[type=color]{height:40px;max-width:180px}.h794-presets{display:flex;gap:7px;flex-wrap:wrap}.h794-settings .h794-scoreboard{max-width:600px;border:1px solid var(--line);padding:8px;border-radius:9px}
-@media(max-width:540px){.h794-scoreline{gap:3px}.h794-team{font-size:12px;padding:6px 5px;gap:3px}.h794-number{font-size:18px}.h794-center{grid-template-columns:minmax(20px,auto) 8px minmax(20px,auto);gap:3px}.h794-court-card{padding:8px}.h794-results-table td:nth-child(2){min-width:270px}.h794-winner-label{font-size:9px}}
+@media(max-width:540px){.h794-scoreline{gap:3px}.h794-team{font-size:12px;padding:6px 5px;gap:3px}.h794-number{font-size:18px}.h794-center{grid-template-columns:minmax(20px,auto) 8px minmax(20px,auto);gap:3px}.h794-court-card{padding:8px}.h794-results-table td:nth-child(2){min-width:270px}}
 </style>
 </head>
 <body>
@@ -3064,7 +3064,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match-day Check-in',['checkin'],true,'h778_checkin'],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.9.4'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.9.4.1'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -6636,7 +6636,7 @@ function h794ScoreValues(result,mode){
 }
 function h794Scoreboard(pair,result,mode,options={}){
  const wrap=ciEl('div',null,'h794-scoreboard'),line=ciEl('div',null,'h794-scoreline'),v=h794ScoreValues(result,mode),color=h794Color(options.color||h794WinnerColor());
- const team=(name,side)=>{const box=ciEl('div',null,'h794-team h794-team-'+side);box.append(ciEl('strong',name||'TBD'));if(v?.winner===side){box.classList.add('h794-winner');box.style.backgroundColor=color;box.style.color=h763ColorText(color);box.append(ciEl('small','Winner','h794-winner-label'))}return box};
+ const team=(name,side)=>{const box=ciEl('div',null,'h794-team h794-team-'+side);box.append(ciEl('strong',name||'TBD'));if(v?.winner===side){box.classList.add('h794-winner');box.style.backgroundColor=color;box.style.color=h763ColorText(color);box.setAttribute('aria-label',(name||'TBD')+' — winner')}return box};
  const center=ciEl('div',null,'h794-center');
  if(v){center.append(ciEl('strong',String(v.a),'h794-number'),ciEl('span','–','h794-score-separator'),ciEl('strong',String(v.b),'h794-number'));center.setAttribute('aria-label',String(v.a)+' to '+String(v.b))}
  else center.append(ciEl('span','VS','h794-vs'));
