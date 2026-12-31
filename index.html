@@ -1245,6 +1245,28 @@ button.h795-season-link{font-weight:700}.h795-edit-link-wrap{display:flex;align-
 @media(max-width:650px){.h795-detail-grid{grid-template-columns:1fr}.h795-sheet-intro{align-items:flex-start;flex-direction:column;gap:8px}.h795-summary .h73-tabtable{min-width:720px}.h795-postbar{align-items:flex-start}.h795-postwords{min-width:0}}
 
 </style>
+<style>
+/* Hyacks ONE. 7.9.6 — compact attendance record editor and in-season match day grouping. */
+.h796-attendance-dialog{width:min(850px,calc(100vw - 26px));max-height:90dvh;overflow:auto;background:var(--card,#fff);color:var(--ink,#18232c)}
+.h796-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px;border:1px solid var(--line,#dce2e7);border-radius:8px;overflow:hidden}
+.h796-meta>div,.h796-read-values>div{display:grid;grid-template-columns:minmax(86px,.7fr) minmax(0,1.3fr);gap:10px;padding:9px 12px;border-bottom:1px solid var(--line,#dce2e7);align-items:center}
+.h796-meta>div:nth-child(odd){border-right:1px solid var(--line,#dce2e7)}.h796-meta>div:nth-last-child(-n+2){border-bottom:0}
+.h796-meta dt,.h796-read-values dt{color:var(--mute,#596773);font-size:13px}.h796-meta dd,.h796-read-values dd{margin:0;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.h796-editor-grid{display:grid;grid-template-columns:minmax(250px,1fr) minmax(240px,1fr);gap:18px;align-items:start}
+.h796-record-fields,.h796-comment-side{display:grid;gap:10px;min-width:0}.h796-comment-side{align-content:start}.h796-comment-side textarea{width:100%;min-height:210px;resize:vertical}.h796-comment-side h3{margin:0}
+.h796-mark-box{border:1px solid var(--line,#dce2e7);border-radius:8px;padding:10px 12px 12px;margin:0;min-width:0}.h796-mark-box legend{font-weight:700;padding:0 5px;font-size:14px}
+.h796-checks{display:grid;gap:2px}.h796-check-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:5px 2px;margin:0;line-height:1.3;cursor:pointer;color:var(--ink,#18232c)!important;font-size:14px}
+.h796-attendance-dialog .h796-check-row input[type=checkbox]{appearance:auto!important;accent-color:var(--h72-blue,#27698e);width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0!important;padding:0!important;opacity:1!important;cursor:pointer;flex:0 0 18px}
+.h796-check-row:has(input:disabled){cursor:default}.h796-check-row:has(input:disabled) input{cursor:default}.h796-mark-preview{display:block;margin-top:10px;font-size:13px;font-weight:650}
+.h796-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.h796-record-fields input,.h796-record-fields select,.h796-record-fields textarea{max-width:100%;min-width:0}
+.h796-reason-picker{display:grid;gap:7px}.h796-reason-manager{border:1px solid var(--line,#dce2e7);border-radius:7px;padding:9px 10px}.h796-reason-manager summary{cursor:pointer;font-size:13px;color:var(--ink,#18232c);font-weight:650}.h796-reason-manager textarea{width:100%;min-height:100px;resize:vertical}.h796-reason-manager p{font-size:12px;margin:7px 0}.h796-reason-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.h796-reason-actions button{font-size:12px}
+.h796-read-values{margin:0;border:1px solid var(--line,#dce2e7);border-radius:8px;overflow:hidden}.h796-read-values>div:last-child{border-bottom:0}
+.h796-match-heading>th{padding:7px 11px!important;text-align:left;background:var(--h73-row,#eaf0f4)!important;color:var(--ink,#203543)!important;border-top:2px solid var(--h72-blue,#507791)!important;border-bottom:1px solid var(--line,#ced8df)!important;font-size:13px;letter-spacing:0;text-transform:none}
+.h796-match-heading:first-child>th{border-top-width:1px!important}.h796-day-heading-inner{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.h796-day-heading-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.h796-day-heading-info strong{font-weight:750}.h796-day-heading-meta{font-size:12px;color:var(--mute,#556e7b);font-weight:500}.h796-day-heading-inner button{font-size:12px;min-height:29px;padding:4px 8px}
+.h796-match-row>td:first-child{font-weight:650}.h796-cal-match>td{border-top:2px solid var(--line,#c8d4df)!important}.h796-cal-match>td:first-child{box-shadow:inset 3px 0 0 var(--h72-blue,#507791)}
+@media(max-width:650px){.h796-editor-grid{grid-template-columns:1fr;gap:12px}.h796-meta{grid-template-columns:minmax(0,1fr)}.h796-meta>div:nth-child(odd){border-right:0}.h796-meta>div:nth-last-child(2){border-bottom:1px solid var(--line,#dce2e7)}.h796-comment-side textarea{min-height:130px}.h796-day-heading-inner{align-items:flex-start}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
@@ -3085,7 +3107,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match-day Check-in',['checkin'],true,'h778_checkin'],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.9.5'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.9.6'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -6009,7 +6031,7 @@ h73Schedule=function(seasons,admin=false){
  const rerender=()=>admin?render():renderOfficial();kind.onchange=()=>{h781CalendarFilter=kind.value;rerender()};view.onchange=()=>{h781CalendarView=view.value;rerender()};toolbar.append(ciField('Show',kind),ciField('View',view));if(admin)toolbar.append(ciButton('Mass edit times & locations',()=>h782BulkSchedule(all),'h72-primary'));root.append(toolbar);
  const list=all.filter(x=>kind.value==='all'||kind.value==='postponed'&&x.status==='Postponed'||kind.value===x.kind),calendarItems=list.filter(x=>x.kind!=='match'||((h73Pref('calendarCompleted')||x.status!=='Completed')&&(h73Pref('calendarCancelled')||x.status!=='Cancelled')));
  if(view.value==='calendar'){const ctr=ciEl('div',null,'row'),change=step=>{if(admin)h73AdminMonth=h73MonthStep(month,step);else h73OfficialMonth=h73MonthStep(month,step);rerender()};ctr.append(h73Button('Previous',()=>change(-1)),h73Button('Today',()=>{if(admin)h73AdminMonth=today().slice(0,7);else h73OfficialMonth=today().slice(0,7);rerender()}),h73Button('Next',()=>change(1)));const panel=h72Panel(date.toLocaleDateString(undefined,{month:'long',year:'numeric'}),ctr),scroll=ciEl('div',null,'h73-cal-scroll'),grid=ciEl('div',null,'h73-calendar'),monday=h73Pref('calendarMonday'),week=monday?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];week.forEach(x=>grid.append(ciEl('div',x,'h73-weekday')));const drag=admin?h752ScheduleDrag(grid):null,offset=(date.getDay()+(monday?6:0))%7,n=new Date(y,m,0).getDate();for(let i=0;i<Math.ceil((n+offset)/7)*7;i++){const day=i-offset+1;if(day<1||day>n){grid.append(ciEl('div',null,'h73-cal-blank'));continue}const key=month+'-'+String(day).padStart(2,'0'),cell=ciEl('div',String(day),key===today()?'h73-today':'');if(drag)drag.bindCell(cell,key);for(const x of calendarItems.filter(x=>x.date<=key&&(x.endDate||x.date)>=key)){const b=ciButton((x.name||h781EventLabel(x))+(x.kind==='event'&&x.customType?.trim()&&x.customType.trim()!==x.name?' - '+x.customType.trim():''),()=>h781EventDetail(x,admin),'h73-event h75-event-button h781-event');const cellStatus=h793CellStatus(x);b.title=h781EventLabel(x)+(cellStatus?' - '+cellStatus:'');if(x.kind==='event'&&h781Icons.includes(x.icon))b.insertAdjacentHTML('afterbegin',h764Svg(x.icon,'h781-calendar-icon'));if(x.kind==='event'&&h763Hex(x.color)){b.style.background=x.color;b.style.color=h763ColorText(x.color)}if(x.status==='Postponed')b.classList.add('h781-postponed');if(h782Cancelled(x.status))b.classList.add('h782-cancelled');if(cellStatus)b.append(ciEl('span',cellStatus,'h793-calendar-status'));if(x.kind==='match'&&drag)drag.bindEvent(b,x);cell.append(b)}grid.append(cell)}scroll.append(grid);panel.body.append(scroll);root.append(panel.panel)}
- const make=(title,items)=>{const p=h72Panel(title),t=h73Table(['Date','Event / match','Time / location','Status / type',...(admin?['Actions']:[])]);for(const x of items){const name=ciEl('div'),b=ciButton(x.name,()=>h781EventDetail(x,admin),'g h781-link');name.append(b,ciEl('small',h791EventScopeLabel(x),'h73-meta'));const timing=ciEl('div',x.startTime?h73Time(x):'Not set');if(x.location)timing.append(ciEl('small',x.location,'h73-meta'));const act=ciEl('div',null,'h760-actions');if(admin)act.append(h73Button('Edit',()=>x.kind==='match'?h75DayEditor(x.se,x.id):h781EventEditor(x)),h73Button('Duplicate',()=>h783DuplicateSchedule(x)),h73Button('Delete',()=>x.kind==='match'?h752DeleteDay(x.se.id,x.id):h781EventDelete(x.id)));t.body.append(h73TR([fmt(x.date)+(x.endDate&&x.endDate!==x.date?' – '+fmt(x.endDate):''),name,timing,h786EventTags(x),...(admin?[act]:[])]))}if(!items.length)h73Empty(t,'No events in this selection.');p.body.append(t.wrap);root.append(p.panel)};make('Upcoming events & matches',list.filter(x=>h792Upcoming(x,clock)));const recent=list.filter(x=>!h792Upcoming(x,clock)),groups=new Map();for(const x of recent){const key=x.kind==='event'?String(x.season||'all'):x.se?String(x.se.id):'all';if(!groups.has(key))groups.set(key,{label:h791EventScopeLabel(x),items:[]});groups.get(key).items.push(x)}if(!groups.size)make('Recent events & matches',[]);else{root.append(ciEl('h2','Recent events & matches','h786-recent-heading'));for(const group of groups.values())make(group.label,group.items)}return root;
+ const make=(title,items)=>{const p=h72Panel(title),t=h73Table(['Date','Event / match','Time / location','Status / type',...(admin?['Actions']:[])]);for(const x of items){const name=ciEl('div'),b=ciButton(x.name,()=>h781EventDetail(x,admin),'g h781-link');name.append(b,ciEl('small',h791EventScopeLabel(x),'h73-meta'));const timing=ciEl('div',x.startTime?h73Time(x):'Not set');if(x.location)timing.append(ciEl('small',x.location,'h73-meta'));const act=ciEl('div',null,'h760-actions');if(admin)act.append(h73Button('Edit',()=>x.kind==='match'?h75DayEditor(x.se,x.id):h781EventEditor(x)),h73Button('Duplicate',()=>h783DuplicateSchedule(x)),h73Button('Delete',()=>x.kind==='match'?h752DeleteDay(x.se.id,x.id):h781EventDelete(x.id)));const row=h73TR([fmt(x.date)+(x.endDate&&x.endDate!==x.date?' – '+fmt(x.endDate):''),name,timing,h786EventTags(x),...(admin?[act]:[])]);if(x.kind==='match')row.classList.add('h796-cal-match');t.body.append(row)}if(!items.length)h73Empty(t,'No events in this selection.');p.body.append(t.wrap);root.append(p.panel)};make('Upcoming events & matches',list.filter(x=>h792Upcoming(x,clock)));const recent=list.filter(x=>!h792Upcoming(x,clock)),groups=new Map();for(const x of recent){const key=x.kind==='event'?String(x.season||'all'):x.se?String(x.se.id):'all';if(!groups.has(key))groups.set(key,{label:h791EventScopeLabel(x),items:[]});groups.get(key).items.push(x)}if(!groups.size)make('Recent events & matches',[]);else{root.append(ciEl('h2','Recent events & matches','h786-recent-heading'));for(const group of groups.values())make(group.label,group.items)}return root;
 };
 async function h781CalendarPoll(){if(!ready||role!=='official'||officialTab!=='schedule'||h781CalendarBusy)return;const ep=epoch;h781CalendarBusy=true;try{const {data,error}=await db.rpc('hyacks_v781_schedule');if(error)throw error;if(ep!==epoch||!ready||role!=='official')return;const changed=JSON.stringify(data)!==JSON.stringify(h781MemberCalendar);h781MemberCalendar=data;if(officialSeason!=='all'&&h781MemberCalendar?.season_statuses?.[String(officialSeason)]==='not_active'){officialSeason='all';officialYear='all'}if(changed&&officialTab==='schedule'&&!document.querySelector('dialog[open]'))renderOfficial()}catch{}finally{h781CalendarBusy=false}}
 setInterval(h781CalendarPoll,3500);
@@ -6702,15 +6724,19 @@ function h794ManagedMatchFields(form,source){
 
 function h787ScoresPanel(se,admin){const root=ciEl('div',null,'h787-board'),cfg=h787League(se),actions=ciEl('div',null,'h787-admin-controls');if(admin)actions.append(ciButton('New match day',()=>h75DayEditor(se,null),'h72-primary'),ciButton('Competition settings',()=>h787Settings(se),'g'));root.append(actions);
  const p=h72Panel('Standings'),groups=new Map();for(const r of h787Standings(se)){if(!groups.has(r.pool))groups.set(r.pool,[]);groups.get(r.pool).push(r)}for(const [pool,rows] of groups){p.body.append(ciEl('h3',pool));const t=h73Table(['#','Team','GP','W','L',...(cfg.ties?['T']:[]),'PCT','PF','PA','PD',...(cfg.tsp?['TSP','Avg TSP']:[])]);t.wrap.classList.add('h787-score-table');rows.forEach((r,i)=>t.body.append(h73TR([i+1,h787TeamCell(r),r.gp,r.w,r.l,...(cfg.ties?[r.t]:[]),r.pct.toFixed(3),r.pf,r.pa,r.pd>0?'+'+r.pd:r.pd,...(cfg.tsp?[r.tsp,r.tspGames?+(r.tsp/r.tspGames).toFixed(2):'—']:[])])));p.body.append(t.wrap)}if(!groups.size)p.body.append(ciEl('p','No teams in this season.','mut'));p.body.append(ciEl('p','GP: games played · W: wins · L: losses · PCT: win percentage · PF/PA: points for/against · PD: point differential'+(cfg.tsp?' · TSP: Team Spirit Points':''),'h787-info'));root.append(p.panel);
- const panel=h72Panel('Match results'),table=h73Table(['Match day','Matchup / score','Decision',...(admin?['Actions']:[])]);table.wrap.classList.add('h794-results-table');
- let h795DayGroup=0;
- for(const day of [...(se.hr?.days||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))){
-  const pairs=h787Courts(se,day);let firstGroupRow=true;
-  if(!pairs.length){if(admin){const row=h73TR([day.name+' - '+h788DateLabel(day),'No assigned courts',day.status||'Scheduled',ciButton('Edit match day',()=>h75DayEditor(se,day.id),'g')]);if(h795DayGroup++)row.classList.add('h795-match-start');table.body.append(row)}continue}
+ const panel=h72Panel('Match results'),table=h73Table(['Match day / court','Matchup / score','Decision',...(admin?['Actions']:[])]);table.wrap.classList.add('h794-results-table');
+ for(const day of [...(se.hr?.days||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.name||'').localeCompare(String(b.name||'')))){
+  const pairs=h787Courts(se,day);if(!pairs.length&&!admin)continue;
+  const header=ciEl('tr',null,'h796-match-heading'),cell=ciEl('th'),inner=ciEl('div',null,'h796-day-heading-inner'),info=ciEl('div',null,'h796-day-heading-info');cell.colSpan=admin?4:3;cell.scope='row';
+  info.append(ciEl('strong',day.name||'Match day'),ciEl('span',h788DateLabel(day)+(pairs.length?' · '+pairs.length+' court'+(pairs.length===1?'':'s'):''),'h796-day-heading-meta'));
+  if(h782Cancelled(day.status)||day.status==='Postponed')info.append(h72Tag(day.status,day.status==='Postponed'?'amber':'red'));
+  inner.append(info);if(admin)inner.append(ciButton(day.date?'Edit match day':'Set date',()=>h75DayEditor(se,day.id),'g'));
+  cell.append(inner);header.append(cell);table.body.append(header);
+  if(!pairs.length){const row=h73TR(['—','No assigned courts','—',...(admin?['—']:[])]);row.classList.add('h796-match-row');table.body.append(row);continue}
   for(const pair of pairs){
-   const saved=h787Result(day,pair),result=h794VisibleResult(day,saved),date=ciEl('div',day.name);date.append(ciEl('small',h788DateLabel(day)+' - '+h782CourtLabel(pair.court,pairs.length),'h73-meta'));
-   const action=ciEl('div',null,'h787-inline');if(admin){if(pair.a&&pair.b&&!h782Cancelled(day.status)&&day.status!=='Postponed')action.append(ciButton(saved?'Edit score':'Enter score',()=>h787ScoreDialog(se,day,pair),'g'));action.append(ciButton(day.date?'Edit match day':'Set date',()=>h75DayEditor(se,day.id),'g'))}
-   const tr=h73TR([date,h794Scoreboard(pair,result,cfg.scoreMode,{tsp:cfg.tsp,recap:true}),h794Decision(se,day,result),...(admin?[action]:[])]);if(firstGroupRow){if(h795DayGroup++)tr.classList.add('h795-match-start');firstGroupRow=false}table.body.append(tr);
+   const saved=h787Result(day,pair),result=h794VisibleResult(day,saved),court=ciEl('div',h782CourtLabel(pair.court,pairs.length));
+   const action=ciEl('div',null,'h787-inline');if(admin&&pair.a&&pair.b&&!h782Cancelled(day.status)&&day.status!=='Postponed')action.append(ciButton(saved?'Edit score':'Enter score',()=>h787ScoreDialog(se,day,pair),'g'));
+   const tr=h73TR([court,h794Scoreboard(pair,result,cfg.scoreMode,{tsp:cfg.tsp,recap:true}),h794Decision(se,day,result),...(admin?[action]:[])]);tr.classList.add('h796-match-row');table.body.append(tr);
   }
  }
  if(!table.body.children.length)h73Empty(table,'No match results yet.');panel.body.append(table.wrap);root.append(panel.panel);return root}
@@ -7265,39 +7291,90 @@ function h795PostBar(se,d,kind='match-day'){
 function h795Detail(day,pid){
  const key=String(pid);return day?.h795Details?.[key]||{};
 }
+// 7.9.6: compact checkbox editor with the existing administrator reason catalogue.
+function h796MarkFromChecks(present,absent,late,excused){
+ return absent?(excused?'A-E':'A'):late?(excused?'L-E':'L'):present?'P':'';
+}
+function h796MarkChecks(code,early,editing,onChange=()=>{}){
+ const box=ciEl('fieldset',null,'h796-mark-box'),legend=ciEl('legend','Attendance status'),status=ciEl('span',null,'h796-mark-preview');box.append(legend);
+ const choices=ciEl('div',null,'h796-checks'),checks={};
+ for(const [key,label,checked] of [['present','Present',code==='P'],['absent','Absent',code==='A'||code==='A-E'],['late','Late',code==='L'||code==='L-E'],['excused','Excused',code==='A-E'||code==='L-E'],['early','Dismissed / left early',early===true&&['P','L','L-E'].includes(code)]]){
+  const row=ciEl('label',null,'h796-check-row'),x=ciEl('input');x.type='checkbox';x.checked=checked;x.dataset.h796Check=key;x.disabled=!editing;checks[key]=x;row.append(x,ciEl('span',label));choices.append(row);
+ }
+ const getCode=()=>h796MarkFromChecks(checks.present.checked,checks.absent.checked,checks.late.checked,checks.excused.checked);
+ function paint(){
+  const canExcuse=checks.absent.checked||checks.late.checked,canDismiss=checks.present.checked||checks.late.checked;
+  if(!canExcuse)checks.excused.checked=false;if(!canDismiss)checks.early.checked=false;
+  checks.excused.disabled=!editing||!canExcuse;checks.early.disabled=!editing||!canDismiss;
+  status.replaceChildren(h73Status(getCode()));if(!getCode())status.textContent='Not marked';onChange(getCode());
+ }
+ for(const k of ['present','absent','late'])checks[k].addEventListener('change',()=>{if(checks[k].checked)for(const j of ['present','absent','late'])if(j!==k)checks[j].checked=false;paint()});
+ for(const k of ['excused','early'])checks[k].addEventListener('change',paint);
+ box.append(choices,status);paint();return {box,checks,getCode,getDismissed:()=>checks.early.checked};
+}
+function h796ReasonPicker(initial,dlg,syncBusy=()=>{}){
+ const host=ciEl('div',null,'h796-reason-picker'),select=ciSelect([['','No reason'],['__other','Other / custom reason']],''),
+ custom=ciEl('input'),customField=ciField('Other reason',custom),manage=ciEl('details',null,'h796-reason-manager'),text=ciEl('textarea'),feedback=ciEl('p','','mut');
+ custom.type='text';custom.maxLength=160;custom.placeholder='Enter a general reason';text.rows=6;text.placeholder='One choice per line';text.setAttribute('aria-label','Attendance reason options');
+ manage.append(ciEl('summary','Manage reason options'),ciEl('p','Shared with Advance excused absences. Add, rename, remove or reorder one option per line. Existing records are unchanged.','mut'),text);
+ const ep=epoch;let catalog=[],inFlight=false,loaded=false,saving=false;
+ const value=()=>select.value==='__other'?custom.value.trim():select.value;
+ function fill(current){
+  select.replaceChildren(new Option('No reason',''),...catalog.map(r=>new Option(r,r)),new Option('Other / custom reason','__other'));
+  select.value=(!current||catalog.includes(current))?current:'__other';custom.value=select.value==='__other'?current:'';
+  customField.hidden=select.value!=='__other';
+ }
+ select.onchange=()=>{customField.hidden=select.value!=='__other';if(!customField.hidden)custom.focus()};
+ function settled(msg){feedback.textContent=msg;saveOptions.disabled=!loaded||inFlight;refresh.disabled=inFlight;text.disabled=!loaded||inFlight;syncBusy(saving)}
+ function apply(data,current){if(!Array.isArray(data?.reasons))throw Error('Reason options were not returned.');h777AbsData=data;catalog=[...new Set(data.reasons.filter(r=>typeof r==='string'&&r.trim()&&r.toLowerCase()!=='other'))];loaded=true;text.value=catalog.join('\n');fill(current)}
+ function valid(){return dlg.open&&epoch===ep&&role==='admin'&&ready}
+ async function load(){if(inFlight||!valid())return;if(h777Busy){settled('Another absence update is saving. Select Retry in a moment.');return}inFlight=true;settled('Loading saved reasons…');try{const data=await h777RPC('read');if(!valid())return;apply(data,value());settled('Reason options loaded.')}catch(e){if(valid())settled('Could not load reason options. You can still enter Other; select Retry to try again.')}finally{inFlight=false;if(valid())settled(feedback.textContent)}}
+ async function save(){if(!valid()||!loaded||inFlight)return;if(h777Busy){settled('Another absence update is saving. Try again in a moment.');return}const next=[...new Set(text.value.split(/\r?\n/).map(v=>v.trim()).filter(v=>v&&v.toLowerCase()!=='other'))];if(next.length>59||next.some(v=>v.length>160)){settled('Use at most 59 named choices, each up to 160 characters. Other is always available.');return}
+  inFlight=true;saving=true;h777Busy=true;settled('Saving reason options…');try{const data=await h777RPC('reasons',{reasons:[...next,'Other'],version});if(epoch!==ep||role!=='admin')return;
+   // Refresh the shared catalogue even if the editor was closed during the request.
+   h777AbsData=data;h777ReasonText=null;if(!valid())return;apply(data,value());settled('Reason options saved.');toast('Attendance reason options saved.');
+  }catch(e){if(valid())settled(e.message||'Could not save reason options.')}finally{if(epoch===ep)h777Busy=false;inFlight=false;saving=false;if(valid())settled(feedback.textContent)}}
+ const saveOptions=ciButton('Save reason options',()=>void save(),'g'),refresh=ciButton('Retry / refresh',()=>void load(),'g'),buttons=ciEl('div',null,'h796-reason-actions');buttons.append(saveOptions,refresh);manage.append(buttons,feedback);
+ host.append(ciField('Reason',select),customField,manage);fill(initial||'');settled('Loading saved reasons…');return {host,value,load,save};
+}
 function h795RecordDialog(se,p,d,h,edit=false){
  const pid=String(p.id),detail=h795Detail(d,pid),code=d.att?.[pid]||'',ep=epoch,ver=version;
- const dlg=ciEl('dialog',null,'h75-dialog h795-record-dialog'),header=ciEl('header',null,'h795-dialog-header'),title=ciEl('div');title.append(ciEl('h2',edit?'Edit attendance record':'Attendance details'),ciEl('p',h75SeasonLabel(se)+' · '+(d.name||'Match day'),'mut'));header.append(title,h72Tag(h795Posted(d)?'Posted':'Draft',h795Posted(d)?'green':'gray'));dlg.append(header);
- const form=ciEl('form'),grid=ciEl('div',null,'h795-detail-grid'),facts=ciEl('dl',null,'h795-facts');
+ const dlg=ciEl('dialog',null,'h75-dialog h795-record-dialog h796-attendance-dialog'),header=ciEl('header',null,'h795-dialog-header'),title=ciEl('div');
+ title.append(ciEl('h2',edit?'Edit attendance record':'Attendance details'),ciEl('p',h75SeasonLabel(se)+' · '+(d.name||'Match day'),'mut'));header.append(title,h72Tag(h795Posted(d)?'Posted':'Draft',h795Posted(d)?'green':'gray'));dlg.append(header);
+ const form=ciEl('form'),facts=ciEl('dl',null,'h796-meta'),grid=ciEl('div',null,'h796-editor-grid'),left=ciEl('section',null,'h796-record-fields'),right=ciEl('section',null,'h796-comment-side');
  function fact(label,value){const row=ciEl('div');row.append(ciEl('dt',label),ciEl('dd',String(value??'—')));facts.append(row)}
- fact('Official',dn(p)||'Official');fact('Date',fmt(d.date)||'Not scheduled');fact('Match day',d.name||'Match day');fact('Match type',d.type||'—');fact('Location',d.location||'—');
- const other=ciEl('section',null,'h795-detail-side');grid.append(facts,other);
- let mark,hours,reason,comment,timeIn,timeOut;
+ fact('Official',dn(p)||'Official');fact('Date',fmt(d.date)||'Not scheduled');fact('Match type',d.type||'—');fact('Location',d.location||'—');
+ const mark=h796MarkChecks(code,detail.dismissed,edit);left.append(mark.box);grid.append(left,right);
+ let hours,reason,comment,timeIn,timeOut,submit;
  const field=(type,value)=>{const x=ciEl('input');x.type=type;x.value=value??'';return x};
+ const pair=ciEl('div',null,'h796-time-grid');
  if(edit){
-  mark=ciSelect([['','Not marked'],...ST.map(([c,l])=>[c,l+' ('+c+')'])],code);
   hours=field('number',d.hourOverrides?.[pid]??'');hours.min='0';hours.max='24';hours.step='any';hours.placeholder='Calculated automatically';
-  reason=field('text',detail.reason||'');reason.maxLength=160;reason.placeholder='General reason (optional)';const options=ciEl('datalist');options.id='h795-reasons';for(const label of [...new Set([...(h777AbsData?.reasons||[]),'Not registered','School activity','Personal commitment','Other'])]){const op=ciEl('option');op.value=label;options.append(op)}reason.setAttribute('list',options.id);
-  comment=ciEl('textarea');comment.rows=5;comment.maxLength=2000;comment.value=detail.comment||'';comment.placeholder='Optional comment for this official';
-  timeIn=field('time',detail.timeIn);timeOut=field('time',detail.timeOut);
-  other.append(ciField('Attendance code',mark),ciField('Hours override (optional)',hours),ciField('Reason (optional)',reason),options,ciField('Time in (optional)',timeIn),ciField('Time out (optional)',timeOut),ciField('Comment visible to this official',comment),ciEl('small','Keep the reason general. Do not include medical diagnoses, confidential information or other students’ information.','mut'));
+  timeIn=field('time',detail.timeIn);timeOut=field('time',detail.timeOut);pair.append(ciField('Time in',timeIn),ciField('Time out',timeOut));
+  reason=h796ReasonPicker(detail.reason,dlg,waiting=>{if(submit)submit.disabled=waiting});
+  comment=ciEl('textarea');comment.rows=9;comment.maxLength=2000;comment.value=detail.comment||'';comment.placeholder='Optional comment for this official';
+  left.append(reason.host,pair,ciField('Hours override',hours),ciEl('small','Dismissal is recorded separately; adjust the hours override if needed.','mut'));
+  right.append(ciField('Comment visible to this official',comment),ciEl('small','Use general reasons. Do not include medical diagnoses, confidential information or other students’ information.','mut'));
+  if(Object.hasOwn(d.h777Excused||{},pid)){mark.checks.present.disabled=mark.checks.absent.disabled=mark.checks.late.disabled=mark.checks.excused.disabled=mark.checks.early.disabled=true;left.append(ciEl('small','This attendance mark is protected by an advance excuse. Edit the excuse first to change its code.','mut'))}
  }else{
-  fact('Attendance',h753Label(code)+' ('+(code||'—')+')');fact('Absent',code==='A'||code==='A-E'?'Yes':'No');fact('Late',code==='L'||code==='L-E'?'Yes':'No');fact('Excused',code==='A-E'||code==='L-E'?'Yes':'No');fact('Recorded hours',h73H(h));fact('Time in',detail.timeIn||'—');fact('Time out',detail.timeOut||'—');fact('Reason',detail.reason||'—');
-  other.append(ciEl('h3','Comment'),ciEl('p',detail.comment||'No comment has been added.','h795-comment'));
+  const values=ciEl('dl',null,'h796-read-values');
+  for(const [label,value] of [['Reason',detail.reason||'—'],['Time in',detail.timeIn||'—'],['Time out',detail.timeOut||'—'],['Recorded hours',h73H(h)]]){const row=ciEl('div');row.append(ciEl('dt',label),ciEl('dd',value));values.append(row)}
+  left.append(values);right.append(ciEl('h3','Comment'),ciEl('p',detail.comment||'No comment has been added.','h795-comment'));
  }
  const error=ciEl('p','','ci-error'),actions=ciEl('div',null,'h795-dialog-actions');actions.append(ciButton(edit?'Cancel':'Close',()=>dlg.close(),'g'));
- if(edit){const submit=ciEl('button','Save changes','h72-primary');submit.type='submit';actions.append(submit);
-  form.onsubmit=e=>{e.preventDefault();if(epoch!==ep||version!==ver||!h795Editable(se)||h753HasDraft()){error.textContent='Records changed or are saving. Close and reopen this editor after saving any staged changes.';return}
+ if(edit){submit=ciEl('button','Save changes','h72-primary');submit.type='submit';actions.append(submit);
+  form.onsubmit=e=>{e.preventDefault();if(submit.disabled)return;if(epoch!==ep||version!==ver||!h795Editable(se)||h753HasDraft()){error.textContent='Records changed or are saving. Close and reopen this editor after saving any staged changes.';return}
    const live=h752GetDay(se.id,d.id);if(!live||live.day!==d||!live.se.officials.some(x=>String(x.id)===pid)){error.textContent='The record is no longer available.';return}
-   if(d.status==='Cancelled'||Object.hasOwn(d.h777Excused||{},pid)&&mark.value!=='A-E'){error.textContent='This mark is locked by an advance excuse or cancelled match day. Edit the excuse first.';return}
-   const amount=hours.value.trim();if(amount!==''&&(!Number.isFinite(+amount)||+amount<0||+amount>24||!mark.value)){error.textContent='Enter a valid attendance mark and 0–24 hours, or leave hours blank.';return}
+   const selected=mark.getCode();if(d.status==='Cancelled'||Object.hasOwn(d.h777Excused||{},pid)&&selected!=='A-E'){error.textContent='This mark is locked by an advance excuse or cancelled match day. Edit the excuse first.';return}
+   const amount=hours.value.trim();if(amount!==''&&(!Number.isFinite(+amount)||+amount<0||+amount>24||!selected)){error.textContent='Enter a valid attendance mark and 0–24 hours, or leave hours blank.';return}
    if(timeIn.value&&timeOut.value&&timeIn.value>timeOut.value){error.textContent='Time out cannot be earlier than time in.';return}
-   d.att??={};d.hourOverrides??={};d.h795Details??={};if(mark.value)d.att[pid]=mark.value;else delete d.att[pid];if(amount===''||!mark.value)delete d.hourOverrides[pid];else d.hourOverrides[pid]=+amount;
-   if(mark.value)d.h795Details[pid]={reason:reason.value.trim(),comment:comment.value.trim(),timeIn:timeIn.value,timeOut:timeOut.value};else delete d.h795Details[pid];
+   if(!selected&&(reason.value()||comment.value.trim()||timeIn.value||timeOut.value)&&!confirm('Clear this attendance mark and its details?'))return;
+   d.att??={};d.hourOverrides??={};d.h795Details??={};if(selected)d.att[pid]=selected;else delete d.att[pid];if(amount===''||!selected)delete d.hourOverrides[pid];else d.hourOverrides[pid]=+amount;
+   if(selected)d.h795Details[pid]={reason:reason.value().slice(0,160),comment:comment.value.trim(),timeIn:timeIn.value,timeOut:timeOut.value,dismissed:mark.getDismissed()};else delete d.h795Details[pid];
    save();dlg.close();render();toast(h795Posted(d)?'Changes saving to official portal…':'Draft attendance saved locally; syncing…');
   };
  }
- form.append(grid,error,actions);dlg.append(form);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal()
+ form.append(facts,grid,error,actions);dlg.append(form);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal();if(edit)void reason.load();
 }
 function h795EditButton(se,p,d,h){
  const mark=d.att?.[p.id]||'';
@@ -7321,7 +7398,7 @@ h73Register=function(main,se){
  h795RegisterBase(main,se);
  const panel=[...main.querySelectorAll('.h70-panel')].find(p=>p.dataset.section==='Match days');if(!panel||panel.querySelector('.h795-postbar'))return;
  const body=panel.querySelector('.h70-panel-body');
- if(!h795Installed())body.prepend(ciEl('p','Install V7.9.5 attendance SQL and refresh before entering new attendance. Posting protection is not active yet.','ci-error'));
+ if(!h795Installed())body.prepend(ciEl('p','Install V7.9.6 attendance SQL and refresh before entering new attendance. Posting protection is not active yet.','ci-error'));
  const management=ciEl('div',null,'h795-post-tools');management.append(ciEl('span','Publish attendance','mut'),ciButton('Post all marked days',()=>h795TogglePost(se,se.hr.days.filter(d=>!h795Posted(d)&&!h782Cancelled(d.status)&&Object.values(d.att||{}).some(Boolean)),true),'g'),ciButton('Unpost all days',()=>h795TogglePost(se,se.hr.days.filter(h795Posted),false),'g'));
  body.prepend(management);
  const computed=calc(se);
