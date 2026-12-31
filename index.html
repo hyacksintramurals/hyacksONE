@@ -1224,6 +1224,27 @@ dialog.h794-match-detail{width:min(780px,calc(100vw - 24px));max-width:780px}.h7
 .h794-settings{display:grid;gap:10px;padding:8px 0}.h794-settings input[type=color]{height:40px;max-width:180px}.h794-presets{display:flex;gap:7px;flex-wrap:wrap}.h794-settings .h794-scoreboard{max-width:600px;border:1px solid var(--line);padding:8px;border-radius:9px}
 @media(max-width:540px){.h794-scoreline{gap:3px}.h794-team{font-size:12px;padding:6px 5px;gap:3px}.h794-number{font-size:18px}.h794-center{grid-template-columns:minmax(20px,auto) 8px minmax(20px,auto);gap:3px}.h794-court-card{padding:8px}.h794-results-table td:nth-child(2){min-width:270px}}
 </style>
+<style>
+.h795-match-start>td{border-top:2px solid var(--h72-line,#d4d9dd)!important}
+.h795-postbar,.h795-post-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#f7f8fa;border:1px solid #dce2e7;border-radius:8px;margin:8px 0;color:#25333c}
+.h795-post-tools{justify-content:flex-start}.h795-postwords{display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex:1;min-width:190px}
+.h795-postwords small{font-size:12px;color:#515d67}.h795-postbar button{min-width:78px}.h795-post-tools button{font-size:13px}
+.h795-sheet-intro{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:12px 0}.h795-sheet-intro h2{margin:0}.h795-sheet-tabs{display:flex;gap:4px;padding:4px;border:1px solid #dce1e6;border-radius:9px;background:#fff}
+.h795-sheet-tabs button{border:1px solid transparent;background:transparent;color:#24343f;min-width:105px}
+.h795-sheet-tabs button[aria-pressed=true]{background:#e9eff5;color:#143953;border:1px solid #cddde9}
+.h795-summary{margin:16px 0 20px}.h795-summary .h73-tabtable td,.h795-summary .h73-tabtable th{white-space:nowrap}
+button.h795-text-button{font:inherit;color:#1c5b86!important;background:none!important;border:0!important;box-shadow:none!important;padding:2px 0!important;text-decoration:underline;text-underline-offset:3px;min-height:0;max-width:100%;white-space:normal;text-align:left}
+button.h795-text-button:hover{color:#123d5d!important}button.h795-text-button:disabled{opacity:.55}
+button.h795-season-link{font-weight:700}.h795-edit-link-wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap;white-space:nowrap}
+.h795-record-dialog{width:min(780px,calc(100vw - 26px));max-height:90vh;overflow:auto;color:#18232c;background:#fff}
+.h795-dialog-header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:16px}.h795-dialog-header h2{margin:0 0 5px}.h795-dialog-header p{margin:0}
+.h795-detail-grid{display:grid;grid-template-columns:minmax(210px,1fr) minmax(230px,1.15fr);gap:16px;align-items:start}
+.h795-facts{margin:0;border:1px solid #dce2e7;border-radius:8px;overflow:hidden}.h795-facts>div{display:grid;grid-template-columns:minmax(100px,.9fr) 1.1fr;gap:8px;align-items:start;padding:10px;border-bottom:1px solid #e3e7eb}.h795-facts>div:last-child{border-bottom:0}.h795-facts dt{color:#55626b;font-size:13px}.h795-facts dd{margin:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.h795-detail-side{display:grid;gap:9px;min-width:0}.h795-detail-side textarea{width:100%;resize:vertical}.h795-detail-side h3{margin:0}.h795-comment{background:#f3f6f8;border-radius:8px;border:1px solid #e3e7eb;min-height:110px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:12px}
+.h795-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.h795-record-dialog form{display:block}
+@media(max-width:650px){.h795-detail-grid{grid-template-columns:1fr}.h795-sheet-intro{align-items:flex-start;flex-direction:column;gap:8px}.h795-summary .h73-tabtable{min-width:720px}.h795-postbar{align-items:flex-start}.h795-postwords{min-width:0}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a><div id="cloudbar" hidden style="padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)"></div><div id="announcement-banner" role="status" aria-live="polite" hidden></div><div id="app"></div><dialog id="notice-dialog" class="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-message"></dialog><dialog id="notice-admin" class="notice-dialog" aria-labelledby="notice-admin-title"></dialog>
@@ -1649,7 +1670,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-x]')
   gear(){h769OpenSettings('settings')},
   sback(){S.page=null;CF=null;render()},
   addday(){if(!v('#mdd'))return toast('Pick a date');hx(se,'Added match day');const t=CFG.types.find(x=>x.n==v('#mdt'))||CFG.types[0];const nd={id:uid(),date:v('#mdd'),name:v('#mdn').trim(),type:t.n,status:'Scheduled',hours:v('#mdh')===''?num(t.h):num(v('#mdh')),mult:v('#mdm')===''?num(t.m):num(v('#mdm')),cat:v('#mdc'),att:{},startTime:CFG.defaultStart||'',endTime:CFG.defaultEnd||''};hr.days.push(nd);h73DayMap.set(se.id,nd.id);save();render()},
-  dup(){const d=hr.days.find(x=>x.id==id);hx(se,'Duplicated match day');hr.days.push({...d,id:uid(),name:(d.name||'Match day')+' (copy)',status:'Scheduled',att:{},hourOverrides:{}});save();render()},
+  dup(){const d=hr.days.find(x=>x.id==id);hx(se,'Duplicated match day');hr.days.push({...d,id:uid(),name:(d.name||'Match day')+' (copy)',status:'Scheduled',att:{},hourOverrides:{},h795Posted:false,h795PostedAt:null,h795Details:{},h777Excused:{},checkin_records:[],checkin_players:[]});save();render()},
   deld(){if(se)h752DeleteDay(se.id,id)},
   setatt(){hx(se,'Changed attendance');const d=hr.days.find(x=>x.id==id);d.att=d.att||{};const pid=b.dataset.p,v2=b.dataset.v;if(d.att[pid]==v2)delete d.att[pid];else d.att[pid]=v2;save();render()},
   allp(){const d=hr.days.find(x=>x.id==id);hx(se,'Marked everyone present');d.att=d.att||{};pp(se).forEach(p=>d.att[p.id]='P');save();render()},
@@ -1879,7 +1900,7 @@ async function loadOfficial(){const e=epoch;const {data,error}=await db.rpc('hya
 function yearOf(se){return se.name||'Unspecified year'}
 function officialRows(){const cfg=defCfg();for(const [k,v] of Object.entries(officialData?.cfg||{}))if(v!==null)cfg[k]=v;CFG=cfg;return (officialData?.seasons||[]).flatMap(se=>calc(se).map(r=>({se,...r}))).sort((a,b)=>yearOf(b.se).localeCompare(yearOf(a.se)))}
 function renderOfficial(){if(role!=='official'||!officialData)return;const all=officialRows(),years=[...new Set(all.map(x=>yearOf(x.se)))],eligible=all.filter(x=>officialYear==='all'||yearOf(x.se)===officialYear),rows=eligible.filter(x=>officialSeason==='all'||x.se.id===officialSeason),latest=all[0],p=latest?.p||{},name=dn(p)||'Official',photo=latest?.se.photos?.[p.id],safePhoto=typeof photo==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(photo)?photo:'',sum=k=>r2(rows.reduce((n,r)=>n+r[k],0));
- app().innerHTML=`<header class="official-hero"><div class="wrap"><div class="eyebrow">HYACKS ONE. / OFFICIAL PORTAL</div><div class="official-profile">${safePhoto?`<img src="${safePhoto}" alt="">`:`<span class="official-avatar">${esc((name[0]||'O').toUpperCase())}</span>`}<div><h1>${esc(name)}</h1><p>${esc(p.role||'Official')} - ${esc(v66GradeLabel(p.g))}</p></div></div><nav aria-label="Official portal" class="official-nav">${[['overview','Overview'],['hours','My Hours & Attendance'],['profile','Profile']].map(([id,l])=>`<button type="button" data-ot="${id}" aria-current="${officialTab===id?'page':'false'}">${navIcon(id)}${l}</button>`).join('')}</nav></div></header><main class="wrap official-main" id="maincontent"><div class="row official-filters"><label class="lbl">School year<select id="oy"><option value="all">All years</option>${years.map(y=>`<option ${y===officialYear?'selected':''}>${esc(y)}</option>`).join('')}</select></label><label class="lbl">Season / sport<select id="os"><option value="all">All seasons</option>${eligible.map(r=>`<option value="${esc(r.se.id)}" ${r.se.id===officialSeason?'selected':''}>${esc(r.se.sport+' - '+r.se.name)}</option>`).join('')}</select></label><button class="g" id="orefresh">Refresh records</button></div>${!all.length?'<div class="empty">No linked records yet. Ask an Executive to verify your student number.</div>':officialTab==='profile'?`<h2>My profile</h2><div class="box"><p><b>Full name</b><br>${esc(name)}</p><p><b>Student number</b><br>${esc(p.s||'—')}</p><p><b>Grade</b><br>${esc(p.g||'—')}</p><p><b>Linked email</b><br>${esc(user.email||'—')}</p><p class="mut">Profile details can only be changed by an Executive or authorized editor.</p></div>`:officialTab==='attendance'?`<h2>Attendance history</h2>${rows.map(r=>`<section class="box"><h3>${esc(r.se.sport+' - '+r.se.name)}</h3>${r.hist.length?r.hist.map(h=>`<div class="official-record"><div><b>${esc(h.d.name||'Match day')}</b><small>${esc(h.d.date||'')} - ${esc(h.d.type||'')}</small></div><span>${esc(ST.find(x=>x[0]===h.st)?.[1]||h.st)} - ${r2(h.h)}h</span></div>`).join(''):'<p class="mut" data-h776-copy="t_e160f19a780947">No attendance recorded.</p>'}</section>`).join('')}`:`<h2>${officialTab==='hours'?'My hours':'Your activity at a glance'}</h2><div class="stats official-stats">${[[sum('total'),'Total earned hours'],[sum('bonus'),'Bonus hours'],[sum('days'),'Days attended'],[sum('done'),'Recorded completed days']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div><h2>Season breakdown</h2>${rows.map(r=>`<div class="box official-record"><div><b>${esc(r.se.sport+' - '+r.se.name)}</b><small>${r.days} days attended - ${r.bonus} bonus hours</small></div><strong>${r.total}h</strong></div>`).join('')}<p class="mut" data-h776-copy="t_74221d7aed7496">Published reports are available from My profile.</p>`}</main>`;
+ app().innerHTML=`<header class="official-hero"><div class="wrap"><div class="eyebrow">HYACKS ONE. / OFFICIAL PORTAL</div><div class="official-profile">${safePhoto?`<img src="${safePhoto}" alt="">`:`<span class="official-avatar">${esc((name[0]||'O').toUpperCase())}</span>`}<div><h1>${esc(name)}</h1><p>${esc(p.role||'Official')} - ${esc(v66GradeLabel(p.g))}</p></div></div><nav aria-label="Official portal" class="official-nav">${[['overview','Overview'],['hours','Attendance'],['profile','Profile']].map(([id,l])=>`<button type="button" data-ot="${id}" aria-current="${officialTab===id?'page':'false'}">${navIcon(id)}${l}</button>`).join('')}</nav></div></header><main class="wrap official-main" id="maincontent"><div class="row official-filters"><label class="lbl">School year<select id="oy"><option value="all">All years</option>${years.map(y=>`<option ${y===officialYear?'selected':''}>${esc(y)}</option>`).join('')}</select></label><label class="lbl">Season / sport<select id="os"><option value="all">All seasons</option>${eligible.map(r=>`<option value="${esc(r.se.id)}" ${r.se.id===officialSeason?'selected':''}>${esc(r.se.sport+' - '+r.se.name)}</option>`).join('')}</select></label><button class="g" id="orefresh">Refresh records</button></div>${!all.length?'<div class="empty">No linked records yet. Ask an Executive to verify your student number.</div>':officialTab==='profile'?`<h2>My profile</h2><div class="box"><p><b>Full name</b><br>${esc(name)}</p><p><b>Student number</b><br>${esc(p.s||'—')}</p><p><b>Grade</b><br>${esc(p.g||'—')}</p><p><b>Linked email</b><br>${esc(user.email||'—')}</p><p class="mut">Profile details can only be changed by an Executive or authorized editor.</p></div>`:officialTab==='attendance'?`<h2>Attendance history</h2>${rows.map(r=>`<section class="box"><h3>${esc(r.se.sport+' - '+r.se.name)}</h3>${r.hist.length?r.hist.map(h=>`<div class="official-record"><div><b>${esc(h.d.name||'Match day')}</b><small>${esc(h.d.date||'')} - ${esc(h.d.type||'')}</small></div><span>${esc(ST.find(x=>x[0]===h.st)?.[1]||h.st)} - ${r2(h.h)}h</span></div>`).join(''):'<p class="mut" data-h776-copy="t_e160f19a780947">No attendance recorded.</p>'}</section>`).join('')}`:`<h2>${officialTab==='hours'?'My hours':'Your activity at a glance'}</h2><div class="stats official-stats">${[[sum('total'),'Total earned hours'],[sum('bonus'),'Bonus hours'],[sum('days'),'Days attended'],[sum('done'),'Recorded completed days']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div><h2>Season breakdown</h2>${rows.map(r=>`<div class="box official-record"><div><b>${esc(r.se.sport+' - '+r.se.name)}</b><small>${r.days} days attended - ${r.bonus} bonus hours</small></div><strong>${r.total}h</strong></div>`).join('')}<p class="mut" data-h776-copy="t_74221d7aed7496">Published reports are available from My profile.</p>`}</main>`;
  app().querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{officialTab=b.dataset.ot;renderOfficial()});document.getElementById('oy').onchange=e=>{officialYear=e.target.value;officialSeason='all';renderOfficial()};document.getElementById('os').onchange=e=>{officialSeason=e.target.value;renderOfficial()};document.getElementById('orefresh').onclick=loadOfficial;}
 
 let accountsPage=null;
@@ -1948,7 +1969,7 @@ root.innerHTML=`<header class="hero sm"><div class="in"><h1>${esc(specialistRole
 let v4Dialog=null;
 function v4CanNavigate(){return ready && ![...document.querySelectorAll('dialog[open]')].some(d=>d!==v4Dialog);}
 function v4Go(seId,tab){if(!ready||role==='official'||isSpecialist())return; if(S.cur!==seId){S.cur=seId;D=O=CF=null;SEL.clear();OPEN.clear();F={q:'',role:'',type:'',from:'',to:'',min:''};} S.page=null;S.tab=CFG.tabs.some(t=>t.on&&t.id===tab)?tab:(CFG.tabs.find(t=>t.on)?.id||'teams');render();window.scrollTo(0,0);}
-function v4Commands(){const items=[];const add=(name,group,run)=>items.push({name,group,run});if(role==='official'){for(const [id,label] of [['overview','Overview'],['hours','My Hours & Attendance'],['profile','My profile']])add(label,'Personal portal',()=>{officialTab=id;renderOfficial()});add('Refresh my records','Personal portal',loadOfficial);}else if(isSpecialist()){add('Refresh workspace','Workspace',specialistLoad);}else{add('All seasons','Workspace',()=>v4Go(null));const current=cur();if(current)for(const t of CFG.tabs.filter(x=>x.on))add(t.n,'Current season',()=>v4Go(current.id,t.id));for(const se of S.seasons.filter(x=>!x.arch))add(se.sport+' - '+se.name,'Season',()=>v4Go(se.id));add('Settings','Workspace',()=>app().querySelector('[data-x="gear"]')?.click());if(role==='admin'){add('Accounts','Executive tools',openAccounts);add('Announcements','Executive tools',openNoticeAdmin);}}return items;}
+function v4Commands(){const items=[];const add=(name,group,run)=>items.push({name,group,run});if(role==='official'){for(const [id,label] of [['overview','Overview'],['hours','Attendance'],['profile','My profile']])add(label,'Personal portal',()=>{officialTab=id;renderOfficial()});add('Refresh my records','Personal portal',loadOfficial);}else if(isSpecialist()){add('Refresh workspace','Workspace',specialistLoad);}else{add('All seasons','Workspace',()=>v4Go(null));const current=cur();if(current)for(const t of CFG.tabs.filter(x=>x.on))add(t.n,'Current season',()=>v4Go(current.id,t.id));for(const se of S.seasons.filter(x=>!x.arch))add(se.sport+' - '+se.name,'Season',()=>v4Go(se.id));add('Settings','Workspace',()=>app().querySelector('[data-x="gear"]')?.click());if(role==='admin'){add('Accounts','Executive tools',openAccounts);add('Announcements','Executive tools',openNoticeAdmin);}}return items;}
 function v4Open(){if(!v4CanNavigate())return;if(!v4Dialog){v4Dialog=document.createElement('dialog');v4Dialog.className='v4-command';v4Dialog.setAttribute('aria-labelledby','v4-command-title');document.body.append(v4Dialog);}const d=v4Dialog;d.innerHTML='<div class="row"><h2 id="v4-command-title">Quick navigation</h2><button class="g" type="button" aria-label="Close navigation">Close</button></div><input type="search" aria-label="Find a page or season" placeholder="Find a page or season…"><div class="v4-command-list"></div><p class="mut" role="status"></p>';const input=d.querySelector('input'),list=d.querySelector('.v4-command-list'),out=d.querySelector('[role=status]'),items=v4Commands();function draw(){list.replaceChildren();const query=input.value.toLowerCase().trim();const shown=items.filter(i=>query.split(/\s+/).every(w=>(i.name+' '+i.group).toLowerCase().includes(w)));for(const item of shown){const b=document.createElement('button');b.type='button';const n=document.createElement('span'),g=document.createElement('small');n.textContent=item.name;g.textContent=item.group;b.append(n,g);b.onclick=()=>{d.close();if(ready)item.run()};list.append(b)}out.textContent=shown.length?shown.length+' destinations':'No matching destinations';}input.oninput=draw;input.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('button')?.focus()}if(e.key==='Enter'){e.preventDefault();list.querySelector('button')?.click()}};d.querySelector('.g').onclick=()=>d.close();draw();if(!d.open)d.showModal();input.focus();}
 const v4OldClear=clearSession;clearSession=function(){if(v4Dialog?.open)v4Dialog.close();v4Dialog?.replaceChildren();v4OldClear();};
 const v4OldEnhance=enhanceWorkspace;enhanceWorkspace=function(se,ps){v4OldEnhance(se,ps);if(ps)return;const main=app().querySelector('main');if(!main)return;const tools=document.createElement('div');tools.className='v4-tools';const label=document.createElement('label');label.className='lbl';label.textContent='Switch season';const select=document.createElement('select');select.setAttribute('aria-label','Switch season');const empty=new Option('All seasons','');select.append(empty);for(const x of S.seasons.filter(x=>!x.arch))select.append(new Option(x.sport+' - '+x.name,x.id));select.value=se?.id||'';select.onchange=()=>v4Go(select.value||null);label.append(select);tools.append(label);const quick=document.createElement('button');quick.type='button';quick.className='g';quick.textContent='Quick navigation';quick.onclick=v4Open;tools.append(quick);if(se){const toggle=document.createElement('button');toggle.type='button';toggle.className='g';toggle.textContent='Expand sections';let expanded=false;toggle.onclick=()=>{expanded=!expanded;main.querySelectorAll('details').forEach(d=>d.open=expanded);toggle.textContent=expanded?'Collapse sections':'Expand sections'};tools.append(toggle);}main.prepend(tools);
@@ -2056,7 +2077,7 @@ function ciSyncNav(){
  if(nav&&!old){const b=ciButton('Check-In',ciOpen,'');b.dataset.ciNav='1';b.innerHTML=navIcon('att')+esc(CFG.checkinLabel||'Check-In');nav.append(b)}
  if(!nav)old?.remove();
 }
-function ciPageNav(){const nav=ciDialog?.querySelector('.ci-workspace-nav');if(!nav)return;nav.replaceChildren();const items=role==='official'?[['overview','Overview'],['hours','My Hours & Attendance'],['profile','Profile']]:CFG.tabs.filter(t=>t.on).map(t=>[t.id,t.n]);for(const [id,label] of items){const b=ciButton(label,()=>{ciDialog.close();if(role==='official'){officialTab=id;renderOfficial()}else if(cur())v4Go(cur().id,id);else v4Go(null)},'g');nav.append(b)}const active=ciButton('Check-In',()=>{},'ci-active-tab');active.setAttribute('aria-current','page');nav.append(active)}
+function ciPageNav(){const nav=ciDialog?.querySelector('.ci-workspace-nav');if(!nav)return;nav.replaceChildren();const items=role==='official'?[['overview','Overview'],['hours','Attendance'],['profile','Profile']]:CFG.tabs.filter(t=>t.on).map(t=>[t.id,t.n]);for(const [id,label] of items){const b=ciButton(label,()=>{ciDialog.close();if(role==='official'){officialTab=id;renderOfficial()}else if(cur())v4Go(cur().id,id);else v4Go(null)},'g');nav.append(b)}const active=ciButton('Check-In',()=>{},'ci-active-tab');active.setAttribute('aria-current','page');nav.append(active)}
 const v56Render=render;render=function(){v56Render();ciSyncNav()};
 const v56Official=renderOfficial;renderOfficial=function(){v56Official();ciSyncNav()};
 function ciCapturePrepare(root){const f=root.querySelector('[data-prepare]');if(!f)return null;return {season:f.querySelector('[data-prepare-season]')?.value,day:f.querySelector('[data-prepare-day]')?.value,count:f.querySelector('[data-prepare-count]')?.value,pairs:[...f.querySelectorAll('[data-prepare-courts] .ci-row')].map(r=>[...r.querySelectorAll('select')].map(x=>x.value))}}
@@ -2300,7 +2321,7 @@ function h69Shell(){
  document.body.classList.add('h69-live');
  const admin=role==='admin',se=admin?cur():null,check=!!ciDialog?.open,settings=admin&&S.page==='set',directory=admin&&!se&&masterPage&&!settings,tab=admin?S.tab:officialTab;
  const active=check?'checkin':settings?'settings':directory?'directory':admin?(se?'season:'+tab:'home'):'official:'+tab;
- const title=check?(CFG?.checkinLabel||'Check-In'):settings?'Settings':directory?'Students':admin?(se?(CFG.tabs.find(t=>t.id===tab)?.n||'Season'):'All seasons'):({overview:'Overview',attendance:'My Hours & Attendance',hours:'My Hours & Attendance',profile:'My profile'}[tab]||'Overview');
+ const title=check?(CFG?.checkinLabel||'Check-In'):settings?'Settings':directory?'Students':admin?(se?(CFG.tabs.find(t=>t.id===tab)?.n||'Season'):'All seasons'):({overview:'Overview',attendance:'Attendance',hours:'Attendance',profile:'My profile'}[tab]||'Overview');
  const crumbLabel=admin?(se?se.sport+' - '+se.name:'Workspace'):'My records';
  let crumb=portal.querySelector('.h69-crumb');if(!crumb){crumb=ciEl('div',null,'h69-crumb');portal.prepend(crumb)}crumb.replaceChildren(ciEl('span',crumbLabel),ciEl('span','/'),ciEl('strong',title));
  let toggle=document.getElementById('h69-menu-toggle');if(!toggle){toggle=ciButton('Menu',()=>h69SetDrawer(!h69Drawer,true),'h69-menu-toggle');toggle.id='h69-menu-toggle';toggle.setAttribute('aria-label','Open navigation');toggle.setAttribute('aria-controls','h69-sidebar');toggle.innerHTML=h69Icon('menu');portal.prepend(toggle)}
@@ -2321,7 +2342,7 @@ function h69Shell(){
       group('Executive tools');add('accounts','Accounts','accounts',openAccounts);add('announcement','Announcements','notice',openNoticeAdmin);add('signin-notice','Sign-in notice','notice',v60NoticeAdmin);add('settings','Settings','settings',()=>{leaveCheck();if(S.page!=='set')app().querySelector('[data-x="gear"]')?.click()});
       const c=ciEl('div',null,'h69-context'),l=ciEl('label','Switch season'),s=ciEl('select');s.id='h69-season';l.htmlFor=s.id;s.append(new Option('All seasons',''));for(const x of S.seasons.filter(x=>!x.arch||x.id===se?.id))s.append(new Option(x.sport+' - '+x.name,x.id));s.value=se?.id||'';s.onchange=()=>{if(!ready||!v4CanNavigate()){s.value=cur()?.id||'';return}leaveCheck();h69SetDrawer(false);v4Go(s.value||null)};c.append(l,s);side.insertBefore(c,nav);
    }else{
-      for(const [id,label] of [['overview','Overview'],['hours','My Hours & Attendance'],['profile','My profile']])add('official:'+id,label,id,()=>{leaveCheck();officialTab=id;renderOfficial()});
+      for(const [id,label] of [['overview','Overview'],['hours','Attendance'],['profile','My profile']])add('official:'+id,label,id,()=>{leaveCheck();officialTab=id;renderOfficial()});
       if(ciCanAccess()){group('Match operations');add('checkin',CFG?.checkinLabel||'Check-In','att',ciOpen)}
    }
    const foot=ciEl('div',null,'h69-sidefoot');foot.append(ciEl('b','Hyacks ONE.'),ciEl('span','Workspace'));side.append(foot);
@@ -2962,7 +2983,7 @@ function h73Shell(){
   for(const id of ['teams','off','att','ros','hrs']){const t=CFG.tabs.find(t=>t.id===id);if(!t)continue;const l={teams:'Teams',off:'Assigned officials',att:'Attendance sheets',ros:'Rosters',hrs:'Hours register'}[id];items.push([id,l,id,()=>h75SeasonRoute(id)])}
   items.push(['approvals','Approvals','accounts',()=>h73AdminRoute('approvals')],['schedule','Calendar','calendar',()=>h789GoSchedule('calendar')],['schedule-scores','Scores / Standings','chart-no-axes-column',()=>h789GoSchedule('scores')],['schedule-playoffs','Playoffs','trophy',()=>h789GoSchedule('playoffs')],['schedule-generator','Matchday Generator','calendar-plus',()=>h789GoSchedule('generator')],['accounts','Accounts & access','accounts',openAccounts],['announcement','Announcements','notice',()=>openNoticeAdmin(true)],['signin-notice','Sign-in notice','notice',()=>v60NoticeAdmin(true)],['reports','Reports','file',()=>h75SeasonRoute('reports')],['my-profile','My Profile','off',()=>h73AdminRoute('my-profile')],['settings','Settings overview','settings',()=>h769OpenSettings('settings')]);for(const [id,label,icon] of H769_SETTINGS.slice(1))items.push([id,label,icon,()=>h769OpenSettings(id)]);
  }else{
-  for(const [id,l,icon] of [['overview','Overview','home'],['hours','My Hours & Attendance','hrs'],['schedule','Calendar','calendar'],['schedule-scores','Scores / Standings','chart-no-axes-column'],['schedule-playoffs','Playoffs','trophy'],['profile','My Profile','directory']])items.push([id,l,icon,()=>id==='schedule'||id.startsWith('schedule-')?h789GoSchedule(id==='schedule'?'calendar':id.slice(9)):h73GoOfficial(id)]);
+  for(const [id,l,icon] of [['overview','Overview','home'],['hours','Attendance','hrs'],['schedule','Calendar','calendar'],['schedule-scores','Scores / Standings','chart-no-axes-column'],['schedule-playoffs','Playoffs','trophy'],['profile','My Profile','directory']])items.push([id,l,icon,()=>id==='schedule'||id.startsWith('schedule-')?h789GoSchedule(id==='schedule'?'calendar':id.slice(9)):h73GoOfficial(id)]);
   if(h782NavAccess())items.push(['checkin',h765MemberLabel('checkin'),'att',ciOpen]);
  }
  const sig=JSON.stringify([role,designation,active,items.map(x=>x.slice(0,3)),base?.id]);if(nav.dataset.h73Sig!==sig){nav.dataset.h73Sig=sig;nav.replaceChildren(ciEl('div',admin?'Executive workspace':'Officials workspace','h69-group'));for(const [id,label,icon,fn] of items){const b=ciButton(label,()=>{if(!ready||!v4CanNavigate())return;h69SetDrawer(false);if(id!=='checkin'&&id!=='accounts')h73CloseExternal();fn()},'');b.dataset.h73Nav=id;b.replaceChildren();b.insertAdjacentHTML('afterbegin',h72Icon(icon));b.append(ciEl('span',label));if(active===id)b.setAttribute('aria-current','page');nav.append(b)}}
@@ -3064,7 +3085,7 @@ h73Shell=function(){
   h74GroupNav(nav,[['My workspace',['overview','hours']],['Schedule',['schedule'],true,'h772_schedule'],['My Profile',['profile'],true,'h772_profile'],['Match-day Check-in',['checkin'],true,'h778_checkin'],['Program management',['ops-programs','ops-roster','ops-hours','ops-teams','ops-student_profiles']]])
  }}
  if(active==='roles'||active?.startsWith('ops-')){const cur=nav.querySelector('[data-h73-nav="'+active+'"]');if(cur&&!ciDialog?.open&&!accountsPage?.open){nav.querySelectorAll('button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));cur.setAttribute('aria-current','page');portal?.querySelector('.h69-crumb strong')?.replaceChildren(cur.textContent)}}
- const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.9.4.1'))}
+ const foot=side.querySelector('.h69-sidefoot');if(foot){foot.replaceChildren(ciEl('span',label,'h74-foot-role'),ciEl('b','Hyacks ONE.'),ciEl('span','Version 7.9.5'))}
  const brand=side.querySelector('.h69-brand small');if(brand)brand.textContent='INTRAMURALS';
  h755ExclusiveNav(nav,active);h755ApplyNavigation(side,nav,appearance.nav);
  h755AccountMenu();
@@ -3091,7 +3112,7 @@ const h74OldCIOpen=ciOpen;ciOpen=function(){h74OldCIOpen();h73Shell()};
 const h74OldClear=clearSession;clearSession=function(){h74OldClear();h74Catalog=null;h74CatalogLoading=false;h74RoleStatus='';h74Ops=null;h74OpsRoute=h74OpsSeason=h74OpsDay=h74OpsQuery=h74RoleStamp='';h74OpsLoading=false;if(h74RoleEdit?.open)h74RoleEdit.close();h74RoleEdit=null;delete document.body.dataset.h74Theme;delete document.body.dataset.h754Layout;delete document.body.dataset.h755Nav;delete document.body.dataset.h755Tone;h755Shared=null;h755LastFetch=0;h755InFlight=false;h755CloseNoticePage()};
 const h74OldHead=h73Head;h73Head=function(...args){const h=h74OldHead(...args),span=h.querySelector('.h72-eyebrow span:last-child');if(span&&ready)span.textContent=h74RoleLabel()+' portal'+(args[3]?' - '+args[3]:'');return h};
 
-const h74OldCommands=v4Commands;v4Commands=function(){if(role!=='official')return h74OldCommands();const items=[['Overview','overview'],['My Hours & Attendance','hours'],['Schedule','schedule'],['My profile','profile']].map(([name,id])=>({name,group:'Personal portal',run:()=>h73GoOfficial(id)}));if(ciCanAccess())items.push({name:'Check-In',group:'Match operations',run:ciOpen});for(const [name,id,cap] of [['Seasons & schedule','ops-programs','programs'],['Officials directory','ops-roster','roster'],['Hours register','ops-hours','hours'],['Team directory','ops-teams','teams']])if(h74Can(cap))items.push({name,group:'Program management',run:()=>h74OpenOps(id)});return items};
+const h74OldCommands=v4Commands;v4Commands=function(){if(role!=='official')return h74OldCommands();const items=[['Overview','overview'],['Attendance','hours'],['Schedule','schedule'],['My profile','profile']].map(([name,id])=>({name,group:'Personal portal',run:()=>h73GoOfficial(id)}));if(ciCanAccess())items.push({name:'Check-In',group:'Match operations',run:ciOpen});for(const [name,id,cap] of [['Seasons & schedule','ops-programs','programs'],['Officials directory','ops-roster','roster'],['Hours register','ops-hours','hours'],['Team directory','ops-teams','teams']])if(h74Can(cap))items.push({name,group:'Program management',run:()=>h74OpenOps(id)});return items};
 
 /* 7.5 — scoped role options, season management and calendar editing. */
 const h75Themes={official:'Burnt orange',executive:'Midnight navy',slate:'Slate',teal:'Deep teal',forest:'Forest green',purple:'Royal purple',burgundy:'Burgundy',blue:'Ocean blue',rose:'Deep rose',indigo:'Indigo',charcoal:'Charcoal',myed_family:'MyEd inspired - Student / family green',myed_teacher:'MyEd inspired - Teacher periwinkle',myed_school:'MyEd inspired - School admin blue',myed_district:'MyEd inspired - District maroon / gold'};
@@ -3281,7 +3302,7 @@ function h753Mount(main,se){
    const sel=ciSelect([['','—'],...ST.map(([v,l])=>[v,compact?v:l+' ('+v+')'])],h753Get(se,st,p,d));sel.className='h753-attendance-select';sel.disabled=d.status==='Cancelled';sel.setAttribute('aria-label',dn(p)+' - '+(d.name||'Match day')+' - '+fmt(d.date)+' attendance');sel.title='Choose attendance status';
    const wrap=ciEl('div',null,'h753-attendance-cell');wrap.append(sel);const note=ciEl('small');wrap.append(note);
    function paint(){const entry=st.draft.get(h753Key(p.id,d.id));sel.dataset.mark=sel.value;sel.dataset.dirty=String(!!entry);const conflict=entry&&h753Mark(d,p.id)!==entry.before&&h753Mark(d,p.id)!==entry.value;note.textContent=conflict?'Changed elsewhere':entry?'Unsaved':d.status==='Cancelled'?'Cancelled':Object.hasOwn(d.hourOverrides||{},p.id)?'Hour override':'';note.hidden=!note.textContent;note.className=conflict?'h753-conflict':'mut'}
-   sel.onchange=()=>{h753Stage(se,st,p,d,sel.value);paint();syncCount()};paint();return wrap
+   sel.onchange=()=>{h753Stage(se,st,p,d,sel.value);paint();syncCount()};paint();if(h795Posted(d)&&h753Mark(d,p.id))wrap.append(h795EditButton(se,p,d));return wrap
   }
   function check(label,checked,change){const x=ciEl('input');x.type='checkbox';x.checked=checked;x.setAttribute('aria-label',label);x.onchange=()=>change(x.checked);return x}
   function bulkControls(personSet,daySet,eligiblePeople,eligibleDays,countLabel,after,extras=[]){
@@ -3842,7 +3863,7 @@ const h763AppearanceSettings=h754AppearanceSettings;h754AppearanceSettings=funct
 
 /* 7.6.5 — presentation-only page layouts, per role and account. */
 const h765Pages={
- overview:['Overview','home'],hours:['My Hours & Attendance','hrs'],schedule:['Schedule','calendar'],profile:['My Profile','off'],
+ overview:['Overview','home'],hours:['Attendance','hrs'],schedule:['Schedule','calendar'],profile:['My Profile','off'],
  checkin:['Match-day check-in','scan-line','checkin'],'ops-programs':['Seasons & schedule','calendar','programs'],'ops-roster':['Officials directory','directory','roster'],'ops-hours':['Hours register','hrs','hours'],'ops-teams':['Team directory','teams','teams'],'ops-student_profiles':['Students','directory','student_profiles']
 };
 const h765Personal=Object.keys(h765Pages).filter(id=>!h765Pages[id][2]);
@@ -5092,7 +5113,7 @@ function h775MergeGroups(layout){
   if(!p||typeof p.id!=='string')return [];
   if(p.id==='attendance'&&hasHours)return [];
   const id=h775Canonical(p.id);if(used.has(id))return [];used.add(id);
-  return [{...p,id,label:id==='hours'&&['my attendance','my volunteer hours','my hours'].includes(String(p.label||'').toLowerCase())?'My Hours & Attendance':p.label}];
+  return [{...p,id,label:id==='hours'&&['my attendance','my volunteer hours','my hours'].includes(String(p.label||'').toLowerCase())?'Attendance':p.label}];
  })})).filter(g=>g.pages.length||!g.standalone);
  return {...layout,groups,home:h775Canonical(layout.home)};
 }
@@ -5128,7 +5149,7 @@ const H775_ADMIN=[
  ['registration-settings','Registration settings','Customize the public registration experience.'],...H769_SETTINGS.map(([id,name,icon,note])=>[id,name,note])
 ];
 const H775_MEMBER=[
- ['overview','Overview','Your attendance, service hours and memberships.'],['hours','My Hours & Attendance','Your volunteer hours, attendance and bonus hours, organized by season.'],
+ ['overview','Overview','Your attendance, service hours and memberships.'],['hours','Attendance','Your volunteer hours, attendance and bonus hours, organized by season.'],
  ['schedule','Schedule','Browse match days for your linked seasons.'],['profile','My Profile','Your linked official record.'],
  ['checkin','Match-day check-in',''],['ops-programs','Seasons & schedule','Authorized records across all seasons.'],['ops-roster','Officials directory','Authorized records across all seasons.'],
  ['ops-hours','Hours register','Authorized records across all seasons.'],['ops-teams','Team directory','Authorized records across all seasons.'],
@@ -6682,13 +6703,14 @@ function h794ManagedMatchFields(form,source){
 function h787ScoresPanel(se,admin){const root=ciEl('div',null,'h787-board'),cfg=h787League(se),actions=ciEl('div',null,'h787-admin-controls');if(admin)actions.append(ciButton('New match day',()=>h75DayEditor(se,null),'h72-primary'),ciButton('Competition settings',()=>h787Settings(se),'g'));root.append(actions);
  const p=h72Panel('Standings'),groups=new Map();for(const r of h787Standings(se)){if(!groups.has(r.pool))groups.set(r.pool,[]);groups.get(r.pool).push(r)}for(const [pool,rows] of groups){p.body.append(ciEl('h3',pool));const t=h73Table(['#','Team','GP','W','L',...(cfg.ties?['T']:[]),'PCT','PF','PA','PD',...(cfg.tsp?['TSP','Avg TSP']:[])]);t.wrap.classList.add('h787-score-table');rows.forEach((r,i)=>t.body.append(h73TR([i+1,h787TeamCell(r),r.gp,r.w,r.l,...(cfg.ties?[r.t]:[]),r.pct.toFixed(3),r.pf,r.pa,r.pd>0?'+'+r.pd:r.pd,...(cfg.tsp?[r.tsp,r.tspGames?+(r.tsp/r.tspGames).toFixed(2):'—']:[])])));p.body.append(t.wrap)}if(!groups.size)p.body.append(ciEl('p','No teams in this season.','mut'));p.body.append(ciEl('p','GP: games played · W: wins · L: losses · PCT: win percentage · PF/PA: points for/against · PD: point differential'+(cfg.tsp?' · TSP: Team Spirit Points':''),'h787-info'));root.append(p.panel);
  const panel=h72Panel('Match results'),table=h73Table(['Match day','Matchup / score','Decision',...(admin?['Actions']:[])]);table.wrap.classList.add('h794-results-table');
+ let h795DayGroup=0;
  for(const day of [...(se.hr?.days||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))){
-  const pairs=h787Courts(se,day);
-  if(!pairs.length){if(admin)table.body.append(h73TR([day.name+' - '+h788DateLabel(day),'No assigned courts',day.status||'Scheduled',ciButton('Edit match day',()=>h75DayEditor(se,day.id),'g')]));continue}
+  const pairs=h787Courts(se,day);let firstGroupRow=true;
+  if(!pairs.length){if(admin){const row=h73TR([day.name+' - '+h788DateLabel(day),'No assigned courts',day.status||'Scheduled',ciButton('Edit match day',()=>h75DayEditor(se,day.id),'g')]);if(h795DayGroup++)row.classList.add('h795-match-start');table.body.append(row)}continue}
   for(const pair of pairs){
    const saved=h787Result(day,pair),result=h794VisibleResult(day,saved),date=ciEl('div',day.name);date.append(ciEl('small',h788DateLabel(day)+' - '+h782CourtLabel(pair.court,pairs.length),'h73-meta'));
    const action=ciEl('div',null,'h787-inline');if(admin){if(pair.a&&pair.b&&!h782Cancelled(day.status)&&day.status!=='Postponed')action.append(ciButton(saved?'Edit score':'Enter score',()=>h787ScoreDialog(se,day,pair),'g'));action.append(ciButton(day.date?'Edit match day':'Set date',()=>h75DayEditor(se,day.id),'g'))}
-   table.body.append(h73TR([date,h794Scoreboard(pair,result,cfg.scoreMode,{tsp:cfg.tsp,recap:true}),h794Decision(se,day,result),...(admin?[action]:[])]));
+   const tr=h73TR([date,h794Scoreboard(pair,result,cfg.scoreMode,{tsp:cfg.tsp,recap:true}),h794Decision(se,day,result),...(admin?[action]:[])]);if(firstGroupRow){if(h795DayGroup++)tr.classList.add('h795-match-start');firstGroupRow=false}table.body.append(tr);
   }
  }
  if(!table.body.children.length)h73Empty(table,'No match results yet.');panel.body.append(table.wrap);root.append(panel.panel);return root}
@@ -7214,6 +7236,188 @@ function h790RenderBracket(se,admin,panel){
  }
  if(tools.childElementCount)panel.body.append(tools);panel.body.append(holder);draw();
 }
+
+// 7.9.5 — Attendance publishing, record detail, and sheet navigation.
+const h795Posted=x=>x?.h795Posted===true;
+const h795Installed=()=>S?.cfg?.h795PostingInstalled===true;
+let h795SheetMode='players',h795SelectedSeason='';
+function h795PersonalSeason(se){const installed=officialData?.cfg?.h795PostingInstalled===true;const hr=se.hr||{};return {...se,hr:{...hr,days:(hr.days||[]).map(d=>installed&&h795Posted(d)?d:{...d,att:{},hourOverrides:{},h795Details:{}}),bonus:(hr.bonus||[]).filter(x=>installed&&h795Posted(x)),portalReviews:(hr.portalReviews||[]).filter(x=>installed&&h795Posted(x))}}};
+const h795RowsBase=officialRows;officialRows=function(){if(!officialData)return [];const original=officialData;try{officialData={...original,seasons:(original.seasons||[]).map(h795PersonalSeason)};return h795RowsBase()}finally{officialData=original}};
+function h795Editable(se){
+ return ready&&role==='admin'&&h795Installed()&&!busy&&!pending&&!blocked&&!ciBusy&&!h752MutationBusy&&!v65Active(se);
+}
+function h795TogglePost(se,items,on,kind='match-day'){
+ if(!h795Editable(se))return toast('Install the attendance update and finish cloud saving or check-in first.');
+ if(h753HasDraft())return toast('Review and save the staged attendance marks before posting.');
+ if(!items.length)return;
+ if(on&&kind==='match-day'&&items.some(d=>h782Cancelled(d.status)))return toast('Cancelled match days cannot be posted.');
+ if(!confirm(on?'Post '+items.length+' '+kind+' record(s)? Officials will see their own marks and hours; later saved changes will appear automatically.':'Unpost '+items.length+' '+kind+' record(s)? They will disappear from officials’ attendance and totals, but will stay saved here. Previously issued PDFs are not recalled.'))return;
+ const at=new Date().toISOString();for(const x of items){x.h795Posted=on;if(on)x.h795PostedAt=at;else delete x.h795PostedAt}
+ save();render();toast(on?'Posting records…':'Unposting records…');
+}
+function h795PostBar(se,d,kind='match-day'){
+ const box=ciEl('div',null,'h795-postbar'),words=ciEl('div',null,'h795-postwords'),on=h795Posted(d);
+ words.append(h72Tag(on?'Posted':'Draft',on?'green':'gray'),ciEl('small',on?(d.h795PostedAt?'Posted '+new Date(d.h795PostedAt).toLocaleString():'Previously posted')+' · Saved changes update the official portal.':'Saved privately until you select Post.','mut'));
+ const b=ciButton(on?'Unpost':'Post',()=>h795TogglePost(se,[d],!on,kind),on?'g':'h72-primary');
+ b.disabled=!h795Installed()||kind==='match-day'&&h782Cancelled(d.status)&&!on;
+ box.append(words,b);return box
+}
+function h795Detail(day,pid){
+ const key=String(pid);return day?.h795Details?.[key]||{};
+}
+function h795RecordDialog(se,p,d,h,edit=false){
+ const pid=String(p.id),detail=h795Detail(d,pid),code=d.att?.[pid]||'',ep=epoch,ver=version;
+ const dlg=ciEl('dialog',null,'h75-dialog h795-record-dialog'),header=ciEl('header',null,'h795-dialog-header'),title=ciEl('div');title.append(ciEl('h2',edit?'Edit attendance record':'Attendance details'),ciEl('p',h75SeasonLabel(se)+' · '+(d.name||'Match day'),'mut'));header.append(title,h72Tag(h795Posted(d)?'Posted':'Draft',h795Posted(d)?'green':'gray'));dlg.append(header);
+ const form=ciEl('form'),grid=ciEl('div',null,'h795-detail-grid'),facts=ciEl('dl',null,'h795-facts');
+ function fact(label,value){const row=ciEl('div');row.append(ciEl('dt',label),ciEl('dd',String(value??'—')));facts.append(row)}
+ fact('Official',dn(p)||'Official');fact('Date',fmt(d.date)||'Not scheduled');fact('Match day',d.name||'Match day');fact('Match type',d.type||'—');fact('Location',d.location||'—');
+ const other=ciEl('section',null,'h795-detail-side');grid.append(facts,other);
+ let mark,hours,reason,comment,timeIn,timeOut;
+ const field=(type,value)=>{const x=ciEl('input');x.type=type;x.value=value??'';return x};
+ if(edit){
+  mark=ciSelect([['','Not marked'],...ST.map(([c,l])=>[c,l+' ('+c+')'])],code);
+  hours=field('number',d.hourOverrides?.[pid]??'');hours.min='0';hours.max='24';hours.step='any';hours.placeholder='Calculated automatically';
+  reason=field('text',detail.reason||'');reason.maxLength=160;reason.placeholder='General reason (optional)';const options=ciEl('datalist');options.id='h795-reasons';for(const label of [...new Set([...(h777AbsData?.reasons||[]),'Not registered','School activity','Personal commitment','Other'])]){const op=ciEl('option');op.value=label;options.append(op)}reason.setAttribute('list',options.id);
+  comment=ciEl('textarea');comment.rows=5;comment.maxLength=2000;comment.value=detail.comment||'';comment.placeholder='Optional comment for this official';
+  timeIn=field('time',detail.timeIn);timeOut=field('time',detail.timeOut);
+  other.append(ciField('Attendance code',mark),ciField('Hours override (optional)',hours),ciField('Reason (optional)',reason),options,ciField('Time in (optional)',timeIn),ciField('Time out (optional)',timeOut),ciField('Comment visible to this official',comment),ciEl('small','Keep the reason general. Do not include medical diagnoses, confidential information or other students’ information.','mut'));
+ }else{
+  fact('Attendance',h753Label(code)+' ('+(code||'—')+')');fact('Absent',code==='A'||code==='A-E'?'Yes':'No');fact('Late',code==='L'||code==='L-E'?'Yes':'No');fact('Excused',code==='A-E'||code==='L-E'?'Yes':'No');fact('Recorded hours',h73H(h));fact('Time in',detail.timeIn||'—');fact('Time out',detail.timeOut||'—');fact('Reason',detail.reason||'—');
+  other.append(ciEl('h3','Comment'),ciEl('p',detail.comment||'No comment has been added.','h795-comment'));
+ }
+ const error=ciEl('p','','ci-error'),actions=ciEl('div',null,'h795-dialog-actions');actions.append(ciButton(edit?'Cancel':'Close',()=>dlg.close(),'g'));
+ if(edit){const submit=ciEl('button','Save changes','h72-primary');submit.type='submit';actions.append(submit);
+  form.onsubmit=e=>{e.preventDefault();if(epoch!==ep||version!==ver||!h795Editable(se)||h753HasDraft()){error.textContent='Records changed or are saving. Close and reopen this editor after saving any staged changes.';return}
+   const live=h752GetDay(se.id,d.id);if(!live||live.day!==d||!live.se.officials.some(x=>String(x.id)===pid)){error.textContent='The record is no longer available.';return}
+   if(d.status==='Cancelled'||Object.hasOwn(d.h777Excused||{},pid)&&mark.value!=='A-E'){error.textContent='This mark is locked by an advance excuse or cancelled match day. Edit the excuse first.';return}
+   const amount=hours.value.trim();if(amount!==''&&(!Number.isFinite(+amount)||+amount<0||+amount>24||!mark.value)){error.textContent='Enter a valid attendance mark and 0–24 hours, or leave hours blank.';return}
+   if(timeIn.value&&timeOut.value&&timeIn.value>timeOut.value){error.textContent='Time out cannot be earlier than time in.';return}
+   d.att??={};d.hourOverrides??={};d.h795Details??={};if(mark.value)d.att[pid]=mark.value;else delete d.att[pid];if(amount===''||!mark.value)delete d.hourOverrides[pid];else d.hourOverrides[pid]=+amount;
+   if(mark.value)d.h795Details[pid]={reason:reason.value.trim(),comment:comment.value.trim(),timeIn:timeIn.value,timeOut:timeOut.value};else delete d.h795Details[pid];
+   save();dlg.close();render();toast(h795Posted(d)?'Changes saving to official portal…':'Draft attendance saved locally; syncing…');
+  };
+ }
+ form.append(grid,error,actions);dlg.append(form);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal()
+}
+function h795EditButton(se,p,d,h){
+ const mark=d.att?.[p.id]||'';
+ const wrap=ciEl('span',null,'h795-edit-link-wrap');if(mark)wrap.append(h73Status(mark));
+ const b=ciButton(h795Posted(d)?'[edit]':'Details',()=>{if(!h795Editable(se)||h753HasDraft())return toast('Wait for cloud saving and save any staged marks before editing details.');h795RecordDialog(se,p,d,h,true)},'h795-text-button');
+ b.setAttribute('aria-label','Edit attendance details for '+dn(p));b.disabled=!h795Installed()||d.status==='Cancelled';wrap.append(b);return wrap
+}
+function h795BonusDialog(se,award){
+ if(!h795Editable(se))return toast('Wait for cloud saving before editing bonus hours.');
+ const ep=epoch,ver=version,dlg=ciEl('dialog',null,'h75-dialog h795-record-dialog'),form=ciEl('form'),person=se.officials.find(p=>String(p.id)===String(award.pid));
+ dlg.append(ciEl('h2','Edit bonus hours'),ciEl('p',(person?dn(person):'Official')+' · '+h75SeasonLabel(se),'mut'));
+ const amt=ciEl('input');amt.type='number';amt.min='0';amt.step='any';amt.required=true;amt.value=award.hours;
+ const date=ciEl('input');date.type='date';date.value=award.date||'';const note=ciEl('textarea');note.rows=4;note.maxLength=2000;note.value=award.note||'';
+ const feedback=ciEl('p','','ci-error'),actions=ciEl('div',null,'h795-dialog-actions'),submit=ciEl('button','Save changes','h72-primary');submit.type='submit';
+ actions.append(ciButton('Cancel',()=>dlg.close(),'g'),submit);form.append(ciField('Hours',amt),ciField('Date',date),ciField('Description',note),feedback,actions);
+ form.onsubmit=e=>{e.preventDefault();if(epoch!==ep||version!==ver||!h795Editable(se)||!se.hr.bonus.includes(award)){feedback.textContent='Records changed; close and reopen the editor.';return}if(!Number.isFinite(+amt.value)||+amt.value<0||!amt.value){feedback.textContent='Enter a valid non-negative amount.';return}award.hours=+amt.value;award.date=date.value;award.note=note.value.trim();save();dlg.close();render();};
+ dlg.append(form);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal();
+}
+const h795RegisterBase=h73Register;
+h73Register=function(main,se){
+ h795RegisterBase(main,se);
+ const panel=[...main.querySelectorAll('.h70-panel')].find(p=>p.dataset.section==='Match days');if(!panel||panel.querySelector('.h795-postbar'))return;
+ const body=panel.querySelector('.h70-panel-body');
+ if(!h795Installed())body.prepend(ciEl('p','Install V7.9.5 attendance SQL and refresh before entering new attendance. Posting protection is not active yet.','ci-error'));
+ const management=ciEl('div',null,'h795-post-tools');management.append(ciEl('span','Publish attendance','mut'),ciButton('Post all marked days',()=>h795TogglePost(se,se.hr.days.filter(d=>!h795Posted(d)&&!h782Cancelled(d.status)&&Object.values(d.att||{}).some(Boolean)),true),'g'),ciButton('Unpost all days',()=>h795TogglePost(se,se.hr.days.filter(h795Posted),false),'g'));
+ body.prepend(management);
+ const computed=calc(se);
+ for(const card of body.querySelectorAll('details.h73-match-card')){
+  const day=se.hr.days.find(d=>'d'+d.id===card.dataset.k);if(!day)continue;
+  card.querySelector('summary')?.after(h795PostBar(se,day));
+  const table=card.querySelector('.h73-tabtable');if(!table)continue;
+  table.querySelector('thead tr')?.append(ciEl('th','Record'));
+  for(const row of table.querySelectorAll('tbody tr')){
+   const pid=row.querySelector('[data-p]')?.dataset.p,p=se.officials.find(x=>String(x.id)===String(pid));if(!p)continue;const r=computed.find(x=>String(x.p.id)===String(pid));const cell=ciEl('td');cell.append(h795EditButton(se,p,day,r?.hist.find(x=>x.d.id===day.id)?.h));row.append(cell);
+  }
+ }
+ const bonus=[...main.querySelectorAll('.h70-panel')].find(p=>p.dataset.section==='Bonus hours');if(bonus){
+  const items=bonus.querySelectorAll('[data-x="delbonus"]');for(const b of items){const award=se.hr.bonus.find(x=>String(x.id)===b.dataset.id);if(award){const row=b.closest('.item');if(row){row.append(ciButton('[edit]',()=>h795BonusDialog(se,award),'h795-text-button'),h795PostBar(se,award,'bonus hours'));}}}
+  const bar=ciEl('div',null,'h795-post-tools');bar.append(ciEl('span','Publish bonus hours','mut'),ciButton('Post all bonus hours',()=>h795TogglePost(se,se.hr.bonus.filter(b=>!h795Posted(b)),true,'bonus hours'),'g'),ciButton('Unpost all bonus hours',()=>h795TogglePost(se,se.hr.bonus.filter(h795Posted),false,'bonus hours'),'g'));bonus.querySelector('.h70-panel-body')?.prepend(bar)
+ }
+};
+const h795MountBase=h753Mount;
+h753Mount=function(main,se){
+ h795MountBase(main,se);
+ const panel=[...main.querySelectorAll('.h70-panel')].find(p=>p.dataset.section==='Match days'),work=panel?.querySelector('.h753-workspace');if(!work||panel.querySelector('.h795-grid-post'))return;
+ const tools=ciEl('div',null,'h795-grid-post');const days=se.hr.days||[];if(!days.length)return;
+ const pick=ciSelect(days.map(d=>[String(d.id),(d.name||'Match day')+' - '+fmt(d.date)]),String(days.at(-1).id)),status=ciEl('div');
+ const paint=()=>{const d=days.find(d=>String(d.id)===pick.value);status.replaceChildren();if(d)status.append(h795PostBar(se,d))};
+ pick.onchange=paint;tools.append(ciField('Post / unpost a match day',pick),status);paint();
+ const mode=panel.querySelector('.h753-modebar');mode.after(tools);tools.hidden=panel.querySelector('[data-h753-mode=day]')?.getAttribute('aria-pressed')==='true';
+ for(const b of mode.querySelectorAll('[data-h753-mode]'))b.addEventListener('click',()=>tools.hidden=b.dataset.h753Mode==='day');
+};
+function h795OfficialSummary(rows){
+ const panel=h72Panel('Attendance by season'),t=h73Table(['Season / sport','Assignment','Hours','Present','Late','L-E','Absent','A-E','Attendance']);
+ for(const r of rows){
+  const counts={P:0,L:0,'L-E':0,A:0,'A-E':0};for(const a of r.hist)if(Object.hasOwn(counts,a.st))counts[a.st]++;
+  const eligible=r.hist.filter(a=>a.d.status==='Completed'&&['P','L','L-E','A'].includes(a.st)),pct=eligible.length?Math.round(100*eligible.filter(a=>a.st!=='A').length/eligible.length)+'%':'—';
+  const link=ciButton(h75SeasonLabel(r.se),()=>{officialSeason=String(r.se.id);officialYear='all';h795SelectedSeason=String(r.se.id);renderOfficial();requestAnimationFrame(()=>app().querySelector('.h767-season-block')?.scrollIntoView({block:'start'}))},'h795-text-button h795-season-link');
+  t.body.append(h73TR([link,r.p.role||'Official',h73H(r.total),counts.P,counts.L,counts['L-E'],counts.A,counts['A-E'],pct]));
+ }
+ if(!rows.length)h73Empty(t,'No linked seasons.');panel.body.append(t.wrap);return panel.panel
+}
+const h795HistoryBase=h73HistoryPanel;
+h73HistoryPanel=function(rows,title='Attendance history'){
+ if(role!=='official')return h795HistoryBase(rows,title);
+ const wrap=ciEl('div',null,'h767-personal-history');
+ if(!rows.length)return h795HistoryBase(rows,title);
+ for(const r of rows){
+  const se=r.se,records=r.hist.filter(h=>h.st&&h795Posted(h.d)).slice().sort((a,b)=>String(a.d.date).localeCompare(String(b.d.date))),eligible=records.filter(h=>h.d.status==='Completed'&&['P','L','L-E','A'].includes(h.st)),present=eligible.filter(h=>h.st!=='A').length;
+  const block=ciEl('section',null,'h767-season-block'),head=ciEl('header',null,'h767-season-header'),words=ciEl('div');words.append(ciEl('h2',h75SeasonLabel(se)),h776SeasonNote(title));head.append(words,h72Tag(eligible.length?Math.round(present/eligible.length*100)+'% attendance':'No eligible marks','gray'));
+  const panel=h72Panel('Match-day records'),t=h73Table(['Date','Match day','Attendance','Hours']);
+  for(const h of records){const name=ciEl('div'),link=ciButton(h.d.name||'Match day',()=>h795RecordDialog(se,r.p,h.d,h.h),'h795-text-button h795-season-link');name.append(link,ciEl('small',h75SeasonLabel(se),'h73-meta'));t.body.append(h73TR([fmt(h.d.date)||'—',name,h73Status(h.st),h73H(h.h)]))}
+  if(!records.length)h73Empty(t,'No posted attendance for this season.');panel.body.append(t.wrap);block.append(head,panel.panel);wrap.append(block)
+ }
+ return wrap
+};
+function h795MemberGroups(groups){
+ const out=groups.map(g=>({...g,pages:(g.pages||[]).map(p=>({...p}))})),from=out.find(g=>g.pages.some(p=>p.id==='hours'));if(!from)return out;
+ const page=from.pages.find(p=>p.id==='hours');page.label='Attendance';page.asSection=true;page.openOnSection=true;
+ if(from.standalone&&from.pages.length===1){from.name='Attendance';return out}
+ from.pages=from.pages.filter(p=>p.id!=='hours');let key='h795_attendance';while(out.some(g=>g.id===key))key+='x';out.splice(out.indexOf(from)+1,0,{id:key,name:'Attendance',standalone:true,pages:[page]});return out.filter(g=>g.pages.length)
+}
+h765Pages.hours=['Attendance','att'];
+H775_MEMBER.find(p=>p[0]==='hours')[1]='Attendance';
+const h795PresetBase=h765Preset;h765Preset=function(key){return h795MemberGroups(h795PresetBase(key))};
+const h795EffectiveBase=h772EffectiveLayout;h772EffectiveLayout=function(t,p){const value=h795EffectiveBase(t,p);return {...value,groups:h795MemberGroups(value.groups)}};
+const h795NormalizeBase=h765Normalize;h765Normalize=function(t){const v=h795NormalizeBase(t);if(v)v.groups=h795MemberGroups(v.groups);return v};
+const h795NavBase=h74GroupNav;h74GroupNav=function(nav,groups){if(role==='official'&&!h765Member){const next=groups.map(([name,ids,direct,id])=>[name,ids.filter(x=>x!=='hours'),direct,id]);const at=groups.findIndex(g=>g[1].includes('hours'));if(at>=0)next.splice(at+1,0,['Attendance',['hours'],true,'h795_attendance']);groups=next;const b=nav.querySelector('[data-h73-nav=hours] span');if(b)b.textContent='Attendance'}return h795NavBase(nav,groups)};
+const h795MemberLabelBase=h765MemberLabel;h765MemberLabel=function(id){return id==='hours'?'Attendance':h795MemberLabelBase(id)};
+const h795OrgBase=h763Org;h763Org=function(cfg){
+ const groups=h795OrgBase(cfg),from=groups.find(g=>g.pages.some(p=>p.id==='off')),target=groups.find(g=>g.pages.some(p=>p.id==='att')&&!g.standalone)||groups.find(g=>g.id==='h777_attendance');
+ if(from&&target&&from!==target){const p=from.pages.find(p=>p.id==='off');from.pages=from.pages.filter(x=>x!==p);const at=target.pages.findIndex(p=>p.id==='att');target.pages.splice(at<0?target.pages.length:at,0,{...p,asSection:false,openOnSection:false});}
+ return groups.filter(g=>g.pages.length||!g.standalone);
+};
+const h795Offs=offs, h795Att=att;
+offs=function(se){
+ const html=h795Offs(se);if(S.tab==='off')return html.split('<h2>Officials attendance sheet</h2>')[0].replace('View season officials and generate attendance sheets. Manage roster membership and sheet selections in All Officials.','View season officials. Manage roster membership in All Officials.');return html
+};
+att=function(se){
+ if(h795SheetMode==='players')return h795Att(se);
+ const html=h795Offs(se),marker='<h2>Officials attendance sheet</h2>',at=html.indexOf(marker);return at<0?html:html.slice(at)
+};
+const h795RenderBase=render;render=function(...args){
+ h795RenderBase(...args);if(!ready||role!=='admin'||h73Route||masterPage||S.page==='set'||!cur()||S.tab!=='att')return;
+ const main=app().querySelector('main');if(!main||main.querySelector('.h795-sheet-tabs'))return;
+ const nav=ciEl('nav',null,'h795-sheet-tabs');nav.setAttribute('aria-label','Attendance sheet pages');
+ for(const [id,name] of [['players','Players'],['officials','Officials']]){const b=ciButton(name,()=>{h795SheetMode=id;render()},'g');b.setAttribute('aria-pressed',String(h795SheetMode===id));nav.append(b)}
+ const intro=ciEl('div',null,'h795-sheet-intro');intro.append(ciEl('h2','Attendance sheets'),nav);const target=main.querySelector('.h70-panel,.h70-toolbar,.h70-split');if(target)target.before(intro);else main.prepend(intro)
+};
+const h795OfficialRenderBase=renderOfficial;renderOfficial=function(...args){
+ h795OfficialRenderBase(...args);if(!ready||role!=='official'||h74OpsRoute||ciDialog?.open||officialTab!=='hours')return;
+ const main=app().querySelector('main');if(!main||main.querySelector('.h795-summary'))return;
+ const metrics=main.querySelector('.h72-metrics');if(metrics){const {rows}=h73OfficialSelection(),summary=h795OfficialSummary(rows);summary.classList.add('h795-summary');metrics.after(summary);if(officialData?.cfg?.h795PostingInstalled!==true)summary.before(ciEl('p','Attendance is temporarily unavailable until the workspace attendance update is installed.','ci-error'))}
+};
+const h795CalcReportBase=h77CalcRows;
+h77CalcRows=function(entry,ids,cache=new Map()){
+ const refs=entry.refs.map(({se,p})=>({...{se:{...se,hr:{...se.hr,days:se.hr.days.filter(h795Posted),bonus:se.hr.bonus.filter(h795Posted)}},p}}));
+ return h795CalcReportBase({...entry,refs},ids,cache)
+};
+const h795ClearBase=clearSession;clearSession=function(){h795SheetMode='players';h795SelectedSeason='';h795ClearBase()};
 
 setInterval(ciRefresh,2000);
 
